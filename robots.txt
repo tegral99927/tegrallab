@@ -1,0 +1,10 @@
+# robots.txt for https://tegrallab.com/
+User-agent: *
+Allow: /
+
+# Disallow test runners and private parts
+Disallow: /parts/
+Disallow: */tests/
+Disallow: */test-runner.html
+
+Sitemap: https://tegrallab.com/sitemap.xml
