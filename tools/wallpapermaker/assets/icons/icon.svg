@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+  </defs>
+  <!-- Background Card -->
+  <rect x="32" y="56" width="448" height="280" rx="28" fill="url(#bgGrad)" stroke="#38bdf8" stroke-width="8" />
+  <!-- Display stand -->
+  <path d="M220 336 L200 420 L312 420 L292 336 Z" fill="#334155" />
+  <rect x="160" y="420" width="192" height="20" rx="8" fill="#475569" />
+  <!-- Wallpaper Art Shapes Inside Screen -->
+  <circle cx="160" cy="180" r="50" fill="url(#accentGrad)" opacity="0.9" />
+  <path d="M72 312 L180 200 L260 270 L340 170 L440 312 Z" fill="#0f172a" opacity="0.7" />
+  <path d="M120 312 L220 220 L300 290 L380 200 L440 312 Z" fill="url(#accentGrad)" opacity="0.4" />
+  <!-- Sparkles -->
+  <polygon points="360,110 366,126 382,132 366,138 360,154 354,138 338,132 354,126" fill="#facc15" />
+  <polygon points="260,90 264,100 274,104 264,108 260,118 256,108 246,104 256,100" fill="#38bdf8" />
+</svg>
