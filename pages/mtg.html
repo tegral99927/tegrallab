@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <!-- Google Analytics -->
+    <script src="/asset/js/gtag.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTGツール・シミュレーター 特集 | マジック：ザ・ギャザリング便利ツール - Tegral Lab</title>
+    <meta name="keywords" content="MTG, マジック：ザ・ギャザリング, MTGツール, 一人回し, コンボシミュレーター, ロンドンマリガン, 統率者戦, EDH, ルールゼロ, プレイマット印刷, デッキインフォグラフィック, Tegral Lab">
+    <meta name="description"
+        content="Tegral Labが提供するMagic: The Gathering（MTG）プレイヤー向け便利ツール＆シミュレーターの総合ポータル。コンボ一人回し練習「Combo Deck Lab」、ロンドンマリガン分析「Mulligan Lab」、統率者戦ルールゼロシート作成、プレイマット印刷エディターなど、デッキ構築・対戦・コレクションを快適にするツールを完全無料で公開中。">
+    <meta name="author" content="Tegral Lab">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://tegrallab.com/pages/mtg.html">
+
+    <!-- OGP -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MTGツール・シミュレーター 特集 | マジック：ザ・ギャザリング便利ツール - Tegral Lab">
+    <meta property="og:description"
+        content="MTGプレイヤー向け便利ツール＆シミュレーターまとめ。コンボ一人回し「Combo Deck Lab」、マリガン確率計算「Mulligan Lab」、統率者戦ツールなど完全無料Webアプリ。">
+    <meta property="og:url" content="https://tegrallab.com/pages/mtg.html">
+    <meta property="og:site_name" content="Tegral Lab">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:image" content="https://tegrallab.com/asset/image/tegrallab-ogp.PNG">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@tegrallab">
+    <meta name="twitter:title" content="MTGツール・シミュレーター 特集 | マジック：ザ・ギャザリング便利ツール - Tegral Lab">
+    <meta name="twitter:description"
+        content="MTGプレイヤー向け便利ツール＆シミュレーターまとめ。コンボ一人回し「Combo Deck Lab」、マリガン確率計算「Mulligan Lab」、統率者戦ツールなど完全無料Webアプリ。">
+    <meta name="twitter:image" content="https://tegrallab.com/asset/image/tegrallab-ogp.PNG">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/asset/image/main-logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/asset/image/main-logo.png">
+    <link rel="stylesheet" href="/asset/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .mtg-hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(217, 70, 239, 0.2));
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            border-radius: 999px;
+            padding: 6px 18px;
+            font-size: 0.85rem;
+            color: #00f0ff;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .category-intro {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.65);
+            max-width: 680px;
+            margin: 0.5rem auto 2rem;
+            line-height: 1.7;
+        }
+
+        .feature-badge-gold {
+            background: rgba(250, 204, 21, 0.15);
+            border: 1px solid rgba(250, 204, 21, 0.4);
+            color: #facc15;
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .feature-badge-cyan {
+            background: rgba(0, 240, 255, 0.15);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            color: #00f0ff;
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .policy-note {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 760px;
+            margin: 40px auto 0;
+            text-align: left;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+        }
+
+        .policy-note strong {
+            color: rgba(255, 255, 255, 0.85);
+        }
+    </style>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "MTGツール・シミュレーター 特集 | Tegral Lab",
+        "url": "https://tegrallab.com/pages/mtg.html",
+        "description": "Magic: The Gathering（MTG）プレイヤー向けの練習シミュレーター、マリガン分析、統率者戦支援、プレイマット印刷エディターなど便利ツールの総合特集ページ。",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Tegral Lab",
+          "url": "https://tegrallab.com/"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "ホーム",
+            "item": "https://tegrallab.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "MTG特集",
+            "item": "https://tegrallab.com/pages/mtg.html"
+          }
+        ]
+      }
+    ]
+    </script>
+</head>
+
+<body>
+    <div id="global-header"></div>
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+
+    <div class="container">
+        <span class="mtg-hero-badge">MAGIC: THE GATHERING SPECIAL</span>
+        <h1 class="logo">MTG Tools & Lab</h1>
+        <p class="description">
+            マジック：ザ・ギャザリング（MTG）プレイヤーのための<br>
+            一人回し・確率分析・デッキ構築・対戦支援ツール集
+        </p>
+        <p class="category-intro">
+            コンボデッキの正確な練習から、初手ロンドンマリガンの統計計算、統率者戦（EDH）のコミュニケーション円滑化、プレイマット作成まで。あなたのMTGライフをデジタルでより深く・楽しくサポートします。
+        </p>
+
+        <!-- コンボ・一人回し・確率シミュレーション -->
+        <h2 class="section-title">練習・シミュレーター・統計分析</h2>
+        <div class="app-grid vertical">
+            <div class="app-card">
+                <a href="/games/combodecklab/" class="app-icon-link">
+                    <img src="/games/combodecklab/icon.png" alt="Combo Deck Lab Icon" class="app-icon" onerror="this.src='/asset/image/main-logo.png'">
+                </a>
+                <div class="app-details">
+                    <a href="/games/combodecklab/" class="app-name">Combo Deck Lab<span class="feature-badge-cyan">NEW GAME</span></a>
+                    <div class="app-description">
+                        MTGのコンボデッキに特化した一人回し・研究シミュレーター。MoMa（1998年アカデミー）やパイオニアのロータスコンボを、完全決定論的エンジンで快適にソロ練習できます。
+                    </div>
+                    <a href="/games/combodecklab/" class="app-action-btn">シミュレーターを開く</a>
+                </div>
+            </div>
+
+            <div class="app-card">
+                <a href="/tools/mulligan-lab/" class="app-icon-link">
+                    <img src="/tools/mulligan-lab/icon.png" alt="Mulligan Lab Icon" class="app-icon">
+                </a>
+                <div class="app-details">
+                    <a href="/tools/mulligan-lab/" class="app-name">Mulligan Lab<span class="feature-badge-gold">POPULAR</span></a>
+                    <div class="app-description">
+                        MTG初期手札・ロンドンマリガン分析ツール。実際のカード画像を用いた初手キープ練習、超幾何分布理論値、最大10万回のモンテカルロシミュレーションでキープ基準を最適化。
+                    </div>
+                    <a href="/tools/mulligan-lab/" class="app-action-btn">開く</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- コマンダー・デッキ構築・インフォグラフィック -->
+        <h2 class="section-title">統率者戦（EDH）＆デッキ構築支援</h2>
+        <div class="app-grid vertical">
+            <div class="app-card">
+                <a href="/tools/rulezerosheet/" class="app-icon-link">
+                    <img src="/tools/rulezerosheet/icon.png" alt="Rule0Sheet Icon" class="app-icon">
+                </a>
+                <div class="app-details">
+                    <a href="/tools/rulezerosheet/" class="app-name">Rule0Sheet</a>
+                    <div class="app-description">
+                        MTGコマンダー戦（EDH）ルールゼロシートメーカー。公式ブラケット制度やデッキの特徴・ゲームプランをまとめた画像を30秒で作成・SNS共有。
+                    </div>
+                    <a href="/tools/rulezerosheet/" class="app-action-btn">開く</a>
+                </div>
+            </div>
+
+            <div class="app-card">
+                <a href="/tools/commandersummoner/" class="app-icon-link">
+                    <img src="/tools/commandersummoner/icon.png" alt="Commander Summoner Icon" class="app-icon">
+                </a>
+                <div class="app-details">
+                    <a href="/tools/commandersummoner/" class="app-name">Commander Summoner</a>
+                    <div class="app-description">
+                        固有色やタイプ、キーワードを指定してランダムにMTG統率者（レジェンダリークリーチャー・PW）を召喚。新しい統率者デッキ作りのインスピレーションに。
+                    </div>
+                    <a href="/tools/commandersummoner/" class="app-action-btn">開く</a>
+                </div>
+            </div>
+
+            <div class="app-card">
+                <a href="/tools/deckviz/" class="app-icon-link">
+                    <img src="/tools/deckviz/icon.png" alt="Deck Viz Icon" class="app-icon">
+                </a>
+                <div class="app-details">
+                    <a href="/tools/deckviz/" class="app-name">Deck Viz</a>
+                    <div class="app-description">
+                        MTGのデッキリストやインフォグラフィック画像をブラウザ上で簡単に作成・カスタマイズできる画像編集ツール。
+                    </div>
+                    <a href="/tools/deckviz/" class="app-action-btn">開く</a>
+                </div>
+            </div>
+
+            <div class="app-card">
+                <a href="/tools/mtgcollectionsummary/" class="app-icon-link">
+                    <img src="/tools/mtgcollectionsummary/icon.png" alt="MTGCollectionSummary Icon" class="app-icon">
+                </a>
+                <div class="app-details">
+                    <a href="/tools/mtgcollectionsummary/" class="app-name">MTGCollectionSummary</a>
+                    <div class="app-description">
+                        MTGの所持コレクション管理と、統率者・各種構築フォーマットのデッキレシピ照合・過不足カード分析ツール。
+                    </div>
+                    <a href="/tools/mtgcollectionsummary/" class="app-action-btn">開く</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 対戦募集・グッズ・イベント支援 -->
+        <h2 class="section-title">対戦募集・グッズ・プレイヤーズギア</h2>
+        <div class="app-grid vertical">
+            <div class="app-card">
+                <a href="/tools/playmatimageeditor/" class="app-icon-link">
+                    <img src="/tools/playmatimageeditor/icon.png" alt="PlaymatImageEditor Icon" class="app-icon">
+                </a>
+                <div class="app-details">
+                    <a href="/tools/playmatimageeditor/" class="app-name">PlaymatImageEditor</a>
+                    <div class="app-description">
+                        オリジナルTCGプレイマット印刷用の画像エディター。350DPI・塗り足し裁断マージン・セーフエリアガイド完備で、入稿用データを手軽に作成可能。
+                    </div>
+                    <a href="/tools/playmatimageeditor/" class="app-action-btn">開く</a>
+                </div>
+            </div>
+
+            <div class="app-card">
+                <a href="/tools/mtgwanted/" class="app-icon-link">
+                    <img src="/tools/mtgwanted/icon.png" alt="MTGWanted Icon" class="app-icon">
+                </a>
+                <div class="app-details">
+                    <a href="/tools/mtgwanted/" class="app-name">MTGWanted</a>
+                    <div class="app-description">
+                        西部劇の賞金首風ポスターデザインで、MTGの対戦相手やプレイスペースでの対戦をユニークに募集できる画像ジェネレーター。
+                    </div>
+                    <a href="/tools/mtgwanted/" class="app-action-btn">開く</a>
+                </div>
+            </div>
+
+            <div class="app-card">
+                <a href="/tools/timeless/" class="app-icon-link">
+                    <img src="/tools/timeless/icon.png" alt="TimeLess Icon" class="app-icon">
+                </a>
+                <div class="app-details">
+                    <a href="/tools/timeless/" class="app-name">TimeLess</a>
+                    <div class="app-description">
+                        SpelltableやDiscordでのリモート対戦向けに、週間活動可能時間をすっきりまとめたスケジュール画像を生成・共有できるツール。
+                    </div>
+                    <a href="/tools/timeless/" class="app-action-btn">開く</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="policy-note">
+            <strong>ファンコンテンツ・ポリシーに関する明記</strong><br>
+            当ページに掲載されているMTG関連ツールは、ウィザーズ・オブ・ザ・コースト社のファンコンテンツ・ポリシーに沿った非公式のファンコンテンツです。ウィザーズ社の認可/許諾は得ていません。題材の一部に、ウィザーズ・オブ・ザ・コースト社の財産を含んでいます。©Wizards of the Coast LLC.
+        </div>
+    </div>
+
+    <div id="global-footer"></div>
+    <script src="/asset/js/header-loader.js"></script>
+    <script src="/asset/js/footer-loader.js"></script>
+</body>
+
+</html>
