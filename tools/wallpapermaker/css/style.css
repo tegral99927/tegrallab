@@ -56,11 +56,16 @@
   user-select: none;
 }
 
+html,
+body {
+  height: 100%;
+  height: 100dvh;
+}
+
 body {
   font-family: var(--font-family);
   background-color: var(--bg-app);
   color: var(--text-main);
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -70,15 +75,17 @@ body {
 
 /* App Header */
 .app-header {
-  height: var(--header-height);
+  min-height: var(--header-height);
+  flex-shrink: 0;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px;
+  padding: 6px 16px;
   z-index: 100;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .header-brand {
@@ -119,8 +126,8 @@ body {
 /* App Body Layout */
 .app-body {
   display: flex;
-  flex: 1;
-  height: calc(100vh - var(--header-height) - var(--footer-height));
+  flex: 1 1 0;
+  min-height: 0;
   position: relative;
   overflow: hidden;
   align-items: stretch;
@@ -129,7 +136,7 @@ body {
 /* Left Sidebar */
 .left-sidebar {
   width: var(--sidebar-width);
-  height: 100%;
+  min-height: 0;
   background: var(--bg-surface);
   border-right: 1px solid var(--border-color);
   display: flex;
@@ -193,8 +200,6 @@ body {
   flex: 1 1 0;
   min-width: 0;
   min-height: 0;
-  width: 100%;
-  height: 100%;
   position: relative;
   background-color: #0b1120;
   background-image: 
@@ -206,7 +211,7 @@ body {
   align-items: center;
   justify-content: center;
   overflow: auto;
-  padding: 32px;
+  padding: 20px;
   box-sizing: border-box;
 }
 
@@ -221,14 +226,54 @@ body {
   flex-shrink: 0;
   margin: auto;
   transform-origin: center center;
-  transition: width 0.15s ease, height 0.15s ease;
 }
 
 #mainCanvas {
   display: block;
   background: #ffffff;
   border-radius: 6px;
-  transition: width 0.15s ease, height 0.15s ease;
+}
+
+/* Inline Text Editing Overlay */
+.inline-text-toolbar {
+  position: absolute;
+  z-index: 40;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.6);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+.inline-text-edit-btn {
+  padding: 4px 10px;
+  font-size: 11px;
+  border-radius: 5px;
+}
+
+.inline-text-editor {
+  position: absolute;
+  z-index: 45;
+  margin: 0;
+  padding: 4px 8px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 2px solid #38bdf8;
+  border-radius: 4px;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  line-height: 1.3;
+  white-space: pre;
+  transform-origin: center center;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 /* Overlay UI for Guides and Mockups */
@@ -245,15 +290,14 @@ body {
 /* Right Sidebar (Properties & Layers) */
 .right-sidebar {
   width: var(--right-panel-width);
-  height: 100%;
-  max-height: 100%;
+  min-height: 0;
   background: var(--bg-surface);
   border-left: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
   z-index: 50;
   flex-shrink: 0;
-  overflow-y: scroll;
+  overflow-y: auto;
   overflow-x: hidden;
   padding: 16px;
   gap: 14px;
@@ -276,16 +320,19 @@ body {
 
 /* App Footer */
 .app-footer {
-  height: var(--footer-height);
+  min-height: var(--footer-height);
+  flex-shrink: 0;
   background: var(--bg-surface);
   border-top: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px;
+  padding: 4px 16px;
   font-size: 12px;
   color: var(--text-muted);
   z-index: 100;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .footer-left, .footer-right {
@@ -338,6 +385,8 @@ textarea {
   font-size: 12px;
   outline: none;
   transition: border-color 0.15s;
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 input[type="text"]:focus,
@@ -592,18 +641,33 @@ input[type="range"] {
 }
 
 @media (max-width: 768px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
   .app-body {
     flex-direction: column;
+    flex: none;
     height: auto;
-    overflow: auto;
+    overflow: visible;
   }
   .left-sidebar, .right-sidebar {
     width: 100%;
     height: auto;
+    max-height: none;
+    overflow-y: visible;
     border: none;
   }
   .canvas-stage {
-    min-height: 50vh;
-    padding: 20px 0;
+    flex: none;
+    width: 100%;
+    height: 55vh;
+    min-height: 300px;
+    max-height: 520px;
+    padding: 16px;
+    overflow: auto;
   }
 }

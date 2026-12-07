@@ -14,12 +14,15 @@ export class EditorController {
     this.dragStartX = 0;
     this.dragStartY = 0;
     this.initialLayerState = null;
+    this.wasAlreadySelectedText = false;
+    this.hasMovedDuringDrag = false;
 
     this.initEvents();
   }
 
   initEvents() {
     this.canvas.addEventListener('pointerdown', (e) => this.onPointerDown(e));
+    this.canvas.addEventListener('dblclick', (e) => this.onDoubleClick(e));
     window.addEventListener('pointermove', (e) => this.onPointerMove(e));
     window.addEventListener('pointerup', (e) => this.onPointerUp(e));
 
@@ -61,9 +64,28 @@ export class EditorController {
     return { x, y };
   }
 
+  onDoubleClick(e) {
+    if (this.engine.previewMode !== 'none') return;
+    const coords = this.getCanvasCoords(e);
+    for (let i = this.engine.layers.length - 1; i >= 0; i--) {
+      const layer = this.engine.layers[i];
+      if (!layer.visible || layer.locked) continue;
+      if (this.hitTestLayer(coords.x, coords.y, layer)) {
+        if (layer.type === 'text' && this.onTextEditRequest) {
+          this.engine.selectedLayerId = layer.id;
+          this.onTextEditRequest(layer);
+        }
+        break;
+      }
+    }
+  }
+
   onPointerDown(e) {
+    if (this.onBeforePointerDown) this.onBeforePointerDown();
     const coords = this.getCanvasCoords(e);
     const sel = this.engine.getSelectedLayer();
+    this.wasAlreadySelectedText = false;
+    this.hasMovedDuringDrag = false;
 
     // 1. Check if hit selection handles
     if (sel && !sel.locked && this.engine.previewMode === 'none') {
@@ -91,6 +113,9 @@ export class EditorController {
     }
 
     if (hitLayer) {
+      if (sel && sel.id === hitLayer.id && hitLayer.type === 'text' && this.engine.previewMode === 'none') {
+        this.wasAlreadySelectedText = true;
+      }
       this.engine.selectedLayerId = hitLayer.id;
       this.isDragging = true;
       this.dragAction = 'move';
@@ -115,6 +140,10 @@ export class EditorController {
 
     const dx = coords.x - this.dragStartX;
     const dy = coords.y - this.dragStartY;
+
+    if (Math.hypot(dx, dy) > 4 / Math.max(0.1, this.engine.scale || 1)) {
+      this.hasMovedDuringDrag = true;
+    }
 
     if (this.dragAction === 'move') {
       let targetX = this.initialLayerState.x + dx;
@@ -157,10 +186,26 @@ export class EditorController {
 
   onPointerUp() {
     if (this.isDragging) {
+      const shouldOpenInlineEdit =
+        this.dragAction === 'move' &&
+        this.wasAlreadySelectedText &&
+        !this.hasMovedDuringDrag;
+      const sel = this.engine.getSelectedLayer();
+
       this.isDragging = false;
       this.dragAction = 'none';
       this.activeHandle = null;
-      this.engine.saveState();
+      this.wasAlreadySelectedText = false;
+      this.hasMovedDuringDrag = false;
+
+      if (shouldOpenInlineEdit && sel && sel.type === 'text' && !sel.locked && this.onTextEditRequest) {
+        this.onTextEditRequest(sel);
+        return;
+      }
+
+      if (this.hasMovedDuringDrag || this.initialLayerState) {
+        this.engine.saveState();
+      }
       if (this.onStateChanged) this.onStateChanged();
     }
   }
@@ -187,12 +232,14 @@ export class EditorController {
     const rx = dx * Math.cos(rad) - dy * Math.sin(rad);
     const ry = dx * Math.sin(rad) + dy * Math.cos(rad);
 
+    const invScale = 1 / Math.max(0.1, this.engine.scale || 1);
     const halfW = (layer.width || 100) / 2;
     const halfH = (layer.height || 100) / 2;
-    const tol = 16;
+    const tol = Math.max(16, 16 * invScale);
+    const rotateOffset = Math.max(20, 24 * invScale);
 
     // Check Rotate Handle (top center)
-    if (Math.hypot(rx, ry - (-halfH - 24)) < tol) {
+    if (Math.hypot(rx, ry - (-halfH - rotateOffset)) < tol) {
       return { action: 'rotate', handle: 'top-rotate' };
     }
 
