@@ -39,6 +39,7 @@ export class CanvasEngine {
     // Layer stack (Top to bottom or bottom to top: we render index 0 to N-1)
     this.layers = [];
     this.selectedLayerId = null;
+    this.editingTextLayerId = null;
 
     // Overlays & Guides
     this.showGrid = false;
@@ -127,31 +128,38 @@ export class CanvasEngine {
 
   fitToScreen() {
     const stage = document.getElementById('canvasContainer');
-    let stageW = 0;
-    let stageH = 0;
+    let innerW = 0;
+    let innerH = 0;
 
     if (stage) {
-      const rect = stage.getBoundingClientRect();
-      stageW = rect.width;
-      stageH = rect.height;
+      const style = window.getComputedStyle(stage);
+      const padX = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+      const padY = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+      innerW = stage.clientWidth - padX;
+      innerH = stage.clientHeight - padY;
     }
 
-    if (!stageW || stageW <= 100 || !stageH || stageH <= 100) {
-      stageW = window.innerWidth - 640;
-      stageH = window.innerHeight - 96;
+    if (innerW <= 60 || innerH <= 60) {
+      const isMobile = window.innerWidth <= 768;
+      innerW = isMobile ? window.innerWidth - 32 : Math.max(240, window.innerWidth - 660);
+      innerH = isMobile ? Math.round(window.innerHeight * 0.5) - 32 : Math.max(200, window.innerHeight - 140);
     }
 
-    // Usable padding inside stage
-    const availW = Math.max(300, stageW - 48);
-    const availH = Math.max(200, stageH - 48);
+    // Leave a small safety margin so fit mode never triggers scrollbars or resize loops
+    const availW = Math.max(120, innerW - 8);
+    const availH = Math.max(120, innerH - 8);
 
-    // Calculate maximum fit ratio
     const scaleX = availW / this.width;
     const scaleY = availH / this.height;
     this.baseFitScale = Math.min(scaleX, scaleY);
     this.zoomMultiplier = 1;
 
     this.updateCanvasDisplaySize();
+
+    if (stage) {
+      stage.scrollLeft = 0;
+      stage.scrollTop = 0;
+    }
   }
 
   setZoomMultiplier(mult) {
@@ -160,15 +168,19 @@ export class CanvasEngine {
   }
 
   updateCanvasDisplaySize() {
-    this.canvas.width = this.width;
-    this.canvas.height = this.height;
+    if (this.canvas.width !== this.width) {
+      this.canvas.width = this.width;
+    }
+    if (this.canvas.height !== this.height) {
+      this.canvas.height = this.height;
+    }
 
-    const base = this.baseFitScale || 0.5;
+    const base = this.baseFitScale || 0.25;
     const mult = this.zoomMultiplier || 1;
     this.scale = base * mult;
 
-    const dispWidth = Math.max(50, Math.round(this.width * this.scale));
-    const dispHeight = Math.max(50, Math.round(this.height * this.scale));
+    const dispWidth = Math.max(40, Math.floor(this.width * this.scale));
+    const dispHeight = Math.max(40, Math.floor(this.height * this.scale));
 
     this.canvas.style.width = `${dispWidth}px`;
     this.canvas.style.height = `${dispHeight}px`;
@@ -204,6 +216,9 @@ export class CanvasEngine {
       id = this.selectedLayerId;
     }
     if (!id) return;
+    if (this.editingTextLayerId === id) {
+      this.editingTextLayerId = null;
+    }
     this.layers = this.layers.filter(l => l.id !== id);
     if (this.selectedLayerId === id) {
       this.selectedLayerId = this.layers.length > 0 ? this.layers[this.layers.length - 1].id : null;
@@ -283,6 +298,10 @@ export class CanvasEngine {
     // 2. Render Layers
     for (const layer of this.layers) {
       if (!layer.visible) continue;
+      if (isInteractive && layer.type === 'text' && layer.id === this.editingTextLayerId) {
+        this.measureTextLayer(layer);
+        continue;
+      }
       ctx.save();
       ctx.globalAlpha = (layer.opacity !== undefined ? layer.opacity : 1);
       
@@ -298,7 +317,7 @@ export class CanvasEngine {
       if (this.previewMode !== 'none') this.drawMockupOverlay(ctx, width, height);
 
       const selected = this.getSelectedLayer();
-      if (selected && !selected.locked && this.previewMode === 'none') {
+      if (selected && !selected.locked && this.previewMode === 'none' && selected.id !== this.editingTextLayerId) {
         this.drawSelectionHandle(ctx, selected);
       }
     }
@@ -487,6 +506,35 @@ export class CanvasEngine {
     if (layer.stroke && layer.stroke !== 'transparent' && layer.strokeWidth > 0) ctx.stroke();
   }
 
+  measureTextLayer(layer) {
+    if (!layer || layer.type !== 'text') return;
+    const ctx = this.ctx;
+    const fontSize = layer.fontSize || 48;
+    const fontFamily = layer.fontFamily || 'sans-serif';
+    const fontWeight = layer.fontWeight || 'normal';
+    const fontStyle = layer.fontStyle || 'normal';
+
+    ctx.save();
+    ctx.font = `${fontStyle} ${fontWeight} ${fontSize}px ${fontFamily}`;
+    if (layer.letterSpacing && ctx.letterSpacing !== undefined) {
+      ctx.letterSpacing = `${layer.letterSpacing}px`;
+    }
+    const rawText = layer.text !== undefined ? String(layer.text) : '';
+    const lines = (rawText.length > 0 ? rawText : ' ').split('\n');
+    const lineHeight = fontSize * (layer.lineHeight || 1.3);
+    const totalHeight = lines.length * lineHeight;
+
+    let maxLineWidth = 0;
+    lines.forEach(line => {
+      const metrics = ctx.measureText(line || ' ');
+      if (metrics.width > maxLineWidth) maxLineWidth = metrics.width;
+    });
+    ctx.restore();
+
+    layer.width = Math.max(Math.round(fontSize * 1.5), Math.round(maxLineWidth + fontSize * 0.4));
+    layer.height = Math.max(Math.round(fontSize * 1.2), Math.round(totalHeight + fontSize * 0.2));
+  }
+
   drawText(ctx, layer) {
     const fontSize = layer.fontSize || 48;
     const fontFamily = layer.fontFamily || 'sans-serif';
@@ -580,17 +628,21 @@ export class CanvasEngine {
     const halfW = w / 2;
     const halfH = h / 2;
 
+    const invScale = 1 / Math.max(0.1, this.scale || 1);
+    const lineW = Math.max(1.5, 2 * invScale);
+    const handleSize = Math.max(8, 10 * invScale);
+    const rotateOffset = Math.max(20, 24 * invScale);
+
     ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 2;
-    ctx.setLineDash([6, 4]);
+    ctx.lineWidth = lineW;
+    ctx.setLineDash([6 * invScale, 4 * invScale]);
     ctx.strokeRect(-halfW, -halfH, w, h);
 
     // Handles
     ctx.setLineDash([]);
     ctx.fillStyle = '#ffffff';
     ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 2;
-    const handleSize = 10;
+    ctx.lineWidth = lineW;
 
     const corners = [
       { x: -halfW, y: -halfH },
@@ -607,11 +659,11 @@ export class CanvasEngine {
     // Top Rotate handle
     ctx.beginPath();
     ctx.moveTo(0, -halfH);
-    ctx.lineTo(0, -halfH - 24);
+    ctx.lineTo(0, -halfH - rotateOffset);
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(0, -halfH - 24, 6, 0, Math.PI * 2);
+    ctx.arc(0, -halfH - rotateOffset, Math.max(5, 6 * invScale), 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 

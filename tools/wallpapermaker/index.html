@@ -278,6 +278,12 @@
     <main class="canvas-stage" id="canvasContainer">
       <div class="canvas-viewport" id="canvasViewport">
         <canvas id="mainCanvas"></canvas>
+        <!-- Inline Text Action Toolbar (shown when a text layer is selected) -->
+        <div class="inline-text-toolbar" id="inlineTextToolbar" style="display: none;">
+          <button type="button" class="btn btn-primary inline-text-edit-btn" id="btnInlineEditText">✏️ テキストを編集</button>
+        </div>
+        <!-- Inline Text Editor Overlay (shown when editing text directly on canvas) -->
+        <textarea id="inlineTextEditor" class="inline-text-editor" style="display: none;" spellcheck="false" aria-label="テキストを直接編集"></textarea>
       </div>
     </main>
 

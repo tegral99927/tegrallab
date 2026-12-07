@@ -12,6 +12,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const engine = new CanvasEngine(canvas);
   const editor = new EditorController(engine, canvas);
 
+  // --- UI References ---
+  const zoomSelect = document.getElementById('zoomSelect');
+  const presetSelect = document.getElementById('presetSelect');
+  const customWidthInput = document.getElementById('customWidth');
+  const customHeightInput = document.getElementById('customHeight');
+  const applyCustomSizeBtn = document.getElementById('applyCustomSize');
+  const switchOrientationBtn = document.getElementById('switchOrientation');
+  const inlineTextToolbar = document.getElementById('inlineTextToolbar');
+  const btnInlineEditText = document.getElementById('btnInlineEditText');
+  const inlineTextEditor = document.getElementById('inlineTextEditor');
+
   // Initial setup with requestAnimationFrame and double check after DOM settles
   const initFit = () => {
     engine.fitToScreen();
@@ -20,13 +31,21 @@ document.addEventListener('DOMContentLoaded', () => {
   requestAnimationFrame(initFit);
   setTimeout(initFit, 100);
 
-  // ResizeObserver on stage to dynamically track true container dimensions
+  // ResizeObserver on stage to dynamically track true container dimensions (guarded against loops)
   const stageEl = document.getElementById('canvasContainer');
+  let lastStageW = 0;
+  let lastStageH = 0;
   if (window.ResizeObserver && stageEl) {
     const ro = new ResizeObserver(() => {
+      const w = stageEl.clientWidth;
+      const h = stageEl.clientHeight;
+      if (w === lastStageW && h === lastStageH) return;
+      lastStageW = w;
+      lastStageH = h;
       if (zoomSelect && zoomSelect.value === 'fit') {
         engine.fitToScreen();
         engine.requestRender();
+        updateInlineTextToolbar();
       }
     });
     ro.observe(stageEl);
@@ -36,15 +55,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (zoomSelect && zoomSelect.value === 'fit') {
       engine.fitToScreen();
       engine.requestRender();
+      updateInlineTextToolbar();
     }
   });
-
-  // --- UI References ---
-  const presetSelect = document.getElementById('presetSelect');
-  const customWidthInput = document.getElementById('customWidth');
-  const customHeightInput = document.getElementById('customHeight');
-  const applyCustomSizeBtn = document.getElementById('applyCustomSize');
-  const switchOrientationBtn = document.getElementById('switchOrientation');
 
   // Background UI
   const bgTypeSelect = document.getElementById('bgTypeSelect');
@@ -126,7 +139,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggleCenterLines = document.getElementById('toggleCenterLines');
   const toggleSnap = document.getElementById('toggleSnap');
   const previewModeSelect = document.getElementById('previewModeSelect');
-  const zoomSelect = document.getElementById('zoomSelect');
   const currentResDisplay = document.getElementById('currentResDisplay');
 
   // Export & Project Modals
@@ -295,8 +307,151 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderLayerList();
+    updateInlineTextToolbar();
   }
   editor.onStateChanged = updateUI;
+
+  // --- Inline Text Editing on Canvas ---
+  function positionInlineTextEditor(layer) {
+    if (!inlineTextEditor || !layer) return;
+    const scale = engine.scale || 1;
+    const fontSizePx = Math.max(12, Math.round((layer.fontSize || 48) * scale));
+    const lineHeight = layer.lineHeight || 1.3;
+    const letterSpacingPx = (layer.letterSpacing || 0) * scale;
+
+    engine.measureTextLayer(layer);
+    const boxW = Math.max(120, Math.round((layer.width || 160) * scale) + 24);
+    const lines = String(inlineTextEditor.value || ' ').split('\n');
+    const minH = Math.round(lines.length * fontSizePx * lineHeight + 16);
+    const boxH = Math.max(minH, Math.round((layer.height || 60) * scale) + 12);
+
+    inlineTextEditor.style.left = `${Math.round(layer.x * scale)}px`;
+    inlineTextEditor.style.top = `${Math.round(layer.y * scale)}px`;
+    inlineTextEditor.style.width = `${boxW}px`;
+    inlineTextEditor.style.height = `${boxH}px`;
+    inlineTextEditor.style.fontSize = `${fontSizePx}px`;
+    inlineTextEditor.style.fontFamily = layer.fontFamily || 'sans-serif';
+    inlineTextEditor.style.fontWeight = layer.fontWeight || 'normal';
+    inlineTextEditor.style.fontStyle = layer.fontStyle || 'normal';
+    inlineTextEditor.style.color = layer.color || '#ffffff';
+    inlineTextEditor.style.textAlign = layer.align || 'center';
+    inlineTextEditor.style.lineHeight = String(lineHeight);
+    inlineTextEditor.style.letterSpacing = `${letterSpacingPx}px`;
+    inlineTextEditor.style.transform = `translate(-50%, -50%) rotate(${layer.rotation || 0}deg)`;
+  }
+
+  function updateInlineTextToolbar() {
+    if (!inlineTextToolbar) return;
+    const sel = engine.getSelectedLayer();
+    if (
+      !sel ||
+      sel.type !== 'text' ||
+      sel.locked ||
+      !sel.visible ||
+      engine.previewMode !== 'none' ||
+      engine.editingTextLayerId === sel.id
+    ) {
+      inlineTextToolbar.style.display = 'none';
+      return;
+    }
+
+    const scale = engine.scale || 1;
+    const dispW = Math.round(engine.width * scale);
+    const dispH = Math.round(engine.height * scale);
+    const halfH = ((sel.height || 60) * scale) / 2;
+    let left = Math.round(sel.x * scale);
+    let top = Math.round(sel.y * scale + halfH + 10);
+
+    // Keep toolbar inside canvas viewport bounds
+    left = Math.max(76, Math.min(Math.max(76, dispW - 76), left));
+    if (top > dispH - 36) {
+      top = Math.max(8, Math.round(sel.y * scale - halfH - 42));
+    }
+
+    inlineTextToolbar.style.left = `${left}px`;
+    inlineTextToolbar.style.top = `${top}px`;
+    inlineTextToolbar.style.display = 'flex';
+  }
+
+  function openInlineTextEditor(layer) {
+    if (!inlineTextEditor || !layer || layer.type !== 'text' || layer.locked || engine.previewMode !== 'none') return;
+    engine.selectedLayerId = layer.id;
+    engine.editingTextLayerId = layer.id;
+    if (inlineTextToolbar) inlineTextToolbar.style.display = 'none';
+
+    const currentText = layer.text !== undefined ? String(layer.text) : '';
+    inlineTextEditor.value = currentText;
+    positionInlineTextEditor(layer);
+    inlineTextEditor.style.display = 'block';
+    engine.requestRender();
+
+    requestAnimationFrame(() => {
+      inlineTextEditor.focus();
+      if (currentText === 'Sample Text') {
+        inlineTextEditor.select();
+      } else {
+        inlineTextEditor.setSelectionRange(currentText.length, currentText.length);
+      }
+    });
+  }
+
+  function closeInlineTextEditor(commit = true) {
+    if (!engine.editingTextLayerId) return;
+    const layer = engine.layers.find(l => l.id === engine.editingTextLayerId);
+    if (commit && layer && inlineTextEditor) {
+      layer.text = inlineTextEditor.value;
+      engine.measureTextLayer(layer);
+    }
+    engine.editingTextLayerId = null;
+    if (inlineTextEditor) {
+      inlineTextEditor.style.display = 'none';
+    }
+    if (commit) {
+      engine.saveState();
+    }
+    engine.requestRender();
+    updateUI();
+  }
+
+  editor.onTextEditRequest = (layer) => openInlineTextEditor(layer);
+  editor.onBeforePointerDown = () => {
+    if (engine.editingTextLayerId) {
+      closeInlineTextEditor(true);
+    }
+  };
+
+  if (btnInlineEditText) {
+    btnInlineEditText.addEventListener('pointerdown', (e) => e.stopPropagation());
+    btnInlineEditText.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const sel = engine.getSelectedLayer();
+      if (sel && sel.type === 'text') {
+        openInlineTextEditor(sel);
+      }
+    });
+  }
+
+  if (inlineTextEditor) {
+    inlineTextEditor.addEventListener('pointerdown', (e) => e.stopPropagation());
+    inlineTextEditor.addEventListener('input', () => {
+      const layer = engine.layers.find(l => l.id === engine.editingTextLayerId);
+      if (layer && layer.type === 'text') {
+        layer.text = inlineTextEditor.value;
+        propTextInput.value = layer.text;
+        positionInlineTextEditor(layer);
+      }
+    });
+    inlineTextEditor.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'Escape' || ((e.ctrlKey || e.metaKey) && e.key === 'Enter')) {
+        e.preventDefault();
+        closeInlineTextEditor(true);
+      }
+    });
+    inlineTextEditor.addEventListener('blur', () => {
+      closeInlineTextEditor(true);
+    });
+  }
 
   // --- Render Layer List in Sidebar ---
   function renderLayerList() {
@@ -356,6 +511,8 @@ document.addEventListener('DOMContentLoaded', () => {
   presetSelect.addEventListener('change', () => {
     const preset = RESOLUTION_PRESETS.find(p => p.id === presetSelect.value);
     if (preset) {
+      closeInlineTextEditor(true);
+      if (zoomSelect) zoomSelect.value = 'fit';
       engine.setResolution(preset.width, preset.height);
       updateUI();
     }
@@ -365,12 +522,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const w = parseInt(customWidthInput.value, 10);
     const h = parseInt(customHeightInput.value, 10);
     if (w && h) {
+      closeInlineTextEditor(true);
+      if (zoomSelect) zoomSelect.value = 'fit';
       engine.setResolution(w, h);
       updateUI();
     }
   });
 
   switchOrientationBtn.addEventListener('click', () => {
+    closeInlineTextEditor(true);
+    if (zoomSelect) zoomSelect.value = 'fit';
     engine.setResolution(engine.height, engine.width);
     updateUI();
   });
@@ -449,13 +610,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Add Layers ---
   btnAddText.addEventListener('click', () => {
+    closeInlineTextEditor(true);
     const fontSize = Math.round(Math.min(engine.width, engine.height) * 0.06);
-    // Measure estimated width and height
     const textStr = 'Sample Text';
     const estWidth = Math.round(textStr.length * fontSize * 0.7);
     const estHeight = Math.round(fontSize * 1.4);
 
-    engine.addLayer({
+    const newLayer = engine.addLayer({
       name: '新規テキスト',
       type: 'text',
       text: textStr,
@@ -471,6 +632,7 @@ document.addEventListener('DOMContentLoaded', () => {
       opacity: 1,
       rotation: 0
     });
+    engine.measureTextLayer(newLayer);
     updateUI();
   });
 
@@ -738,6 +900,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnDeleteSelectedLayer = document.getElementById('btnDeleteSelectedLayer');
   if (btnDeleteSelectedLayer) {
     btnDeleteSelectedLayer.addEventListener('click', () => {
+      closeInlineTextEditor(false);
       const sel = engine.getSelectedLayer();
       if (sel) {
         engine.removeLayer(sel.id);
@@ -757,10 +920,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Undo / Redo / Reset
-  btnUndo.addEventListener('click', () => { engine.undo(); updateUI(); });
-  btnRedo.addEventListener('click', () => { engine.redo(); updateUI(); });
+  btnUndo.addEventListener('click', () => { closeInlineTextEditor(false); engine.undo(); updateUI(); });
+  btnRedo.addEventListener('click', () => { closeInlineTextEditor(false); engine.redo(); updateUI(); });
   btnReset.addEventListener('click', () => {
     if (confirm('壁紙の内容を初期リセットしますか？')) {
+      closeInlineTextEditor(false);
       engine.layers = [];
       engine.selectedLayerId = null;
       engine.background = {
@@ -792,8 +956,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   previewModeSelect.addEventListener('change', () => {
+    closeInlineTextEditor(true);
     engine.previewMode = previewModeSelect.value;
     engine.requestRender();
+    updateInlineTextToolbar();
   });
 
   const btnZoomIn = document.getElementById('btnZoomIn');
@@ -803,25 +969,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (btnZoomIn) {
     btnZoomIn.addEventListener('click', () => {
+      closeInlineTextEditor(true);
       let current = engine.zoomMultiplier || 1;
       let next = zoomLevels.find(z => z > current + 0.05) || 2;
       engine.setZoomMultiplier(next);
       zoomSelect.value = String(next);
       engine.requestRender();
+      updateInlineTextToolbar();
     });
   }
 
   if (btnZoomOut) {
     btnZoomOut.addEventListener('click', () => {
+      closeInlineTextEditor(true);
       let current = engine.zoomMultiplier || 1;
       let prev = [...zoomLevels].reverse().find(z => z < current - 0.05) || 0.5;
       engine.setZoomMultiplier(prev);
       zoomSelect.value = String(prev);
       engine.requestRender();
+      updateInlineTextToolbar();
     });
   }
 
   zoomSelect.addEventListener('change', () => {
+    closeInlineTextEditor(true);
     const val = zoomSelect.value;
     if (val === 'fit') {
       engine.setZoomMultiplier(1);
@@ -830,6 +1001,7 @@ document.addEventListener('DOMContentLoaded', () => {
       engine.setZoomMultiplier(parseFloat(val));
     }
     engine.requestRender();
+    updateInlineTextToolbar();
   });
 
   // Random Wallpaper Generator
@@ -850,6 +1022,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Export Modal & Execution ---
   btnOpenExport.addEventListener('click', () => {
+    closeInlineTextEditor(true);
     modalExport.classList.add('active');
   });
 
