@@ -1,0 +1,138 @@
+{
+  "version": "0.1.0-test",
+  "dataSchemaVersion": 1,
+  "resources": {
+    "viewers": {
+      "label": "同時接続者数",
+      "shortLabel": "同接数",
+      "unit": "人",
+      "initial": 0,
+      "min": 0,
+      "max": null,
+      "gaugeReference": 1000,
+      "color": "#38bdf8",
+      "symbol": "LIVE"
+    },
+    "subscribers": {
+      "label": "登録者数",
+      "shortLabel": "登録者",
+      "unit": "人",
+      "initial": 0,
+      "min": 0,
+      "max": null,
+      "gaugeReference": 500,
+      "color": "#c084fc",
+      "symbol": "SUB"
+    },
+    "funds": {
+      "label": "活動資金",
+      "shortLabel": "資金",
+      "unit": "円",
+      "initial": 0,
+      "min": 0,
+      "max": null,
+      "gaugeReference": 10000,
+      "color": "#facc15",
+      "symbol": "JPY"
+    },
+    "energy": {
+      "label": "エネルギー",
+      "shortLabel": "EN",
+      "unit": "",
+      "initial": 5000,
+      "min": 0,
+      "max": 10000,
+      "gaugeReference": 10000,
+      "color": "#34d399",
+      "symbol": "EN"
+    }
+  },
+  "tags": {
+    "stream": "配信",
+    "planning": "企画",
+    "creative": "創作",
+    "social": "交流",
+    "promotion": "宣伝",
+    "prep": "準備",
+    "investment": "投資",
+    "rest": "休養"
+  },
+  "modes": {
+    "quick": {
+      "id": "quick",
+      "name": "クイック",
+      "fullName": "クイックモード",
+      "description": "少ないカードと短いターンでゲームの基本を体験できる簡易モード。",
+      "playtime": "3〜5分",
+      "deckKey": "quick",
+      "deckSize": 10,
+      "initialHandSize": 3,
+      "maxTurns": 7,
+      "seasons": 1,
+      "requiredWins": 1,
+      "missionModeKey": "quick"
+    },
+    "standard": {
+      "id": "standard",
+      "name": "スタンダード",
+      "fullName": "スタンダードモード",
+      "description": "17枚のアクションデッキと15ターンでじっくり戦略を練る基本モード。",
+      "playtime": "5〜15分",
+      "deckKey": "standard",
+      "deckSize": 17,
+      "initialHandSize": 3,
+      "maxTurns": 15,
+      "seasons": 1,
+      "requiredWins": 1,
+      "missionModeKey": "standard"
+    },
+    "three_season": {
+      "id": "three_season",
+      "name": "3回モード",
+      "fullName": "3回モード（3シーズン制）",
+      "description": "3シーズンを通じて熟達・開拓を行い、2シーズン以上の達成で総合勝利。",
+      "playtime": "15〜35分",
+      "deckKey": "three_season",
+      "deckSize": 17,
+      "initialHandSize": 3,
+      "maxTurns": 15,
+      "seasons": 3,
+      "requiredWins": 2,
+      "missionModeKey": "three_season"
+    }
+  },
+  "rules": {
+    "allowPass": false,
+    "noPlayableCardBehavior": "end_season_failed",
+    "missionCheckTiming": "after_event",
+    "zeroEnergyBehavior": "game_over",
+    "allowBonusFromOwnBaseFunds": false,
+    "drawPerTurn": 1,
+    "eventsPerTurn": 1,
+    "recycleEventDiscard": true
+  },
+  "interSeason": {
+    "masteryBonusRate": 0.5,
+    "resetResources": {
+      "viewers": true,
+      "subscribers": true,
+      "funds": true,
+      "energy": true
+    },
+    "rebuildActionDeck": true,
+    "rebuildEventDeck": true,
+    "keepOwnedTalents": true,
+    "keepMasteryLevels": true,
+    "keepSeasonRecords": true
+  },
+  "scoring": {
+    "viewersMultiplier": 1,
+    "subscribersMultiplier": 2,
+    "fundsUnit": 100,
+    "fundsPointsPerUnit": 1,
+    "energyUnit": 100,
+    "energyPointsPerUnit": 1,
+    "missionClearBonus": 1000,
+    "remainingTurnBonus": 50
+  }
+}

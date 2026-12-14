@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>目標達成まで配信中!（テスト作成中）| Streaming Until the Goal!</title>
+    <meta name="description" content="1人用カードゲーム・ライバー活動シミュレーション「目標達成まで配信中!」のデジタル版プロトタイプ（テスト作成中）。">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <!-- Persistent Top Studio Header -->
+    <header class="studio-topbar" role="banner">
+        <div class="studio-topbar-inner">
+            <div class="studio-brand">
+                <button type="button" id="btn-brand-home" class="brand-home-btn" aria-label="タイトル画面へ">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span class="brand-title">目標達成まで配信中!</span>
+                </button>
+                <span class="proto-pill" aria-label="開発段階：テスト作成中">テスト作成中</span>
+                <span id="topbar-version" class="version-pill">v0.1.0-test</span>
+                <span id="topbar-custom-flag" class="custom-flag-pill" hidden>カスタム設定適用中</span>
+            </div>
+            <div class="studio-topbar-actions">
+                <button type="button" id="btn-top-customize" class="topbar-btn">盤面カスタム</button>
+                <button type="button" id="btn-top-catalog" class="topbar-btn">カード一覧</button>
+                <button type="button" id="btn-top-howto" class="topbar-btn">遊び方</button>
+                <button type="button" id="btn-top-save-exit" class="topbar-btn accent" hidden>途中保存してタイトルへ</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Prototype Notice Strip -->
+    <div class="proto-notice-bar" role="note">
+        本ゲームは開発中のプロトタイプです。ルールやカード効果、数値は今後変更される可能性があります。
+    </div>
+
+    <!-- Main Application Viewport -->
+    <main id="app-root" class="app-root" role="main">
+        <!-- View: Title -->
+        <section id="view-title" class="view-section is-active" aria-labelledby="title-heading"></section>
+
+        <!-- View: Game Setup -->
+        <section id="view-setup" class="view-section" aria-labelledby="setup-heading" hidden></section>
+
+        <!-- View: Active Game Board -->
+        <section id="view-game" class="view-section" aria-label="配信ゲーム画面" hidden></section>
+
+        <!-- View: Inter-Season (3-Season Mode) -->
+        <section id="view-inter-season" class="view-section" aria-labelledby="inter-season-heading" hidden></section>
+
+        <!-- View: Result -->
+        <section id="view-result" class="view-section" aria-labelledby="result-heading" hidden></section>
+
+        <!-- View: Card Catalog -->
+        <section id="view-catalog" class="view-section" aria-labelledby="catalog-heading" hidden></section>
+
+        <!-- View: How to Play -->
+        <section id="view-howto" class="view-section" aria-labelledby="howto-heading" hidden></section>
+
+        <!-- View: Play History -->
+        <section id="view-history" class="view-section" aria-labelledby="history-heading" hidden></section>
+
+        <!-- View: Playmat & Sleeve Customizer -->
+        <section id="view-customize" class="view-section" aria-labelledby="customize-heading" hidden></section>
+
+        <!-- View: Developer Test Settings -->
+        <section id="view-dev" class="view-section" aria-labelledby="dev-heading" hidden></section>
+    </main>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Scripts (No external build required, works on both HTTP and file://) -->
+    <script src="./js/data/default-data.js"></script>
+    <script src="./js/core/rng.js"></script>
+    <script src="./js/core/validator.js"></script>
+    <script src="./js/core/data-store.js"></script>
+    <script src="./js/core/effects.js"></script>
+    <script src="./js/core/engine.js"></script>
+    <script src="./js/ui/icons.js"></script>
+    <script src="./js/ui/board-customizer.js"></script>
+    <script src="./js/ui/dev-panel.js"></script>
+    <script src="./js/ui/app.js"></script>
+</body>
+
+</html>

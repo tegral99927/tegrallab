@@ -1,0 +1,107 @@
+[
+  {
+    "id": "talent_singing",
+    "name": "歌唱型ライバー",
+    "type": "talent",
+    "badge": "VOCAL",
+    "accent": "viewers",
+    "description": "歌枠配信による同接増加量+100人",
+    "ability": {
+      "trigger": "onActionCard",
+      "targetCardId": "action_singing_stream",
+      "modifierType": "resourceBonus",
+      "resource": "viewers",
+      "baseValue": 100
+    }
+  },
+  {
+    "id": "talent_gaming",
+    "name": "ゲーム型ライバー",
+    "type": "talent",
+    "badge": "GAMING",
+    "accent": "subscribers",
+    "description": "ゲーム配信による登録者増加量+30人",
+    "ability": {
+      "trigger": "onActionCard",
+      "targetCardId": "action_gaming_stream",
+      "modifierType": "resourceBonus",
+      "resource": "subscribers",
+      "baseValue": 30
+    }
+  },
+  {
+    "id": "talent_chatting",
+    "name": "雑談型ライバー",
+    "type": "talent",
+    "badge": "TALK",
+    "accent": "funds",
+    "description": "雑談配信による資金獲得量+500円",
+    "ability": {
+      "trigger": "onActionCard",
+      "targetCardId": "action_chat_stream",
+      "modifierType": "resourceBonus",
+      "resource": "funds",
+      "baseValue": 500
+    }
+  },
+  {
+    "id": "talent_planning",
+    "name": "企画型ライバー",
+    "type": "talent",
+    "badge": "PLAN",
+    "accent": "energy",
+    "description": "新企画配信に必要なエネルギー-300",
+    "ability": {
+      "trigger": "onActionCard",
+      "targetCardId": "action_new_project_stream",
+      "modifierType": "energyCostReduction",
+      "resource": "energy",
+      "baseValue": 300
+    }
+  },
+  {
+    "id": "talent_mypace",
+    "name": "マイペース型ライバー",
+    "type": "talent",
+    "badge": "CARE",
+    "accent": "energy",
+    "description": "休養によるエネルギー回復量+500",
+    "ability": {
+      "trigger": "onActionCard",
+      "targetCardId": "action_rest",
+      "modifierType": "resourceBonus",
+      "resource": "energy",
+      "baseValue": 500
+    }
+  },
+  {
+    "id": "talent_social",
+    "name": "交流型ライバー",
+    "type": "talent",
+    "badge": "SOCIAL",
+    "accent": "subscribers",
+    "description": "コラボ配信による登録者増加量+50人",
+    "ability": {
+      "trigger": "onActionCard",
+      "targetCardId": "action_collab_stream",
+      "modifierType": "resourceBonus",
+      "resource": "subscribers",
+      "baseValue": 50
+    }
+  },
+  {
+    "id": "talent_creator",
+    "name": "クリエイター型ライバー",
+    "type": "talent",
+    "badge": "CREATOR",
+    "accent": "subscribers",
+    "description": "創作系カード（お絵かき配信など）による登録者増加量+30人",
+    "ability": {
+      "trigger": "onActionCard",
+      "targetTag": "creative",
+      "modifierType": "resourceBonus",
+      "resource": "subscribers",
+      "baseValue": 30
+    }
+  }
+]

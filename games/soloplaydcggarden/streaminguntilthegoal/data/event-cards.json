@@ -1,0 +1,183 @@
+[
+  {
+    "id": "event_featured_recommended",
+    "name": "おすすめに掲載された",
+    "type": "event",
+    "polarity": "positive",
+    "summary": "配信プラットフォームのおすすめ欄に取り上げられた。",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 300 }
+    ]
+  },
+  {
+    "id": "event_clip_viral",
+    "name": "切り抜き動画が話題に",
+    "type": "event",
+    "polarity": "positive",
+    "summary": "リスナーが作った切り抜きが拡散され、新しい視聴者が流入した。",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 200 },
+      { "type": "modifyResource", "resource": "subscribers", "value": 50 }
+    ]
+  },
+  {
+    "id": "event_big_superchat",
+    "name": "大口スーパーチャット",
+    "type": "event",
+    "polarity": "positive",
+    "summary": "熱心なファンから大きな支援が届いた。",
+    "effects": [
+      { "type": "modifyResource", "resource": "funds", "value": 5000 }
+    ]
+  },
+  {
+    "id": "event_new_listeners",
+    "name": "新規リスナーの増加",
+    "type": "event",
+    "polarity": "positive",
+    "summary": "初見リスナーが定着し、チャンネル登録が増えた。",
+    "effects": [
+      { "type": "modifyResource", "resource": "subscribers", "value": 100 }
+    ]
+  },
+  {
+    "id": "event_warm_comments",
+    "name": "温かい応援コメント",
+    "type": "event",
+    "polarity": "positive",
+    "summary": "コメント欄の優しい声に励まされ、元気が湧いた。",
+    "effects": [
+      { "type": "modifyResource", "resource": "energy", "value": 1000 }
+    ]
+  },
+  {
+    "id": "event_liver_shoutout",
+    "name": "他のライバーからの紹介",
+    "type": "event",
+    "polarity": "positive",
+    "summary": "知り合いのライバーが配信で紹介してくれた。",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 150 },
+      { "type": "modifyResource", "resource": "subscribers", "value": 50 }
+    ]
+  },
+  {
+    "id": "event_network_trouble",
+    "name": "通信トラブル",
+    "type": "event",
+    "polarity": "negative",
+    "summary": "回線が不安定になり、一時的に視聴者が離れた。",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": -200 }
+    ]
+  },
+  {
+    "id": "event_schedule_overlap",
+    "name": "配信時間の重複",
+    "type": "event",
+    "polarity": "negative",
+    "summary": "大型配信と時間が重なり、同接が伸び悩んだ。",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": -300 }
+    ]
+  },
+  {
+    "id": "event_viewer_dropoff",
+    "name": "視聴者の離脱",
+    "type": "event",
+    "polarity": "negative",
+    "summary": "時間帯の変わり目で視聴者が減少した。",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": -150 }
+    ]
+  },
+  {
+    "id": "event_fatigue",
+    "name": "活動の疲労",
+    "type": "event",
+    "polarity": "negative",
+    "summary": "連日の配信活動の疲れが表に出てきた。",
+    "effects": [
+      { "type": "modifyResource", "resource": "energy", "value": -1000 }
+    ]
+  },
+  {
+    "id": "event_equipment_failure",
+    "name": "機材の故障",
+    "type": "event",
+    "polarity": "negative",
+    "summary": "周辺機器の不具合で急な修理・買い替え費用が発生した。",
+    "effects": [
+      { "type": "modifyResource", "resource": "funds", "value": -2000 }
+    ]
+  },
+  {
+    "id": "event_subscriber_dip",
+    "name": "登録者の微減",
+    "type": "event",
+    "polarity": "negative",
+    "summary": "アカウント整理や好みの変化により登録者がわずかに減った。",
+    "effects": [
+      { "type": "modifyResource", "resource": "subscribers", "value": -20 }
+    ]
+  },
+  {
+    "id": "event_calm_day",
+    "name": "穏やかな一日",
+    "type": "event",
+    "polarity": "neutral",
+    "summary": "大きな波乱はなく、落ち着いた時間が流れた。",
+    "effects": []
+  },
+  {
+    "id": "event_regular_listeners",
+    "name": "常連リスナーの来訪",
+    "type": "event",
+    "polarity": "neutral",
+    "summary": "いつもの顔ぶれが集まり、ささやかな支援が届いた。",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 50 },
+      { "type": "modifyResource", "resource": "funds", "value": 500 }
+    ]
+  },
+  {
+    "id": "event_policy_review",
+    "name": "活動方針の見直し",
+    "type": "event",
+    "polarity": "neutral",
+    "summary": "瞬間的な注目は落ち着いたが、長期的な支持者を得た。",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": -100 },
+      { "type": "modifyResource", "resource": "subscribers", "value": 30 }
+    ]
+  },
+  {
+    "id": "event_setup_cleanup",
+    "name": "配信環境の整理",
+    "type": "event",
+    "polarity": "neutral",
+    "summary": "デスク周りを整えて費用はかかったが、気分が軽くなった。",
+    "effects": [
+      { "type": "modifyResource", "resource": "funds", "value": -1000 },
+      { "type": "modifyResource", "resource": "energy", "value": 500 }
+    ]
+  },
+  {
+    "id": "event_brief_attention",
+    "name": "一時的な注目",
+    "type": "event",
+    "polarity": "neutral",
+    "summary": "SNSの話題と重なり、一時的に視聴者が集まった。",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 200 }
+    ]
+  },
+  {
+    "id": "event_business_as_usual",
+    "name": "平常運転",
+    "type": "event",
+    "polarity": "neutral",
+    "summary": "いつも通りのペースで配信活動が進んだ。",
+    "effects": []
+  }
+]
