@@ -1,0 +1,557 @@
+/* Solo Play DCG Garden - Dedicated Styles */
+
+:root {
+    --garden-emerald: #34d399;
+    --garden-teal: #14b8a6;
+    --garden-cyan: #00f0ff;
+    --garden-gold: #facc15;
+    --garden-surface: rgba(16, 24, 34, 0.72);
+    --garden-surface-hover: rgba(20, 34, 44, 0.88);
+    --garden-border: rgba(52, 211, 153, 0.24);
+    --garden-border-strong: rgba(52, 211, 153, 0.55);
+}
+
+/* Override ambient circles for botanical-cyber atmosphere */
+body.garden-page .circle-1 {
+    background: #10b981;
+    opacity: 0.28;
+}
+
+body.garden-page .circle-2 {
+    background: #00f0ff;
+    opacity: 0.25;
+}
+
+.garden-container {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+/* Hero Section */
+.garden-hero {
+    padding: 1.5rem 0 2.5rem;
+}
+
+.garden-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.16), rgba(0, 240, 255, 0.16));
+    border: 1px solid var(--garden-border-strong);
+    border-radius: 999px;
+    padding: 0.4rem 1.1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--garden-emerald);
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+}
+
+.garden-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--garden-emerald);
+    box-shadow: 0 0 10px var(--garden-emerald);
+}
+
+.garden-title {
+    font-size: clamp(2.1rem, 5vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    background: linear-gradient(135deg, #ffffff 0%, var(--garden-emerald) 55%, var(--garden-cyan) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.garden-subtitle {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0 auto 0.9rem;
+    max-width: 640px;
+    line-height: 1.6;
+}
+
+.garden-lead {
+    font-size: 0.94rem;
+    color: rgba(255, 255, 255, 0.64);
+    margin: 0 auto 2rem;
+    max-width: 680px;
+    line-height: 1.8;
+}
+
+/* Stats Strip */
+.garden-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 660px;
+    margin: 0 auto;
+}
+
+.garden-stat-card {
+    background: var(--garden-surface);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 1rem 0.75rem;
+    backdrop-filter: blur(10px);
+}
+
+.garden-stat-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--garden-emerald);
+    line-height: 1.2;
+    margin-bottom: 0.25rem;
+}
+
+.garden-stat-label {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.04em;
+}
+
+/* Section Headers */
+.garden-section {
+    margin-top: 3rem;
+}
+
+.garden-section-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.garden-section-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: 0.02em;
+}
+
+.garden-section-caption {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.58);
+    margin: 0;
+}
+
+/* Filter Toolbar */
+.garden-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 1.75rem;
+}
+
+.garden-filter-btn {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.75);
+    padding: 0.5rem 1.05rem;
+    border-radius: 999px;
+    font-family: var(--font-main);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.garden-filter-btn:hover {
+    border-color: var(--garden-border-strong);
+    color: #ffffff;
+    background: rgba(52, 211, 153, 0.1);
+}
+
+.garden-filter-btn.is-active {
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(0, 240, 255, 0.18));
+    border-color: var(--garden-emerald);
+    color: var(--garden-emerald);
+    box-shadow: 0 0 16px rgba(52, 211, 153, 0.2);
+}
+
+/* Game Catalog Grid */
+.dcg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: 1.4rem;
+    text-align: left;
+}
+
+/* DCG Title Card (Card-frame inspired) */
+.dcg-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--garden-surface);
+    border: 1px solid var(--garden-border);
+    border-radius: 18px;
+    padding: 1.35rem;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+    overflow: hidden;
+}
+
+.dcg-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--garden-emerald), var(--garden-cyan));
+    opacity: 0.75;
+}
+
+.dcg-card:hover {
+    transform: translateY(-4px);
+    background: var(--garden-surface-hover);
+    border-color: var(--garden-border-strong);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.36), 0 0 24px rgba(52, 211, 153, 0.12);
+}
+
+.dcg-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.dcg-card-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dcg-card-heading {
+    min-width: 0;
+    flex: 1;
+}
+
+.dcg-status-pill {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    margin-bottom: 0.35rem;
+}
+
+.dcg-status-pill.status-released {
+    background: rgba(52, 211, 153, 0.16);
+    color: var(--garden-emerald);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+}
+
+.dcg-status-pill.status-beta {
+    background: rgba(0, 240, 255, 0.14);
+    color: var(--garden-cyan);
+    border: 1px solid rgba(0, 240, 255, 0.4);
+}
+
+.dcg-status-pill.status-wip {
+    background: rgba(250, 204, 21, 0.14);
+    color: var(--garden-gold);
+    border: 1px solid rgba(250, 204, 21, 0.4);
+}
+
+.dcg-card-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.3;
+}
+
+.dcg-card-subtitle {
+    margin: 0.2rem 0 0;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.dcg-card-desc {
+    margin: 0 0 1rem;
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.65;
+    flex-grow: 1;
+}
+
+.dcg-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.1rem;
+}
+
+.dcg-tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 0.22rem 0.55rem;
+}
+
+.dcg-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dcg-playtime {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.dcg-play-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    background: rgba(52, 211, 153, 0.15);
+    border: 1px solid rgba(52, 211, 153, 0.5);
+    color: var(--garden-emerald);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.48rem 1.05rem;
+    border-radius: 999px;
+    transition: all 0.25s ease;
+}
+
+.dcg-play-btn:hover {
+    background: var(--garden-emerald);
+    color: #081214;
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.45);
+}
+
+.dcg-play-btn.is-disabled {
+    pointer-events: none;
+    opacity: 0.55;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* Empty / Growing Seedbed State */
+.garden-empty-panel {
+    background: linear-gradient(145deg, rgba(16, 28, 34, 0.78), rgba(13, 18, 28, 0.82));
+    border: 1px dashed rgba(52, 211, 153, 0.4);
+    border-radius: 20px;
+    padding: 2.6rem 1.5rem;
+    max-width: 760px;
+    margin: 0 auto 2rem;
+    backdrop-filter: blur(12px);
+}
+
+.garden-empty-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 1rem;
+    display: block;
+    filter: drop-shadow(0 6px 18px rgba(52, 211, 153, 0.28));
+}
+
+.garden-empty-title {
+    margin: 0 0 0.6rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.garden-empty-text {
+    margin: 0 auto;
+    max-width: 520px;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.66);
+    line-height: 1.75;
+}
+
+/* Future Slot Cards (Card-sleeve placeholder visual) */
+.seedbed-slots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+.seedbed-slot {
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 16px;
+    padding: 1.5rem 1.1rem;
+    text-align: center;
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.seedbed-slot:hover {
+    border-color: rgba(52, 211, 153, 0.35);
+    background: rgba(52, 211, 153, 0.04);
+}
+
+.seedbed-slot-num {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--garden-emerald);
+    opacity: 0.85;
+    margin-bottom: 0.55rem;
+}
+
+.seedbed-slot-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.82);
+    margin: 0 0 0.4rem;
+}
+
+.seedbed-slot-desc {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.48);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Concept Pillars */
+.pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+    text-align: left;
+}
+
+.pillar-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 1.35rem;
+    backdrop-filter: blur(8px);
+}
+
+.pillar-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--garden-cyan);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.pillar-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.pillar-desc {
+    margin: 0;
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.62);
+    line-height: 1.65;
+}
+
+/* Related Links */
+.garden-related {
+    margin-top: 3.2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.garden-related-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.garden-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 0.72rem 1.4rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: var(--garden-emerald);
+    background: rgba(52, 211, 153, 0.08);
+    transition: all 0.25s ease;
+}
+
+.garden-secondary-btn:hover {
+    background: var(--garden-emerald);
+    color: #081214;
+    box-shadow: 0 0 20px rgba(52, 211, 153, 0.35);
+    transform: translateY(-2px);
+}
+
+.garden-ghost-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 0.72rem 1.4rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.04);
+    transition: all 0.25s ease;
+}
+
+.garden-ghost-btn:hover {
+    border-color: var(--garden-cyan);
+    color: var(--garden-cyan);
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .garden-container {
+        padding: 1.5rem 1rem 2rem;
+    }
+
+    .garden-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    .garden-stat-value {
+        font-size: 1.25rem;
+    }
+
+    .seedbed-slots,
+    .pillar-grid {
+        grid-template-columns: 1fr;
+    }
+}

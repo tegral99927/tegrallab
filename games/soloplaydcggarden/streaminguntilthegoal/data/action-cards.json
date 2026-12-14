@@ -1,0 +1,374 @@
+[
+  {
+    "id": "action_chat_stream",
+    "name": "雑談配信",
+    "type": "action",
+    "tags": ["stream", "social"],
+    "energyCost": 500,
+    "fundCost": 0,
+    "summary": "バランスよく全リソースを伸ばす基本配信",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 100 },
+      { "type": "modifyResource", "resource": "subscribers", "value": 30 },
+      { "type": "modifyResource", "resource": "funds", "value": 1200 }
+    ],
+    "bonus": {
+      "fundCost": 1000,
+      "label": "企画小物を用意",
+      "effects": [
+        { "type": "modifyResource", "resource": "subscribers", "value": 30 }
+      ]
+    }
+  },
+  {
+    "id": "action_singing_stream",
+    "name": "歌枠配信",
+    "type": "action",
+    "tags": ["stream"],
+    "energyCost": 1000,
+    "fundCost": 0,
+    "summary": "同接数を大きく伸ばす歌唱配信",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 300 }
+    ],
+    "bonus": {
+      "fundCost": 3000,
+      "label": "音響演出を強化",
+      "effects": [
+        { "type": "modifyResource", "resource": "viewers", "value": 300 }
+      ]
+    }
+  },
+  {
+    "id": "action_gaming_stream",
+    "name": "ゲーム配信",
+    "type": "action",
+    "tags": ["stream"],
+    "energyCost": 1000,
+    "fundCost": 0,
+    "summary": "同接・登録者・資金を安定して獲得",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 150 },
+      { "type": "modifyResource", "resource": "subscribers", "value": 70 },
+      { "type": "modifyResource", "resource": "funds", "value": 1000 }
+    ],
+    "bonus": {
+      "fundCost": 2000,
+      "label": "注目タイトルを準備",
+      "effects": [
+        { "type": "modifyResource", "resource": "viewers", "value": 150 }
+      ]
+    }
+  },
+  {
+    "id": "action_long_stream",
+    "name": "長時間配信",
+    "type": "action",
+    "tags": ["stream"],
+    "energyCost": 2500,
+    "fundCost": 0,
+    "summary": "大きなエネルギーを消費して全指標を大幅に伸ばす",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 400 },
+      { "type": "modifyResource", "resource": "subscribers", "value": 150 },
+      { "type": "modifyResource", "resource": "funds", "value": 2000 }
+    ],
+    "bonus": null
+  },
+  {
+    "id": "action_new_project_stream",
+    "name": "新企画配信",
+    "type": "action",
+    "tags": ["stream", "planning"],
+    "energyCost": 1500,
+    "fundCost": 0,
+    "summary": "登録者を獲得し、追加投資で波乱を呼ぶ",
+    "effects": [
+      { "type": "modifyResource", "resource": "subscribers", "value": 100 }
+    ],
+    "bonus": {
+      "fundCost": 5000,
+      "label": "大型企画を実行",
+      "effects": [
+        { "type": "extraEvent", "value": 1 }
+      ]
+    }
+  },
+  {
+    "id": "action_collab_stream",
+    "name": "コラボ配信",
+    "type": "action",
+    "tags": ["stream", "social"],
+    "energyCost": 1500,
+    "fundCost": 0,
+    "summary": "他ライバーとの共演で同接と登録者を拡大",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 250 },
+      { "type": "modifyResource", "resource": "subscribers", "value": 120 }
+    ],
+    "bonus": {
+      "fundCost": 3000,
+      "label": "特別コラボ演出",
+      "effects": [
+        { "type": "modifyResource", "resource": "subscribers", "value": 80 }
+      ]
+    }
+  },
+  {
+    "id": "action_anniversary_stream",
+    "name": "記念配信",
+    "type": "action",
+    "tags": ["stream", "planning"],
+    "energyCost": 1500,
+    "fundCost": 0,
+    "summary": "注目度と活動資金を大きく稼ぐ特別枠",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 300 },
+      { "type": "modifyResource", "resource": "funds", "value": 3000 }
+    ],
+    "bonus": {
+      "fundCost": 2000,
+      "label": "記念グッズ連動",
+      "effects": [
+        { "type": "modifyResource", "resource": "viewers", "value": 200 }
+      ]
+    }
+  },
+  {
+    "id": "action_endurance_stream",
+    "name": "耐久配信",
+    "type": "action",
+    "tags": ["stream", "planning"],
+    "energyCost": 3000,
+    "fundCost": 0,
+    "summary": "高負荷と引き換えに最大級のリターンを得る",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 500 },
+      { "type": "modifyResource", "resource": "subscribers", "value": 150 },
+      { "type": "modifyResource", "resource": "funds", "value": 4000 }
+    ],
+    "bonus": null
+  },
+  {
+    "id": "action_short_video",
+    "name": "ショート動画投稿",
+    "type": "action",
+    "tags": ["promotion"],
+    "energyCost": 500,
+    "fundCost": 0,
+    "summary": "低消費で着実に登録者と動画収益を得る",
+    "effects": [
+      { "type": "modifyResource", "resource": "subscribers", "value": 80 },
+      { "type": "modifyResource", "resource": "funds", "value": 500 }
+    ],
+    "bonus": {
+      "fundCost": 1000,
+      "label": "編集を外注",
+      "effects": [
+        { "type": "modifyResource", "resource": "subscribers", "value": 40 }
+      ]
+    }
+  },
+  {
+    "id": "action_sns_promo",
+    "name": "SNSでの宣伝",
+    "type": "action",
+    "tags": ["promotion"],
+    "energyCost": 300,
+    "fundCost": 0,
+    "summary": "軽いコストで配信前の注目度を高める",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 100 },
+      { "type": "modifyResource", "resource": "subscribers", "value": 20 }
+    ],
+    "bonus": {
+      "fundCost": 1000,
+      "label": "プロモーション投稿",
+      "effects": [
+        { "type": "modifyResource", "resource": "viewers", "value": 150 }
+      ]
+    }
+  },
+  {
+    "id": "action_fan_interaction",
+    "name": "ファン交流",
+    "type": "action",
+    "tags": ["social"],
+    "energyCost": 500,
+    "fundCost": 0,
+    "summary": "コミュニティを温めて登録者と資金を得る",
+    "effects": [
+      { "type": "modifyResource", "resource": "subscribers", "value": 50 },
+      { "type": "modifyResource", "resource": "funds", "value": 2000 }
+    ],
+    "bonus": null
+  },
+  {
+    "id": "action_equipment_upgrade",
+    "name": "機材のアップグレード",
+    "type": "action",
+    "tags": ["investment"],
+    "energyCost": 0,
+    "fundCost": 3000,
+    "summary": "資金3000円を投資し、以後の配信系カードの同接+50",
+    "effects": [
+      {
+        "type": "addBuff",
+        "buffId": "equipment_upgrade",
+        "name": "機材アップグレード",
+        "scope": "persistent",
+        "targetTag": "stream",
+        "resource": "viewers",
+        "value": 50
+      }
+    ],
+    "bonus": null
+  },
+  {
+    "id": "action_stream_prep",
+    "name": "配信の準備",
+    "type": "action",
+    "tags": ["prep"],
+    "energyCost": 500,
+    "fundCost": 0,
+    "summary": "次の配信系カードによる同接増加量+200",
+    "effects": [
+      {
+        "type": "addBuff",
+        "buffId": "stream_prep",
+        "name": "配信の準備",
+        "scope": "next_matching_action",
+        "targetTag": "stream",
+        "resource": "viewers",
+        "value": 200
+      }
+    ],
+    "bonus": null
+  },
+  {
+    "id": "action_stream_analysis",
+    "name": "配信分析",
+    "type": "action",
+    "tags": ["prep"],
+    "energyCost": 300,
+    "fundCost": 0,
+    "summary": "アクションカードを1枚追加で引く",
+    "effects": [
+      { "type": "drawCards", "value": 1 }
+    ],
+    "bonus": null
+  },
+  {
+    "id": "action_rest",
+    "name": "休養",
+    "type": "action",
+    "tags": ["rest"],
+    "energyCost": 0,
+    "fundCost": 0,
+    "summary": "しっかり休んでエネルギーを回復する",
+    "effects": [
+      { "type": "modifyResource", "resource": "energy", "value": 2000 }
+    ],
+    "bonus": {
+      "fundCost": 3000,
+      "label": "贅沢なケアを追加",
+      "effects": [
+        { "type": "modifyResource", "resource": "energy", "value": 2000 }
+      ]
+    }
+  },
+  {
+    "id": "action_refresh",
+    "name": "リフレッシュ",
+    "type": "action",
+    "tags": ["rest"],
+    "energyCost": 0,
+    "fundCost": 0,
+    "summary": "大きくエネルギーを回復して次の勝負へ備える",
+    "effects": [
+      { "type": "modifyResource", "resource": "energy", "value": 3000 }
+    ],
+    "bonus": null
+  },
+  {
+    "id": "action_drawing_stream",
+    "name": "お絵かき配信",
+    "type": "action",
+    "tags": ["stream", "creative"],
+    "energyCost": 800,
+    "fundCost": 0,
+    "summary": "イラスト制作を見せながらコアファンと資金をバランスよく獲得",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 120 },
+      { "type": "modifyResource", "resource": "subscribers", "value": 60 },
+      { "type": "modifyResource", "resource": "funds", "value": 1200 }
+    ],
+    "bonus": {
+      "fundCost": 2000,
+      "label": "タイムラプス動画を公開",
+      "effects": [
+        { "type": "modifyResource", "resource": "viewers", "value": 80 },
+        { "type": "modifyResource", "resource": "subscribers", "value": 60 }
+      ]
+    }
+  },
+  {
+    "id": "action_goods_creation",
+    "name": "自作グッズ企画",
+    "type": "action",
+    "tags": ["planning", "creative"],
+    "energyCost": 800,
+    "fundCost": 0,
+    "summary": "自作イラストやデザインを活かして活動資金と登録者を伸ばす",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 80 },
+      { "type": "modifyResource", "resource": "subscribers", "value": 40 },
+      { "type": "modifyResource", "resource": "funds", "value": 2000 }
+    ],
+    "bonus": {
+      "fundCost": 1500,
+      "label": "限定特典を追加制作",
+      "effects": [
+        { "type": "modifyResource", "resource": "funds", "value": 3000 },
+        { "type": "modifyResource", "resource": "subscribers", "value": 30 }
+      ]
+    }
+  },
+  {
+    "id": "action_music_production_stream",
+    "name": "楽曲制作配信",
+    "type": "action",
+    "tags": ["stream", "creative"],
+    "energyCost": 1200,
+    "fundCost": 0,
+    "summary": "オリジナル楽曲やBGMの制作過程を配信して支持者を増やす",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 150 },
+      { "type": "modifyResource", "resource": "subscribers", "value": 90 },
+      { "type": "modifyResource", "resource": "funds", "value": 1000 }
+    ],
+    "bonus": {
+      "fundCost": 2500,
+      "label": "MIX・マスタリング強化",
+      "effects": [
+        { "type": "modifyResource", "resource": "viewers", "value": 200 },
+        { "type": "modifyResource", "resource": "subscribers", "value": 50 }
+      ]
+    }
+  },
+  {
+    "id": "action_work_stream",
+    "name": "作業雑談配信",
+    "type": "action",
+    "tags": ["stream", "creative", "social"],
+    "energyCost": 400,
+    "fundCost": 0,
+    "summary": "低コストで創作作業と雑談を両立する安定枠",
+    "effects": [
+      { "type": "modifyResource", "resource": "viewers", "value": 80 },
+      { "type": "modifyResource", "resource": "subscribers", "value": 40 },
+      { "type": "modifyResource", "resource": "funds", "value": 600 }
+    ],
+    "bonus": null
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "quick": {
+    "expectedSize": 10,
+    "cards": [
+      { "id": "action_chat_stream", "count": 1 },
+      { "id": "action_drawing_stream", "count": 1 },
+      { "id": "action_gaming_stream", "count": 1 },
+      { "id": "action_singing_stream", "count": 1 },
+      { "id": "action_new_project_stream", "count": 1 },
+      { "id": "action_anniversary_stream", "count": 1 },
+      { "id": "action_short_video", "count": 1 },
+      { "id": "action_sns_promo", "count": 1 },
+      { "id": "action_rest", "count": 2 }
+    ]
+  },
+  "standard": {
+    "expectedSize": 17,
+    "cards": [
+      { "id": "action_chat_stream", "count": 1 },
+      { "id": "action_singing_stream", "count": 1 },
+      { "id": "action_gaming_stream", "count": 1 },
+      { "id": "action_drawing_stream", "count": 1 },
+      { "id": "action_goods_creation", "count": 1 },
+      { "id": "action_long_stream", "count": 1 },
+      { "id": "action_new_project_stream", "count": 1 },
+      { "id": "action_collab_stream", "count": 1 },
+      { "id": "action_anniversary_stream", "count": 1 },
+      { "id": "action_endurance_stream", "count": 1 },
+      { "id": "action_short_video", "count": 1 },
+      { "id": "action_sns_promo", "count": 1 },
+      { "id": "action_fan_interaction", "count": 1 },
+      { "id": "action_stream_prep", "count": 1 },
+      { "id": "action_rest", "count": 2 },
+      { "id": "action_refresh", "count": 1 }
+    ]
+  },
+  "three_season": {
+    "expectedSize": 17,
+    "cards": [
+      { "id": "action_chat_stream", "count": 1 },
+      { "id": "action_singing_stream", "count": 1 },
+      { "id": "action_gaming_stream", "count": 1 },
+      { "id": "action_drawing_stream", "count": 1 },
+      { "id": "action_goods_creation", "count": 1 },
+      { "id": "action_long_stream", "count": 1 },
+      { "id": "action_new_project_stream", "count": 1 },
+      { "id": "action_collab_stream", "count": 1 },
+      { "id": "action_anniversary_stream", "count": 1 },
+      { "id": "action_endurance_stream", "count": 1 },
+      { "id": "action_short_video", "count": 1 },
+      { "id": "action_sns_promo", "count": 1 },
+      { "id": "action_fan_interaction", "count": 1 },
+      { "id": "action_stream_prep", "count": 1 },
+      { "id": "action_rest", "count": 2 },
+      { "id": "action_refresh", "count": 1 }
+    ]
+  }
+}

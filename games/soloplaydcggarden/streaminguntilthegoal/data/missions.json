@@ -1,0 +1,136 @@
+[
+  {
+    "id": "mission_big_crowd",
+    "name": "大盛況の配信",
+    "type": "mission",
+    "description": "注目度を一気に高め、大規模な同接を達成する。",
+    "targetsByMode": {
+      "quick": [
+        { "kind": "resource", "resource": "viewers", "operator": ">=", "value": 600 }
+      ],
+      "standard": [
+        { "kind": "resource", "resource": "viewers", "operator": ">=", "value": 1000 }
+      ],
+      "three_season": [
+        { "kind": "resource", "resource": "viewers", "operator": ">=", "value": 1000 }
+      ]
+    }
+  },
+  {
+    "id": "mission_newcomer_growth",
+    "name": "新人ライバーの成長",
+    "type": "mission",
+    "description": "継続的な発信で着実に登録者を増やす。",
+    "targetsByMode": {
+      "quick": [
+        { "kind": "resource", "resource": "subscribers", "operator": ">=", "value": 250 }
+      ],
+      "standard": [
+        { "kind": "resource", "resource": "subscribers", "operator": ">=", "value": 500 }
+      ],
+      "three_season": [
+        { "kind": "resource", "resource": "subscribers", "operator": ">=", "value": 500 }
+      ]
+    }
+  },
+  {
+    "id": "mission_secure_funds",
+    "name": "活動資金の確保",
+    "type": "mission",
+    "description": "今後の展開に向けて十分な活動資金を貯める。",
+    "targetsByMode": {
+      "quick": [
+        { "kind": "resource", "resource": "funds", "operator": ">=", "value": 4500 }
+      ],
+      "standard": [
+        { "kind": "resource", "resource": "funds", "operator": ">=", "value": 8500 }
+      ],
+      "three_season": [
+        { "kind": "resource", "resource": "funds", "operator": ">=", "value": 8500 }
+      ]
+    }
+  },
+  {
+    "id": "mission_complete_deck",
+    "name": "活動をやり遂げる",
+    "type": "mission",
+    "description": "予定したアクションデッキをすべて引き切り、成果と余力を残して完走する。",
+    "targetsByMode": {
+      "quick": [
+        { "kind": "deckRemaining", "operator": "==", "value": 0 },
+        { "kind": "resource", "resource": "subscribers", "operator": ">=", "value": 250 },
+        { "kind": "resource", "resource": "energy", "operator": ">=", "value": 3500 }
+      ],
+      "standard": [
+        { "kind": "deckRemaining", "operator": "==", "value": 0 },
+        { "kind": "resource", "resource": "subscribers", "operator": ">=", "value": 300 },
+        { "kind": "resource", "resource": "energy", "operator": ">=", "value": 1500 }
+      ],
+      "three_season": [
+        { "kind": "deckRemaining", "operator": "==", "value": 0 },
+        { "kind": "resource", "resource": "subscribers", "operator": ">=", "value": 300 },
+        { "kind": "resource", "resource": "energy", "operator": ">=", "value": 1500 }
+      ]
+    }
+  },
+  {
+    "id": "mission_stable_activity",
+    "name": "安定した活動",
+    "type": "mission",
+    "description": "無理のないコンディションを保ちつつ登録者を伸ばす。",
+    "targetsByMode": {
+      "quick": [
+        { "kind": "resource", "resource": "subscribers", "operator": ">=", "value": 150 },
+        { "kind": "resource", "resource": "energy", "operator": ">=", "value": 3000 }
+      ],
+      "standard": [
+        { "kind": "resource", "resource": "subscribers", "operator": ">=", "value": 300 },
+        { "kind": "resource", "resource": "energy", "operator": ">=", "value": 3000 }
+      ],
+      "three_season": [
+        { "kind": "resource", "resource": "subscribers", "operator": ">=", "value": 300 },
+        { "kind": "resource", "resource": "energy", "operator": ">=", "value": 3000 }
+      ]
+    }
+  },
+  {
+    "id": "mission_rising_star",
+    "name": "小さな人気者",
+    "type": "mission",
+    "description": "瞬間的な盛り上がりも、長期的なファンも両立する。",
+    "targetsByMode": {
+      "quick": [
+        { "kind": "resource", "resource": "viewers", "operator": ">=", "value": 350 },
+        { "kind": "resource", "resource": "subscribers", "operator": ">=", "value": 150 }
+      ],
+      "standard": [
+        { "kind": "resource", "resource": "viewers", "operator": ">=", "value": 500 },
+        { "kind": "resource", "resource": "subscribers", "operator": ">=", "value": 300 }
+      ],
+      "three_season": [
+        { "kind": "resource", "resource": "viewers", "operator": ">=", "value": 500 },
+        { "kind": "resource", "resource": "subscribers", "operator": ">=", "value": 300 }
+      ]
+    }
+  },
+  {
+    "id": "mission_steady_management",
+    "name": "堅実な活動経営",
+    "type": "mission",
+    "description": "支持者と活動資金をバランスよく蓄える。",
+    "targetsByMode": {
+      "quick": [
+        { "kind": "resource", "resource": "subscribers", "operator": ">=", "value": 150 },
+        { "kind": "resource", "resource": "funds", "operator": ">=", "value": 2500 }
+      ],
+      "standard": [
+        { "kind": "resource", "resource": "subscribers", "operator": ">=", "value": 300 },
+        { "kind": "resource", "resource": "funds", "operator": ">=", "value": 4500 }
+      ],
+      "three_season": [
+        { "kind": "resource", "resource": "subscribers", "operator": ">=", "value": 300 },
+        { "kind": "resource", "resource": "funds", "operator": ">=", "value": 4500 }
+      ]
+    }
+  }
+]
