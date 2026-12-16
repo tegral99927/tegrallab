@@ -57,14 +57,15 @@ test('2. クイックモード10枚 / スタンダード17枚 / 3回モード17�
     assert.equal(buildDeckIds(defaultData.decks.three_season).length, 17);
 });
 
-test('3. 山札0枚到達後もスキップして最大ターンまで正常進行（スタンダード15ターン完走）', () => {
+test('3. スタンダード14ターン完走と山札0枚スキップ進行の検証', () => {
     const engine = new GameEngine(defaultData);
     engine.startNewGame({
         modeId: 'standard',
-        talentId: 'talent_singing',
+        forcedTalentId: 'talent_singing',
         forcedMissionId: 'mission_big_crowd',
         seed: '999001'
     });
+    assert.equal(engine.state.maxTurns, 14, 'スタンダードモードは最大14ターンであること');
     // 初期手札3 + ターン1ドロー1 = 手札4, 山札残り13
     assert.equal(engine.state.hand.length, 4);
     assert.equal(engine.state.actionDeck.length, 13);
@@ -73,12 +74,7 @@ test('3. 山札0枚到達後もスキップして最大ターンまで正常進�
     const passAttempt = engine.passTurn();
     assert.equal(passAttempt.ok, false);
 
-    let deckHitZeroBeforeEnd = false;
     while (engine.state.phase === 'action') {
-        if (engine.state.actionDeck.length === 0 && engine.state.turn < engine.state.maxTurns) {
-            deckHitZeroBeforeEnd = true;
-        }
-        // 未達成のまま15ターン完走を検証するためエネルギーを維持し低同接カード優先で使用
         engine.devSetResources({ viewers: 0, energy: 5000 });
         const playable = engine.state.hand.find((inst) => {
             const def = defaultData.actionCards.find((c) => c.id === inst.cardId);
@@ -88,13 +84,42 @@ test('3. 山札0枚到達後もスキップして最大ターンまで正常進�
         const res = engine.playActionCard(playable.uid, false);
         assert.equal(res.ok, true);
     }
-    assert.equal(deckHitZeroBeforeEnd, true, '最大ターン到達前に山札が0枚になること');
     assert.equal(engine.state.phase, 'finished');
-    assert.equal(engine.state.turn, 15);
+    assert.equal(engine.state.turn, 14);
+    assert.equal(engine.state.actionDeck.length, 0, '14ターン目で17枚デッキをぴったり引き切ること');
     assert.equal(engine.state.finalSummary.victory, false);
+
+    // 3回モードも各シーズン最大14ターンに揃っていること
+    assert.equal(defaultData.config.modes.three_season.maxTurns, 14);
+
+    // カスタム15ターン設定で最大ターン到達前に山札0枚になってもスキップして完走できること
+    const custom15 = JSON.parse(JSON.stringify(defaultData));
+    custom15.config.modes.three_season.maxTurns = 15;
+    const eng15 = new GameEngine(custom15);
+    eng15.startNewGame({
+        modeId: 'three_season',
+        talentId: 'talent_singing',
+        forcedMissionId: 'mission_big_crowd',
+        seed: '999002'
+    });
+    let deckHitZeroBeforeEnd = false;
+    while (eng15.state.phase === 'action') {
+        if (eng15.state.actionDeck.length === 0 && eng15.state.turn < eng15.state.maxTurns) {
+            deckHitZeroBeforeEnd = true;
+        }
+        eng15.devSetResources({ viewers: 0, energy: 5000 });
+        const playable = eng15.state.hand.find((inst) => {
+            const def = custom15.actionCards.find((c) => c.id === inst.cardId);
+            return effects.evaluateCardPlayability(eng15.state, def, false, custom15).canPlay;
+        });
+        eng15.playActionCard(playable.uid, false);
+    }
+    assert.equal(deckHitZeroBeforeEnd, true);
+    assert.equal(eng15.state.turn, 15);
+    assert.equal(eng15.state.phase, 'inter_season');
 });
 
-test('4. エネルギー不足時は使用不可・エネルギー0到達時点でゲーム強制終了（アクション・イベント・3回モード）', () => {
+test('4. エネルギー不足時は使用不可・エネルギー0で1シーズンはゲーム終了／3回モードはシーズンのみ終了', () => {
     const engine = new GameEngine(defaultData);
     engine.startNewGame({
         modeId: 'standard',
@@ -114,7 +139,7 @@ test('4. エネルギー不足時は使用不可・エネルギー0到達時点�
     assert.equal(failRes.ok, false);
     assert.match(failRes.error, /エネルギー不足/);
 
-    // アクション使用でエネルギーがちょうど0になると即ゲーム強制終了
+    // スタンダード（1シーズン）でアクション使用によりエネルギー0 -> 即ゲーム終了
     const depleteRes = engine.playActionCard(chatInst.uid, false);
     assert.equal(depleteRes.ok, true);
     assert.equal(engine.state.resources.energy, 0);
@@ -122,7 +147,7 @@ test('4. エネルギー不足時は使用不可・エネルギー0到達時点�
     assert.equal(engine.state.finalSummary.victory, false);
     assert.equal(engine.state.finalSummary.forcedGameOverReason, 'energy_depleted');
 
-    // 3回モードでイベント「活動の疲労」によりエネルギー0になった場合も即ゲーム全体が強制終了
+    // 3回モードのシーズン1でイベント「活動の疲労」によりエネルギー0 -> シーズンのみ終了し、モード自体は継続（inter_seasonへ）
     const custom = JSON.parse(JSON.stringify(defaultData));
     custom.eventCards = [custom.eventCards.find((e) => e.id === 'event_fatigue')]; // EN -1000
     const threeEng = new GameEngine(custom);
@@ -133,13 +158,31 @@ test('4. エネルギー不足時は使用不可・エネルギー0到達時点�
         seed: '100099'
     });
     threeEng.devSetResources({ energy: 1000 });
-    threeEng.devAddCardToHand('action_sns_promo'); // EN -300 -> 残700 -> イベント -1000 -> 0で強制終了
+    threeEng.devAddCardToHand('action_sns_promo'); // EN -300 -> 残700 -> イベント -1000 -> 0でS1終了
     const snsUid = threeEng.state.hand.find((h) => h.cardId === 'action_sns_promo').uid;
     threeEng.playActionCard(snsUid, false);
     assert.equal(threeEng.state.resources.energy, 0);
-    assert.equal(threeEng.state.phase, 'finished', 'シーズン間へ行かずゲーム全体が強制終了すること');
+    assert.equal(threeEng.state.phase, 'inter_season', '3回モードS1のEN0ではゲーム終了せずシーズン間へ進むこと');
+    assert.equal(threeEng.state.seasonRecords[0].achieved, false);
+    assert.equal(threeEng.state.seasonRecords[0].endReason, 'energy_depleted');
+
+    // S2へ進むとエネルギーが初期値5000に回復して続行できる
+    const nextRes = threeEng.proceedInterSeason({ type: 'continue', forcedMissionId: 'mission_big_crowd' });
+    assert.equal(nextRes.ok, true);
+    assert.equal(threeEng.state.currentSeason, 2);
+    assert.equal(threeEng.state.resources.energy, 5000);
+
+    // S2でもエネルギー0（2連敗＝BO3敗北確定）-> 3シーズン目を行わず最終結果へ
+    threeEng.devSetResources({ energy: 1000 });
+    threeEng.devAddCardToHand('action_sns_promo');
+    const snsUid2 = threeEng.state.hand.find((h) => h.cardId === 'action_sns_promo').uid;
+    threeEng.playActionCard(snsUid2, false);
+    assert.equal(threeEng.state.phase, 'finished', '2連敗確定により3シーズン目なしで終了');
+    assert.equal(threeEng.state.seasonRecords.length, 2);
+    assert.equal(threeEng.state.finalSummary.wins, 0);
+    assert.equal(threeEng.state.finalSummary.losses, 2);
+    assert.equal(threeEng.state.finalSummary.decidedEarly, true);
     assert.equal(threeEng.state.finalSummary.victory, false);
-    assert.equal(threeEng.state.finalSummary.forcedGameOverReason, 'energy_depleted');
 });
 
 test('5. 活動資金不足時は追加経費を支払えず、同カード基本資金での相殺も不可', () => {
@@ -253,7 +296,32 @@ test('7. タレント能力6種と継続バフ・次回バフ・追加ドロー�
     assert.equal(engine2.state.lastTurnEvents.length, 2);
 });
 
-test('8. 3回モードの3シーズン完走・熟達累積・開拓・2勝で総合勝利', () => {
+test('8. 3回モードのBO3決着（2連勝早期決着）および1勝1敗→S3勝利・熟達・開拓の検証', () => {
+    // 8-A: 2シーズン連続達成（2勝0敗）で3シーズン目を行わず総合勝利
+    const bo3Win = new GameEngine(defaultData);
+    bo3Win.startNewGame({
+        modeId: 'three_season',
+        talentId: 'talent_singing',
+        forcedMissionId: 'mission_big_crowd',
+        seed: '300099'
+    });
+    bo3Win.devSetResources({ viewers: 2000, energy: 5000 });
+    bo3Win.devAddCardToHand('action_rest');
+    bo3Win.playActionCard(bo3Win.state.hand[bo3Win.state.hand.length - 1].uid, false);
+    assert.equal(bo3Win.state.phase, 'inter_season');
+    bo3Win.proceedInterSeason({ type: 'mastery', forcedMissionId: 'mission_newcomer_growth' });
+
+    bo3Win.devSetResources({ subscribers: 1000, energy: 5000 });
+    bo3Win.devAddCardToHand('action_rest');
+    bo3Win.playActionCard(bo3Win.state.hand[bo3Win.state.hand.length - 1].uid, false);
+    assert.equal(bo3Win.state.phase, 'finished', '2連勝で3シーズン目を行わず終了すること');
+    assert.equal(bo3Win.state.seasonRecords.length, 2);
+    assert.equal(bo3Win.state.finalSummary.wins, 2);
+    assert.equal(bo3Win.state.finalSummary.losses, 0);
+    assert.equal(bo3Win.state.finalSummary.decidedEarly, true);
+    assert.equal(bo3Win.state.finalSummary.victory, true);
+
+    // 8-B: 1勝1敗（S1達成→熟達→S2未達成→開拓）でシーズン3へ進み、3シーズン完走で2勝1敗総合勝利
     const engine = new GameEngine(defaultData);
     engine.startNewGame({
         modeId: 'three_season',
@@ -273,7 +341,7 @@ test('8. 3回モードの3シーズン完走・熟達累積・開拓・2勝で�
     // シーズン1→2: 「熟達」を選択
     const inter1 = engine.proceedInterSeason({
         type: 'mastery',
-        forcedMissionId: 'mission_newcomer_growth'
+        forcedMissionId: 'mission_secure_funds'
     });
     assert.equal(inter1.ok, true);
     assert.equal(engine.state.currentSeason, 2);
@@ -281,18 +349,18 @@ test('8. 3回モードの3シーズン完走・熟達累積・開拓・2勝で�
     assert.equal(engine.state.resources.viewers, 0, 'シーズン間でリソースがリセットされる');
     assert.equal(engine.state.resources.energy, 5000);
 
-    // Season 2: 達成させる
-    engine.devSetResources({ subscribers: 1000, energy: 5000 });
-    engine.devAddCardToHand('action_rest');
+    // Season 2: 未達成（EN0によるシーズン終了）-> 1勝1敗なのでS3へ進める
+    engine.devSetResources({ energy: 500 });
+    engine.devAddCardToHand('action_chat_stream');
     engine.playActionCard(engine.state.hand[engine.state.hand.length - 1].uid, false);
     assert.equal(engine.state.phase, 'inter_season');
-    assert.equal(engine.state.seasonRecords[1].achieved, true);
+    assert.equal(engine.state.seasonRecords[1].achieved, false);
 
     // シーズン2→3: 「開拓」でゲーム型ライバーを純粋追加（歌唱型＋ゲーム型の両方が同時に有効）
     const inter2 = engine.proceedInterSeason({
         type: 'pioneer',
         unlockTalentId: 'talent_gaming',
-        forcedMissionId: 'mission_secure_funds'
+        forcedMissionId: 'mission_newcomer_growth'
     });
     assert.equal(inter2.ok, true);
     assert.equal(engine.state.currentSeason, 3);
@@ -306,18 +374,14 @@ test('8. 3回モードの3シーズン完走・熟達累積・開拓・2勝で�
     assert.equal(singPrev.outcome.rawDeltas.viewers, 300 + 150, '既存の歌唱型（熟達Lv.1）が維持発動');
     assert.equal(gamePrev.outcome.rawDeltas.subscribers, 70 + 30, '開拓追加したゲーム型も同時に発動');
 
-    // Season 3: 未達成のまま終了させる
-    while (engine.state.phase === 'action') {
-        engine.devSetResources({ funds: 0, energy: 5000 });
-        const playable = engine.state.hand.find((inst) => {
-            const def = defaultData.actionCards.find((c) => c.id === inst.cardId);
-            return effects.evaluateCardPlayability(engine.state, def, false, defaultData).canPlay;
-        });
-        engine.playActionCard(playable.uid, false);
-    }
+    // Season 3: 達成して2勝1敗で総合勝利
+    engine.devSetResources({ subscribers: 1000, energy: 5000 });
+    engine.devAddCardToHand('action_rest');
+    engine.playActionCard(engine.state.hand[engine.state.hand.length - 1].uid, false);
     assert.equal(engine.state.phase, 'finished');
     assert.equal(engine.state.seasonRecords.length, 3);
     assert.equal(engine.state.finalSummary.wins, 2);
+    assert.equal(engine.state.finalSummary.losses, 1);
     assert.equal(engine.state.finalSummary.victory, true, '3シーズン中2勝で総合勝利');
     const sumScore = engine.state.seasonRecords.reduce((a, r) => a + r.score.total, 0);
     assert.equal(engine.state.finalSummary.totalScore, sumScore);
