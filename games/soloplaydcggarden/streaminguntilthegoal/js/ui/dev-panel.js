@@ -164,8 +164,8 @@
                         <div class="form-field">
                             <label class="form-label" for="dev-zero-energy">エネルギー0時の挙動</label>
                             <select id="dev-zero-energy" class="form-control" data-cfg-rule="zeroEnergyBehavior">
-                                <option value="game_over" ${cfg.rules.zeroEnergyBehavior === 'game_over' ? 'selected' : ''}>0になった時点で即ゲーム強制終了（現行ルール）</option>
-                                <option value="allow_recover_only" ${cfg.rules.zeroEnergyBehavior !== 'game_over' ? 'selected' : ''}>回復カードがあれば続行可能（旧ルール比較用）</option>
+                                <option value="season_end" ${cfg.rules.zeroEnergyBehavior === 'season_end' || cfg.rules.zeroEnergyBehavior === 'game_over' ? 'selected' : ''}>0になった時点でシーズン強制終了（1シーズンはゲーム終了・現行ルール）</option>
+                                <option value="allow_recover_only" ${cfg.rules.zeroEnergyBehavior === 'allow_recover_only' ? 'selected' : ''}>回復カードがあれば続行可能（旧ルール比較用）</option>
                             </select>
                         </div>
                         <div class="form-field">

@@ -732,9 +732,13 @@
 
                 const willDepleteEnergy =
                     cfg.rules &&
-                    cfg.rules.zeroEnergyBehavior === 'game_over' &&
+                    (cfg.rules.zeroEnergyBehavior === 'season_end' || cfg.rules.zeroEnergyBehavior === 'game_over') &&
                     canNormal &&
                     activePreview.outcome.after.energy <= 0;
+                const depleteWarnMsg =
+                    state.totalSeasons > 1
+                        ? '警告：このカードを使用するとエネルギーが0になり、このシーズンが強制終了（未達成）となります。'
+                        : '警告：このカードを使用するとエネルギーが0になり、ゲームが強制終了します。';
 
                 actionControlHtml = `
                     <div class="action-control-bar">
@@ -755,7 +759,7 @@
                         </div>
                         ${
                             willDepleteEnergy
-                                ? '<div class="card-reason-alert" style="margin:0;">警告：このカードを使用するとエネルギーが0になり、ゲームが強制終了します。</div>'
+                                ? `<div class="card-reason-alert" style="margin:0;">${depleteWarnMsg}</div>`
                                 : ''
                         }
                         ${
@@ -1336,10 +1340,16 @@
                     <div>
                         <span class="proto-pill" style="margin-bottom:0.4rem;">シーズン ${lastRec.season} / ${state.totalSeasons} 終了</span>
                         <h2 id="inter-season-heading" style="margin:0.2rem 0 0.3rem;font-size:1.5rem;">
-                            ${lastRec.achieved ? 'ミッション達成！' : 'ミッション未達成'}：${esc(lastRec.missionName)}
+                            ${
+                                lastRec.achieved
+                                    ? 'ミッション達成！'
+                                    : lastRec.endReason === 'energy_depleted'
+                                    ? 'エネルギー枯渇によりシーズン終了'
+                                    : 'ミッション未達成'
+                            }：${esc(lastRec.missionName)}
                         </h2>
                         <div class="muted-text">
-                            現在の通算成績：<strong>${wins}勝 ${state.seasonRecords.length - wins}敗</strong>（総合勝利条件：${state.requiredWins}勝以上）
+                            現在の通算成績：<strong>${wins}勝 ${state.seasonRecords.length - wins}敗</strong>（BO3形式：${state.requiredWins}勝先取で総合勝利／2敗で終了）
                         </div>
                     </div>
                     <div style="text-align:right;">
@@ -1475,7 +1485,7 @@
                                             <td>S${r.season}</td>
                                             <td>${esc(r.talentName)}${r.masteryLevel > 0 ? ` (熟達Lv.${r.masteryLevel})` : ''}</td>
                                             <td>${esc(r.missionName)}</td>
-                                            <td style="color:${r.achieved ? 'var(--success)' : 'var(--danger)'};font-weight:700;">${r.achieved ? '達成' : '未達成'}</td>
+                                            <td style="color:${r.achieved ? 'var(--success)' : 'var(--danger)'};font-weight:700;">${r.achieved ? '達成' : r.endReason === 'energy_depleted' ? '未達成（EN枯渇）' : '未達成'}</td>
                                             <td class="num">${r.maxViewers.toLocaleString()}人</td>
                                             <td class="num"><strong>${r.score.total.toLocaleString()}</strong></td>
                                         </tr>`
@@ -1505,8 +1515,8 @@
                                     ? 'ゲーム強制終了（エネルギーが0になりました）'
                                     : fs.totalSeasons > 1
                                     ? fs.victory
-                                        ? `総合勝利！（${fs.wins} / ${fs.totalSeasons}シーズン達成）`
-                                        : `総合未達成（${fs.wins} / ${fs.totalSeasons}シーズン達成）`
+                                        ? `総合勝利！（${fs.wins}勝${fs.losses ?? (fs.playedSeasons - fs.wins)}敗${fs.decidedEarly ? '・BO3早期決着' : ''}）`
+                                        : `総合未達成（${fs.wins}勝${fs.losses ?? (fs.playedSeasons - fs.wins)}敗${fs.decidedEarly ? '・BO3決着' : ''}）`
                                     : fs.victory
                                     ? `ミッション達成！：${esc(fs.missionName)}`
                                     : `ミッション未達成：${esc(fs.missionName)}`
@@ -1801,14 +1811,14 @@
                             <li><strong style="color:var(--res-viewers);">同時接続者数（青）</strong>：瞬間的な注目度。増減が激しい。</li>
                             <li><strong style="color:var(--res-subscribers);">登録者数（紫）</strong>：長期的な支持者。緩やかに蓄積。</li>
                             <li><strong style="color:var(--res-funds);">活動資金（黄）</strong>：スパチャ収入。カードの追加経費に再投資可能。</li>
-                            <li><strong style="color:var(--res-energy);">エネルギー（緑）</strong>：初期5000／上限10000。アクション消費やイベントで<strong>0になった時点でゲーム強制終了</strong>となります。</li>
+                            <li><strong style="color:var(--res-energy);">エネルギー（緑）</strong>：初期5000／上限10000。アクション消費やイベントで<strong>0になった時点でそのシーズンが強制終了</strong>となります（クイック／スタンダードではゲーム終了、3回モードではシーズンのみ終了して次の展開へ）。</li>
                         </ul>
                     </div>
 
                     <div class="panel">
-                        <h3 class="panel-title" style="margin-bottom:0.65rem;">3. 3回モードのシーズン間システム</h3>
+                        <h3 class="panel-title" style="margin-bottom:0.65rem;">3. 3回モードのBO3＆シーズン間システム</h3>
                         <p style="margin:0;color:var(--text-secondary);line-height:1.75;">
-                            3シーズン中<strong>2シーズン以上のミッション達成</strong>で総合勝利です。シーズン終了ごとに以下から1つ選びます。
+                            最大3シーズンのBO3形式で、<strong>2勝先取</strong>すると総合勝利です。2シーズン連続で達成（2勝0敗）または失敗（0勝2敗）した場合は、3シーズン目を行わずその時点で最終結果へ進みます。
                         </p>
                         <ul style="margin:0.5rem 0 0;padding-left:1.3rem;color:var(--text-secondary);line-height:1.8;">
                             <li><strong>継続</strong>：現在のタレントで次シーズンへ。</li>

@@ -443,11 +443,7 @@
                 this.state.stats.eventsTriggered.push(record);
                 this._addLog('event', `イベント発生：${ev.name}（${record.effectText}）`);
 
-                if (
-                    this.state.resources.energy <= 0 &&
-                    this.bundle.config.rules &&
-                    this.bundle.config.rules.zeroEnergyBehavior === 'game_over'
-                ) {
+                if (this._isZeroEnergySeasonEnd()) {
                     break;
                 }
             }
@@ -455,24 +451,30 @@
             return triggered;
         }
 
-        _isZeroEnergyGameOver() {
+        _isZeroEnergySeasonEnd() {
+            const behavior =
+                this.bundle.config.rules && this.bundle.config.rules.zeroEnergyBehavior;
             return (
                 this.state &&
                 this.state.resources.energy <= 0 &&
-                this.bundle.config.rules &&
-                this.bundle.config.rules.zeroEnergyBehavior === 'game_over'
+                (behavior === 'season_end' || behavior === 'game_over')
             );
         }
 
-        _triggerZeroEnergyGameOver(beforeTurnResources, snapshotLabel) {
+        _triggerZeroEnergySeasonEnd(beforeTurnResources, snapshotLabel) {
             const d = {};
             ['viewers', 'subscribers', 'funds', 'energy'].forEach((k) => {
                 d[k] = this.state.resources[k] - beforeTurnResources[k];
             });
             this.state.lastDeltas = d;
             this._recordResourceSnapshot(snapshotLabel || `T${this.state.turn}枯渇`);
-            this._addLog('system', 'エネルギーが0になったため、ゲームを強制終了しました。');
-            this._finalizeSeason(false, 'energy_depleted', { forceGameOver: true });
+            this._addLog(
+                'system',
+                this.state.totalSeasons > 1
+                    ? `エネルギーが0になったため、シーズン${this.state.currentSeason}を強制終了しました。`
+                    : 'エネルギーが0になったため、ゲームを強制終了しました。'
+            );
+            this._finalizeSeason(false, 'energy_depleted');
         }
 
         _checkMission() {
@@ -521,15 +523,31 @@
                 achieved
                     ? `シーズン${this.state.currentSeason} ミッション達成！（スコア: ${scoreBreakdown.total}点）`
                     : reason === 'energy_depleted'
-                    ? `シーズン${this.state.currentSeason} 強制終了：エネルギー枯渇（スコア: ${scoreBreakdown.total}点）`
+                    ? `シーズン${this.state.currentSeason} 終了：エネルギー枯渇（スコア: ${scoreBreakdown.total}点）`
                     : `シーズン${this.state.currentSeason} 終了：ミッション未達成（スコア: ${scoreBreakdown.total}点）`
             );
 
-            if (!opts.forceGameOver && this.state.currentSeason < this.state.totalSeasons) {
+            const mode = this.bundle.config.modes[this.state.modeId];
+            const wins = this.state.seasonRecords.filter((r) => r.achieved).length;
+            const played = this.state.seasonRecords.length;
+            const remainingSeasons = Math.max(0, this.state.totalSeasons - played);
+            const isDecidedWin = wins >= mode.requiredWins;
+            const isDecidedLoss = wins + remainingSeasons < mode.requiredWins;
+            const isSeriesFinished =
+                Boolean(opts.forceGameOver) ||
+                this.state.currentSeason >= this.state.totalSeasons ||
+                isDecidedWin ||
+                isDecidedLoss;
+
+            if (!isSeriesFinished) {
                 this.state.phase = 'inter_season';
             } else {
+                const singleSeasonDepleted =
+                    this.state.totalSeasons === 1 && reason === 'energy_depleted';
                 this._finalizeGame({
-                    forcedGameOverReason: opts.forceGameOver ? reason : null
+                    forcedGameOverReason:
+                        opts.forceGameOver || singleSeasonDepleted ? reason : null,
+                    decidedEarly: this.state.totalSeasons > 1 && played < this.state.totalSeasons
                 });
             }
 
@@ -541,9 +559,12 @@
             const opts = options || {};
             const mode = this.bundle.config.modes[this.state.modeId];
             const wins = this.state.seasonRecords.filter((r) => r.achieved).length;
+            const playedSeasons = this.state.seasonRecords.length;
+            const losses = playedSeasons - wins;
             const totalScore = this.state.seasonRecords.reduce((acc, r) => acc + r.score.total, 0);
             const forcedGameOverReason = opts.forcedGameOverReason || null;
             const overallVictory = forcedGameOverReason ? false : wins >= mode.requiredWins;
+            const decidedEarly = Boolean(opts.decidedEarly);
             const lastSeason = this.state.seasonRecords[this.state.seasonRecords.length - 1];
             const maxViewersAll = this.state.seasonRecords.reduce(
                 (m, r) => Math.max(m, r.maxViewers || 0),
@@ -570,13 +591,16 @@
                 talentName: lastSeason ? lastSeason.talentName : '',
                 missionName:
                     this.state.totalSeasons > 1
-                        ? `${wins}/${this.state.totalSeasons}シーズン達成`
+                        ? `${wins}勝${losses}敗（全${playedSeasons}シーズン実施）`
                         : lastSeason
                         ? lastSeason.missionName
                         : '',
                 wins,
+                losses,
+                playedSeasons,
                 totalSeasons: this.state.totalSeasons,
                 requiredWins: mode.requiredWins,
+                decidedEarly,
                 victory: overallVictory,
                 forcedGameOverReason,
                 totalScore,
@@ -665,10 +689,10 @@
                         (preview.talentAppliedLabel ? ` [${preview.talentAppliedLabel}]` : '')
                 );
 
-                // Check immediate game over if energy hits 0 right after action
-                if (this._isZeroEnergyGameOver()) {
+                // Check immediate season end if energy hits 0 right after action
+                if (this._isZeroEnergySeasonEnd()) {
                     this.state.lastTurnEvents = [];
-                    this._triggerZeroEnergyGameOver(beforeTurnResources, `T${this.state.turn}枯渇`);
+                    this._triggerZeroEnergySeasonEnd(beforeTurnResources, `T${this.state.turn}枯渇`);
                     return { ok: true, state: this.getState() };
                 }
 
@@ -771,8 +795,8 @@
             const baseEvents = Math.max(0, Number(this.bundle.config.rules.eventsPerTurn) || 1);
             this._processEvents(baseEvents + (extraEvents || 0));
 
-            if (this._isZeroEnergyGameOver()) {
-                this._triggerZeroEnergyGameOver(beforeTurnResources, `T${this.state.turn}枯渇`);
+            if (this._isZeroEnergySeasonEnd()) {
+                this._triggerZeroEnergySeasonEnd(beforeTurnResources, `T${this.state.turn}枯渇`);
                 return;
             }
 
@@ -891,8 +915,8 @@
             this.state.stats.eventsTriggered.push(record);
             this._markTestIntervention('開発者介入(任意イベント)');
             this._addLog('dev', `[DEV] イベント「${ev.name}」を強制発生させました（${record.effectText}）。`);
-            if (this._isZeroEnergyGameOver()) {
-                this._triggerZeroEnergyGameOver(outcome.before, `T${this.state.turn}枯渇`);
+            if (this._isZeroEnergySeasonEnd()) {
+                this._triggerZeroEnergySeasonEnd(outcome.before, `T${this.state.turn}枯渇`);
             }
             return { ok: true, state: this.getState() };
         }
@@ -961,8 +985,8 @@
                     ? '強制終了（エネルギー枯渇）'
                     : fs.totalSeasons > 1
                     ? fs.victory
-                        ? `総合勝利（${fs.wins}/${fs.totalSeasons}シーズン達成）`
-                        : `総合未達成（${fs.wins}/${fs.totalSeasons}シーズン達成）`
+                        ? `総合勝利（${fs.wins}勝${fs.losses ?? (fs.playedSeasons - fs.wins)}敗${fs.decidedEarly ? '・BO3決着' : ''}）`
+                        : `総合未達成（${fs.wins}勝${fs.losses ?? (fs.playedSeasons - fs.wins)}敗${fs.decidedEarly ? '・BO3決着' : ''}）`
                     : fs.victory
                     ? 'ミッション達成'
                     : 'ミッション未達成';
