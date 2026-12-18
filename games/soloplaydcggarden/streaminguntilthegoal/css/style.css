@@ -195,6 +195,10 @@ textarea:focus-visible {
 }
 
 .topbar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
     background: var(--bg-panel);
     border: 1px solid var(--border-subtle);
     color: var(--text-secondary);
@@ -202,6 +206,7 @@ textarea:focus-visible {
     border-radius: var(--radius-sm);
     font-size: 0.84rem;
     font-weight: 600;
+    line-height: 1.25;
     transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
@@ -214,6 +219,17 @@ textarea:focus-visible {
 .topbar-btn.accent {
     border-color: rgba(56, 189, 248, 0.45);
     color: var(--res-viewers);
+}
+
+.topbar-btn.topbar-garden-link {
+    border-color: rgba(52, 211, 153, 0.35);
+    color: #a7f3d0;
+}
+
+.topbar-btn.topbar-garden-link:hover {
+    border-color: var(--res-energy);
+    background: rgba(52, 211, 153, 0.14);
+    color: #ecfdf5;
 }
 
 .proto-notice-bar {
@@ -528,6 +544,14 @@ textarea:focus-visible {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.8rem;
+}
+
+.title-garden-footer {
+    margin-top: 1.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: center;
 }
 
 .customize-banner {
