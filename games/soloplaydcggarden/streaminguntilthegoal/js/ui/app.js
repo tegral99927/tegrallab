@@ -91,6 +91,15 @@
                 this.showView('title');
             });
 
+            const gardenLink = document.getElementById('link-top-garden');
+            if (gardenLink) {
+                gardenLink.addEventListener('click', () => {
+                    if (this.engine && this.engine.state && this.engine.state.phase !== 'finished') {
+                        this.dataStore.saveGameState(this.engine.serialize());
+                    }
+                });
+            }
+
             document.getElementById('btn-top-customize').addEventListener('click', () => {
                 if (this.currentView === 'customize') {
                     this.showView(this.previousView || 'title');
@@ -305,6 +314,10 @@
                     <button type="button" class="btn" data-nav="catalog">カード一覧を見る</button>
                     <button type="button" class="btn" data-nav="history">プレイ履歴・スコア</button>
                     <button type="button" class="btn btn-bonus" data-nav="dev">開発者向けテスト設定</button>
+                </div>
+
+                <div class="title-garden-footer">
+                    <a href="../index.html" class="btn btn-ghost btn-sm">← Solo Play DCG Garden トップページへ戻る</a>
                 </div>
             `;
 
