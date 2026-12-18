@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Draw to Zero（テスト開発中）| 1人用コンボカードゲーム</title>
+  <meta name="description" content="ライフ・手札・捨て札・山札を相互変換し、1ターンで30枚の山札をすべて引き切る1人用デジタルカードゲーム「Draw to Zero」（テスト開発中）。">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-anim="full">
+  <!-- Playmat Background Layer -->
+  <div id="playmat-layer" class="playmat-layer" aria-hidden="true">
+    <div id="playmat-image" class="playmat-image"></div>
+    <div id="playmat-overlay" class="playmat-overlay"></div>
+  </div>
+
+  <!-- Heavy / Victory Full-Screen FX Layer -->
+  <div id="fx-overlay" class="fx-overlay" aria-hidden="true"></div>
+
+  <!-- Top Header -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">0</span>
+        <div class="brand-text">
+          <h1 class="brand-title">DRAW TO ZERO</h1>
+          <span class="dev-badge" aria-label="開発状況：テスト開発中">テスト開発中</span>
+        </div>
+      </div>
+
+      <nav class="mode-switcher" aria-label="ゲームモード切替">
+        <button type="button" class="mode-btn is-active" data-mode="normal" id="btn-mode-normal">通常</button>
+        <button type="button" class="mode-btn" data-mode="seed" id="btn-mode-seed">シード</button>
+        <button type="button" class="mode-btn" data-mode="tutorial" id="btn-mode-tutorial">チュートリアル</button>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <a href="../index.html" class="top-action-btn back-garden-link" id="link-back-garden" aria-label="SoloPlayDCG Gardenのトップページへ戻る">← Gardenトップへ</a>
+      <button type="button" class="top-action-btn" id="btn-open-stats">プレイ記録</button>
+      <button type="button" class="top-action-btn" id="btn-open-deck">デッキ一覧</button>
+      <button type="button" class="top-action-btn" id="btn-open-rules">ルール確認</button>
+      <button type="button" class="top-action-btn accent" id="btn-open-settings">設定</button>
+    </div>
+  </header>
+
+  <!-- Seed Bar (shown in Seed mode) -->
+  <section id="seed-bar" class="context-bar seed-bar" hidden aria-label="シード設定">
+    <div class="context-bar-inner">
+      <label for="input-seed" class="seed-label">乱数シード</label>
+      <input type="text" id="input-seed" class="seed-input" maxlength="40" placeholder="例: DTZ-2026" autocomplete="off">
+      <button type="button" class="btn-sm primary" id="btn-apply-seed">このシードで開始</button>
+      <button type="button" class="btn-sm" id="btn-random-seed">ランダム生成</button>
+      <button type="button" class="btn-sm" id="btn-copy-seed-bar">シードをコピー</button>
+      <span class="seed-note">※シードモードの結果は通常モードの勝率・連勝記録と分けて保存されます。</span>
+    </div>
+  </section>
+
+  <!-- Tutorial Guide Bar (shown in Tutorial mode) -->
+  <section id="tutorial-bar" class="context-bar tutorial-bar" hidden aria-live="polite" aria-label="チュートリアルガイド">
+    <div class="context-bar-inner">
+      <span class="tutorial-tag">TUTORIAL</span>
+      <p id="tutorial-hint-text" class="tutorial-text"></p>
+      <button type="button" class="btn-sm" id="btn-tutorial-restart">最初からやり直す</button>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="game-shell" role="main">
+    <!-- Upper Play Area: HUD + Zones -->
+    <section class="arena" aria-label="プレイエリア">
+      <!-- Status Strip -->
+      <div class="status-strip">
+        <!-- Life Gauge -->
+        <div class="hud-panel life-panel" id="life-panel" aria-live="polite">
+          <div class="hud-head">
+            <span class="hud-label">LIFE</span>
+            <span class="life-value-wrap">
+              <strong id="life-value" class="life-value">10</strong>
+              <span class="life-max">/ 10</span>
+              <span id="life-delta" class="life-delta" aria-hidden="true"></span>
+            </span>
+          </div>
+          <div id="life-segments" class="life-segments" role="progressbar" aria-label="残りライフ" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"></div>
+        </div>
+
+        <!-- Counters -->
+        <div class="hud-panel counters-panel">
+          <div class="metric-item">
+            <span class="metric-label">コンボ数</span>
+            <strong id="combo-count" class="metric-value">0</strong>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span class="metric-label">累計ドロー</span>
+            <strong id="drawn-count" class="metric-value">0</strong>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span class="metric-label">タイム</span>
+            <strong id="timer-value" class="metric-value">00:00</strong>
+          </div>
+        </div>
+
+        <!-- Active Effects & Last Resolved -->
+        <div class="hud-panel effects-panel">
+          <div class="effect-row">
+            <span class="hud-label">有効な持続効果</span>
+            <div id="active-effects-list" class="effect-chips">
+              <span class="chip muted">なし</span>
+            </div>
+          </div>
+          <div class="effect-row">
+            <span class="hud-label">直前の解決カード</span>
+            <div id="last-resolved-info" class="last-resolved">
+              <span class="muted">なし</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Board Zones Grid -->
+      <div class="zones-grid">
+        <!-- Deck Zone -->
+        <div class="zone-card deck-zone" id="deck-zone" aria-live="polite">
+          <div class="zone-header">
+            <span class="zone-title">山札</span>
+            <span class="zone-sub">目標: 0枚</span>
+          </div>
+          <div class="deck-visual-wrap">
+            <div id="deck-stack" class="deck-stack" aria-label="残り山札">
+              <div class="deck-thickness" id="deck-thickness" aria-hidden="true"></div>
+              <div class="deck-top-card" id="deck-top-card">
+                <img id="deck-sleeve-img" src="./assets/sleeves/default-sleeve.webp" alt="山札カードスリーブ" class="deck-sleeve-img">
+                <div class="deck-count-badge" id="deck-count-badge">
+                  <span id="deck-count" class="deck-count-num">25</span>
+                  <span class="deck-count-unit">枚</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="deck-alert" class="deck-alert" hidden>残りわずか！</div>
+        </div>
+
+        <!-- Center Play Stage -->
+        <div class="zone-card stage-zone" id="stage-zone">
+          <div class="zone-header">
+            <span class="zone-title">使用中のカード</span>
+            <span id="stage-seed-pill" class="seed-pill" title="クリックでシードをコピー">
+              <button type="button" id="btn-copy-seed-inline" class="seed-copy-inline" aria-label="現在のシードをコピー">SEED: ---</button>
+            </span>
+          </div>
+
+          <div id="stage-pedestal" class="stage-pedestal">
+            <div id="stage-placeholder" class="stage-placeholder">
+              <span class="stage-ring" aria-hidden="true"></span>
+              <p class="stage-hint">手札からカードを選択して使用</p>
+            </div>
+            <div id="stage-active-card" class="stage-active-card" hidden></div>
+          </div>
+
+          <!-- Mulligan Banner -->
+          <div id="mulligan-banner" class="mulligan-banner" hidden>
+            <span id="mulligan-message" class="mulligan-message">初期手札を1回だけ引き直せます</span>
+            <button type="button" id="btn-mulligan" class="btn-sm accent">初期手札を引き直す</button>
+          </div>
+
+          <!-- Action Log Ticker -->
+          <div class="log-strip" aria-live="polite">
+            <span class="log-label">LOG</span>
+            <span id="latest-log" class="log-text">ゲーム開始</span>
+          </div>
+        </div>
+
+        <!-- Discard & Exile Side Column -->
+        <div class="side-zones">
+          <button type="button" class="zone-card pile-zone discard-zone" id="btn-inspect-discard" aria-label="捨て札の一覧を表示">
+            <div class="zone-header">
+              <span class="zone-title">捨て札</span>
+              <span class="zone-action-hint">一覧表示</span>
+            </div>
+            <div class="pile-body">
+              <strong id="discard-count" class="pile-count">0</strong>
+              <span class="pile-unit">枚</span>
+            </div>
+            <div id="discard-top-preview" class="pile-top-preview">空</div>
+          </button>
+
+          <button type="button" class="zone-card pile-zone exile-zone" id="btn-inspect-exile" aria-label="除外領域の一覧を表示">
+            <div class="zone-header">
+              <span class="zone-title">除外領域</span>
+              <span class="zone-action-hint">一覧表示</span>
+            </div>
+            <div class="pile-body">
+              <strong id="exile-count" class="pile-count">0</strong>
+              <span class="pile-unit">枚</span>
+            </div>
+            <div id="exile-top-preview" class="pile-top-preview">再利用不可</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Area: Inspector + Hand + Action Footer -->
+    <section class="hand-section" aria-label="手札およびカード確認エリア">
+      <!-- Card Inspector Strip -->
+      <div class="inspector-bar" id="inspector-bar" aria-live="polite">
+        <div class="inspector-main" id="inspector-content">
+          <span class="inspector-empty">手札のカードにカーソルを合わせるか選択すると、コスト・効果・使用不可の理由を確認できます。</span>
+        </div>
+        <div class="inspector-actions">
+          <button type="button" class="btn-sm" id="btn-zoom-card" disabled>拡大表示</button>
+        </div>
+      </div>
+
+      <!-- Hand Carousel / Horizontal Scroll -->
+      <div class="hand-header-row">
+        <div class="hand-title-group">
+          <span class="hand-label">手札</span>
+          <strong id="hand-count" class="hand-count">5枚</strong>
+          <span id="playable-summary" class="playable-summary">使用可能: 0枚</span>
+        </div>
+        <div class="hand-controls">
+          <button type="button" class="btn-sm" id="btn-restart">リスタート</button>
+          <button type="button" class="btn-sm danger" id="btn-giveup">ギブアップ</button>
+        </div>
+      </div>
+
+      <div class="hand-scroll" id="hand-scroll" role="region" aria-label="プレイヤーの手札">
+        <div class="hand-list" id="hand-list" role="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Generic Modal Backdrop -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div id="modal-dialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">モーダル</h2>
+        <button type="button" id="btn-modal-close" class="modal-close" aria-label="閉じる">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (Works seamlessly on both static HTTP server and file://) -->
+  <script src="./js/cards.js"></script>
+  <script src="./js/game.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
