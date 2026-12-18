@@ -30,6 +30,18 @@ const SOLO_DCG_TITLES = [
         status: 'beta',
         playtime: '約3〜15分 / 3モード対応',
         tags: ['ライバー活動', 'リソース管理', 'イラストレス']
+    },
+    {
+        id: 'drawtozero',
+        title: 'Draw to Zero',
+        subtitle: 'ドローチェイン・コンボカードパズル',
+        description:
+            'ライフ・手札・捨て札・山札を相互に変換しながら、1ターンで30枚の山札をすべて引き切ることを目指す1人用コンボカードゲーム。通常・シード・チュートリアルの3モードを搭載（テスト開発中）。',
+        url: './drawtozero/',
+        icon: './drawtozero/icon.svg',
+        status: 'beta',
+        playtime: '約2〜5分 / 3モード対応',
+        tags: ['コンボパズル', 'リソース管理', 'イラストレス']
     }
 ];
 

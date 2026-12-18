@@ -135,6 +135,15 @@
       effectMain = playInfo.effectiveDef.effectSummary;
     }
 
+    // カード表面テキスト（拡大表示以外では下部の「使用後除外」バッジと重複する末尾句のみ簡潔化）
+    let cardFaceText = def.text || '';
+    if (def.exileAfterUse && opts.sizeClass !== 'size-zoom') {
+      cardFaceText = cardFaceText
+        .replace(/重複せず、使用後に除外する。$/, '重複不可。')
+        .replace(/使用後に除外する。$/, '')
+        .trim();
+    }
+
     el.innerHTML =
       '<div class="card-top">' +
         '<span class="card-cat-badge"><span aria-hidden="true">' + esc(cat.symbol) + '</span> ' + esc(cat.shortLabel) + '</span>' +
@@ -147,7 +156,7 @@
       '<div class="card-cost-pill' + costExtraClass + '">' + costHtml + '</div>' +
       '<div class="card-effect-box">' +
         '<div class="card-effect-main">' + esc(effectMain) + '</div>' +
-        '<div class="card-effect-sub">' + esc(def.text) + '</div>' +
+        '<div class="card-effect-sub">' + esc(cardFaceText) + '</div>' +
       '</div>' +
       '<div class="card-footer-tags">' + tags.join('') + '</div>';
 

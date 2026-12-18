@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#152340"/>
+      <stop offset="100%" stop-color="#070b14"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5dc9f"/>
+      <stop offset="100%" stop-color="#c99b48"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="44" fill="url(#bg)"/>
+  <rect x="10" y="10" width="236" height="236" rx="38" fill="none" stroke="url(#gold)" stroke-width="3" opacity="0.55"/>
+  <!-- Outer orbital rings -->
+  <circle cx="128" cy="128" r="92" fill="none" stroke="#67d4ff" stroke-width="2" opacity="0.28"/>
+  <path d="M 128 36 A 92 92 0 0 1 214 96" fill="none" stroke="url(#cyan)" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  <path d="M 128 220 A 92 92 0 0 1 42 160" fill="none" stroke="url(#cyan)" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  <!-- Middle gold ring -->
+  <circle cx="128" cy="128" r="68" fill="none" stroke="url(#gold)" stroke-width="2.5" opacity="0.45"/>
+  <path d="M 176 80 A 68 68 0 0 1 176 176" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 80 176 A 68 68 0 0 1 80 80" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Stylized minimal card silhouette -->
+  <rect x="92" y="74" width="72" height="108" rx="10" fill="#0b1324" stroke="url(#cyan)" stroke-width="2.5" opacity="0.92"/>
+  <!-- Center Zero emblem -->
+  <ellipse cx="128" cy="128" rx="18" ry="27" fill="none" stroke="url(#gold)" stroke-width="6"/>
+  <ellipse cx="128" cy="128" rx="11" ry="20" fill="none" stroke="#7dd3fc" stroke-width="1.5" opacity="0.65"/>
+</svg>
