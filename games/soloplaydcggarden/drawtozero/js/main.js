@@ -300,6 +300,7 @@
 
     // 上部メニュー各種
     byId('btn-open-rules').addEventListener('click', () => ui.openRulesModal());
+    byId('btn-open-hints').addEventListener('click', () => ui.openHintsModal());
     byId('btn-open-deck').addEventListener('click', () => ui.openDeckListModal());
     byId('btn-open-stats').addEventListener('click', () => {
       ui.openStatsModal(Storage.loadStats(), () => {
