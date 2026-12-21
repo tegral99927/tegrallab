@@ -15,7 +15,7 @@ export class UIManager {
     this.storage = storageManager;
     this.exporter = exportManager;
     this.config = {
-      boothUrl: config.boothUrl || 'https://booth.pm/', // 開発者が設定可能
+      boothUrl: config.boothUrl || 'https://tegralshop.booth.pm/items/9460089', // 開発者が設定可能
       maxDonationShowPerSession: 2,
       ...config
     };
