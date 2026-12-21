@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enough — 足るを知るノート | Tegral Lab</title>
+  <meta name="description"
+    content="自分にとっての十分を見つめ直す、哲学的な思考整理ノート。幸福を競わず、今あるもの・欲望・価値観・小さな楽しみを静かに整理できます。完全無料・登録不要・ブラウザ内保存。">
+  <meta name="author" content="Tegral Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://tegrallab.com/tools/enough/">
+
+  <!-- Open Graph Protocol -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tegral Lab">
+  <meta property="og:title" content="Enough — 足るを知るノート | Tegral Lab">
+  <meta property="og:description"
+    content="もっと求める前に、今あるものを見つめる。自分にとっての十分を静かに見つめ直す、無料の思考整理ノート。">
+  <meta property="og:url" content="https://tegrallab.com/tools/enough/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://tegrallab.com/tools/enough/assets/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Enough — 足るを知るノート | もっと求める前に、今あるものを見つめる。">
+
+  <!-- X (Twitter) Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@tegrallab">
+  <meta name="twitter:title" content="Enough — 足るを知るノート | Tegral Lab">
+  <meta name="twitter:description"
+    content="もっと求める前に、今あるものを見つめる。自分にとっての十分を静かに見つめ直す、無料の思考整理ノート。">
+  <meta name="twitter:image" content="https://tegrallab.com/tools/enough/assets/ogp.png">
+
+  <!-- Favicon & App Icons -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="icon.png">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Enough",
+      "alternateName": "足るを知るノート",
+      "url": "https://tegrallab.com/tools/enough/",
+      "description": "自分にとっての十分を見つめ直す、哲学的な思考整理ノート。幸福を競わず、欲望や価値観を静かに整理できます。",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "All",
+      "inLanguage": ["ja", "en"],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Tegral Lab",
+        "url": "https://tegrallab.com/"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://tegrallab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ツール一覧",
+          "item": "https://tegrallab.com/pages/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Enough",
+          "item": "https://tegrallab.com/tools/enough/"
+        }
+      ]
+    }
+  ]
+  </script>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skipToMain">メインコンテンツへ移動</a>
+
+  <div class="app-shell">
+    <!-- Desktop Sidebar / Mobile Header Navigation -->
+    <aside class="sidebar" aria-label="ナビゲーション" data-i18n-aria="a11y.primaryNav">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <button type="button" class="brand-button" data-nav="home" aria-label="Enough ホーム">
+            <img src="assets/icon.svg" alt="" class="brand-emblem" width="36" height="36">
+            <span class="brand-text">
+              <span class="brand-name">Enough</span>
+              <span class="brand-sub" data-i18n="brand.subtitle">足るを知るノート</span>
+            </span>
+          </button>
+
+          <div class="quick-controls">
+            <button type="button" id="btn-lang-toggle" class="icon-pill-btn" aria-label="言語を切り替え">
+              <span id="lang-label">EN</span>
+            </button>
+            <button type="button" id="btn-theme-toggle" class="icon-pill-btn" aria-label="外観テーマを切り替え" aria-pressed="false">
+              <span id="theme-icon" aria-hidden="true">☾</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="site-back-links">
+          <a href="/" class="subtle-link" data-i18n="nav.tegralTop">Tegral Lab</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="/pages/tools.html" class="subtle-link" data-i18n="nav.toolsList">ツール一覧</a>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="メインメニュー" data-i18n-aria="a11y.mainMenu">
+        <ul class="nav-list" role="list">
+          <li>
+            <button type="button" class="nav-btn is-active" data-nav="home" aria-current="page">
+              <span class="nav-dot" aria-hidden="true"></span>
+              <span data-i18n="nav.home">ホーム</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="have">
+              <span class="nav-dot" aria-hidden="true"></span>
+              <span data-i18n="nav.have">今あるもの</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="desires">
+              <span class="nav-dot" aria-hidden="true"></span>
+              <span data-i18n="nav.desires">欲望の整理</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="enough">
+              <span class="nav-dot" aria-hidden="true"></span>
+              <span data-i18n="nav.enough">自分にとっての十分</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="joys">
+              <span class="nav-dot" aria-hidden="true"></span>
+              <span data-i18n="nav.joys">小さな楽しみ</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="notes">
+              <span class="nav-dot" aria-hidden="true"></span>
+              <span data-i18n="nav.notes">自由なノート</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="settings">
+              <span class="nav-dot" aria-hidden="true"></span>
+              <span data-i18n="nav.settings">設定</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="save-status-pill" class="save-status" role="status" aria-live="polite">
+          <span class="status-indicator" aria-hidden="true"></span>
+          <span id="save-status-text" data-i18n="status.ready">ブラウザ内に自動保存されます</span>
+        </div>
+        <div class="sidebar-related">
+          <p class="sidebar-related-label" data-i18n="related.heading">関連ツール</p>
+          <div class="sidebar-related-links">
+            <a href="/tools/epicheck/" class="subtle-link">EpiCheck</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="/tools/stoicsort/" class="subtle-link">StoicSort</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace-column">
+      <!-- Storage Error / Recovery Alert (hidden unless an error occurs) -->
+      <div id="storage-alert" class="storage-alert" role="alert" hidden>
+        <div class="storage-alert-body">
+          <p id="storage-alert-message"></p>
+          <div id="storage-alert-actions" class="storage-alert-actions"></div>
+        </div>
+      </div>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- ===================== VIEW: HOME ===================== -->
+        <section id="view-home" class="view-section is-active" aria-labelledby="home-title">
+          <header class="hero-block">
+            <p class="eyebrow" data-i18n="home.eyebrow">Quiet Reflection Notebook</p>
+            <h1 id="home-title" class="page-title hero-title">
+              Enough <span class="title-jp" data-i18n="brand.titleSuffix">— 足るを知るノート</span>
+            </h1>
+            <p class="hero-catchcopy" data-i18n="brand.catchcopy">もっと求める前に、今あるものを見つめる。</p>
+            <p class="hero-intro" data-i18n="home.intro">
+              ここは、誰かと比べることも、点数をつけることもない静かなノートです。書きたいときにだけ、今ここにあるものや、自分なりの「十分」をゆっくり言葉にしてみてください。
+            </p>
+          </header>
+
+          <!-- Optional Quiet Prompt (Collapsible / Voluntary) -->
+          <section class="surface-card prompt-card" aria-labelledby="prompt-heading">
+            <div class="prompt-card-top">
+              <div>
+                <h2 id="prompt-heading" class="card-heading" data-i18n="prompt.title">静かな問いかけ</h2>
+                <p class="card-subtext" data-i18n="prompt.subtitle">気が向いたときだけ開いて、少し立ち止まるための問いです。</p>
+              </div>
+              <button type="button" id="btn-toggle-prompt" class="btn btn-soft" aria-expanded="false" aria-controls="prompt-panel">
+                <span data-i18n="prompt.open">問いを開く</span>
+              </button>
+            </div>
+
+            <div id="prompt-panel" class="prompt-panel" hidden>
+              <blockquote id="quiet-prompt-text" class="quiet-prompt-quote"></blockquote>
+              <div class="prompt-actions">
+                <button type="button" id="btn-next-prompt" class="btn btn-secondary" data-i18n="prompt.next">別の問いを見る</button>
+                <button type="button" id="btn-prompt-to-note" class="btn btn-ghost" data-i18n="prompt.writeNote">この問いでノートを書く</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Gentle Navigation Cards -->
+          <section class="home-grid" aria-label="ノートのページ" data-i18n-aria="home.sectionsAria">
+            <article class="surface-card nav-card">
+              <div class="nav-card-header">
+                <h2 class="card-heading" data-i18n="nav.have">今あるもの</h2>
+                <span class="meta-pill" id="home-count-have"></span>
+              </div>
+              <p class="card-desc" data-i18n="home.cardHave">すでに手元にあるものや、満たされていると感じることを書き留めます。</p>
+              <p class="card-preview" id="home-preview-have"></p>
+              <div class="card-footer-action">
+                <button type="button" class="btn btn-soft" data-nav="have" data-i18n="home.openSection">開く</button>
+              </div>
+            </article>
+
+            <article class="surface-card nav-card">
+              <div class="nav-card-header">
+                <h2 class="card-heading" data-i18n="nav.desires">欲望の整理</h2>
+                <span class="meta-pill" id="home-count-desires"></span>
+              </div>
+              <p class="card-desc" data-i18n="home.cardDesires">欲しいものや願いを否定せず、背景や輪郭を静かに見つめます。</p>
+              <p class="card-preview" id="home-preview-desires"></p>
+              <div class="card-footer-action">
+                <button type="button" class="btn btn-soft" data-nav="desires" data-i18n="home.openSection">開く</button>
+              </div>
+            </article>
+
+            <article class="surface-card nav-card">
+              <div class="nav-card-header">
+                <h2 class="card-heading" data-i18n="nav.enough">自分にとっての十分</h2>
+                <span class="meta-pill" id="home-count-enough"></span>
+              </div>
+              <p class="card-desc" data-i18n="home.cardEnough">今の自分にとっての「十分」を言葉にし、変化の歩みも残せます。</p>
+              <p class="card-preview" id="home-preview-enough"></p>
+              <div class="card-footer-action">
+                <button type="button" class="btn btn-soft" data-nav="enough" data-i18n="home.openSection">開く</button>
+              </div>
+            </article>
+
+            <article class="surface-card nav-card">
+              <div class="nav-card-header">
+                <h2 class="card-heading" data-i18n="nav.joys">小さな楽しみ</h2>
+                <span class="meta-pill" id="home-count-joys"></span>
+              </div>
+              <p class="card-desc" data-i18n="home.cardJoys">お金をあまりかけずに味わえる、日々の小さな楽しみを集めます。</p>
+              <p class="card-preview" id="home-preview-joys"></p>
+              <div class="card-footer-action">
+                <button type="button" class="btn btn-soft" data-nav="joys" data-i18n="home.openSection">開く</button>
+              </div>
+            </article>
+
+            <article class="surface-card nav-card nav-card-wide">
+              <div class="nav-card-header">
+                <h2 class="card-heading" data-i18n="nav.notes">自由なノート</h2>
+                <span class="meta-pill" id="home-count-notes"></span>
+              </div>
+              <p class="card-desc" data-i18n="home.cardNotes">日々の気づき、幸福や価値観についての考えを、形式にとらわれず書けます。</p>
+              <p class="card-preview" id="home-preview-notes"></p>
+              <div class="card-footer-action">
+                <button type="button" class="btn btn-soft" data-nav="notes" data-i18n="home.openSection">開く</button>
+              </div>
+            </article>
+          </section>
+        </section>
+
+        <!-- ===================== VIEW: WHAT I HAVE ===================== -->
+        <section id="view-have" class="view-section" aria-labelledby="have-title" hidden>
+          <header class="view-header">
+            <h2 id="have-title" class="page-title" data-i18n="have.title">今あるもの</h2>
+            <p class="page-lead" data-i18n="have.lead">すでに持っているもの、いま支えてくれていること、ささやかに満たされていることを自由に書き留められます。</p>
+          </header>
+
+          <form id="form-have" class="surface-card entry-form" novalidate>
+            <input type="hidden" id="have-edit-id" value="">
+            <div class="form-row">
+              <div class="form-field form-field-grow">
+                <label for="have-text" class="field-label" data-i18n="have.labelText">今あるもの・満たされていること</label>
+                <input type="text" id="have-text" class="text-input" maxlength="300" autocomplete="off"
+                  data-i18n-placeholder="have.placeholderText" placeholder="例：温かいお茶を飲める静かな朝">
+              </div>
+              <div class="form-field form-field-select">
+                <label for="have-category" class="field-label" data-i18n="have.labelCategory">カテゴリー（任意）</label>
+                <select id="have-category" class="select-input"></select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="have-memo" class="field-label" data-i18n="have.labelMemo">ひとことメモ（任意）</label>
+              <textarea id="have-memo" class="textarea-input" rows="2" maxlength="1000"
+                data-i18n-placeholder="have.placeholderMemo" placeholder="思い出したことや、心地よさを感じた理由など（空欄でも構いません）"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="btn-have-submit" class="btn btn-primary" data-i18n="common.add">記録を追加</button>
+              <button type="button" id="btn-have-cancel" class="btn btn-ghost" hidden data-i18n="common.cancelEdit">編集をやめる</button>
+            </div>
+          </form>
+
+          <div class="filter-bar" aria-label="カテゴリーで絞り込む" data-i18n-aria="have.filterAria">
+            <div id="have-filter-chips" class="chip-group" role="group"></div>
+          </div>
+
+          <div id="have-list" class="entry-list" aria-live="polite"></div>
+        </section>
+
+        <!-- ===================== VIEW: DESIRES ===================== -->
+        <section id="view-desires" class="view-section" aria-labelledby="desires-title" hidden>
+          <header class="view-header">
+            <h2 id="desires-title" class="page-title" data-i18n="desires.title">欲望の整理</h2>
+            <p class="page-lead" data-i18n="desires.lead">欲しいものや実現したいことを、良い・悪いと決めつけずにそのまま書き出して眺めてみます。</p>
+            <p class="gentle-note" data-i18n="desires.philosophyNote">
+              分類は思考を整理するための目安です。どの分類を選んでも、正しい欲望・間違った欲望として評価されることはありません。
+            </p>
+          </header>
+
+          <form id="form-desire" class="surface-card entry-form" novalidate>
+            <input type="hidden" id="desire-edit-id" value="">
+            <div class="form-field">
+              <label for="desire-title" class="field-label" data-i18n="desires.labelTitle">欲しいもの・実現したいこと</label>
+              <input type="text" id="desire-title" class="text-input" maxlength="300" autocomplete="off"
+                data-i18n-placeholder="desires.placeholderTitle" placeholder="例：静かに読書できる椅子、もう少し余裕のある週末">
+            </div>
+
+            <div class="form-row">
+              <div class="form-field form-field-grow">
+                <label for="desire-reason" class="field-label" data-i18n="desires.labelReason">欲しい理由（任意）</label>
+                <input type="text" id="desire-reason" class="text-input" maxlength="500" autocomplete="off"
+                  data-i18n-placeholder="desires.placeholderReason" placeholder="どうして惹かれたのか、思いつく範囲で">
+              </div>
+              <div class="form-field form-field-select">
+                <label for="desire-kind" class="field-label" data-i18n="desires.labelKind">分類（任意）</label>
+                <select id="desire-kind" class="select-input"></select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="desire-memo" class="field-label" data-i18n="desires.labelMemo">自由記述メモ（任意）</label>
+              <textarea id="desire-memo" class="textarea-input" rows="3" maxlength="2000"
+                data-i18n-placeholder="desires.placeholderMemo" placeholder="手に入れたあとの暮らしの想像や、今の気持ちなど"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="btn-desire-submit" class="btn btn-primary" data-i18n="common.add">記録を追加</button>
+              <button type="button" id="btn-desire-cancel" class="btn btn-ghost" hidden data-i18n="common.cancelEdit">編集をやめる</button>
+            </div>
+          </form>
+
+          <div class="filter-bar" aria-label="分類で絞り込む" data-i18n-aria="desires.filterAria">
+            <div id="desire-filter-chips" class="chip-group" role="group"></div>
+          </div>
+
+          <div id="desire-list" class="entry-list" aria-live="polite"></div>
+        </section>
+
+        <!-- ===================== VIEW: MY ENOUGH ===================== -->
+        <section id="view-enough" class="view-section" aria-labelledby="enough-title" hidden>
+          <header class="view-header">
+            <h2 id="enough-title" class="page-title" data-i18n="enough.title">自分にとっての十分</h2>
+            <p class="page-lead" data-i18n="enough.lead">答えやすい問いから、今の自分にとっての「十分」を言葉にしてみます。すべてを埋める必要はありません。</p>
+          </header>
+
+          <form id="form-enough" class="surface-card enough-form" novalidate>
+            <div class="enough-meta-row">
+              <span id="enough-updated-label" class="muted-meta"></span>
+              <span id="enough-draft-status" class="muted-meta"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="enough-q1" class="field-label question-label" data-i18n="enough.q1">どのような日を過ごせたら満足できますか？</label>
+              <textarea id="enough-q1" class="textarea-input" rows="3" maxlength="2000"
+                data-i18n-placeholder="enough.placeholder"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="enough-q2" class="field-label question-label" data-i18n="enough.q2">どんな時間を大切にしたいですか？</label>
+              <textarea id="enough-q2" class="textarea-input" rows="3" maxlength="2000"
+                data-i18n-placeholder="enough.placeholder"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="enough-q3" class="field-label question-label" data-i18n="enough.q3">今あるもので楽しめることは何ですか？</label>
+              <textarea id="enough-q3" class="textarea-input" rows="3" maxlength="2000"
+                data-i18n-placeholder="enough.placeholder"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="enough-q4" class="field-label question-label" data-i18n="enough.q4">何があれば心穏やかに過ごせますか？</label>
+              <textarea id="enough-q4" class="textarea-input" rows="3" maxlength="2000"
+                data-i18n-placeholder="enough.placeholder"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="enough-q5" class="field-label question-label" data-i18n="enough.q5">今の自分にとって、十分とは何ですか？</label>
+              <textarea id="enough-q5" class="textarea-input" rows="4" maxlength="3000"
+                data-i18n-placeholder="enough.placeholder"></textarea>
+            </div>
+
+            <div class="form-actions enough-actions">
+              <button type="submit" id="btn-enough-save-history" class="btn btn-primary" data-i18n="enough.saveSnapshot">現在の回答を履歴として残す</button>
+              <span class="helper-inline" data-i18n="enough.autoSaveHint">入力内容は自動で下書き保存されます。価値観が変わったときに履歴へ残しておくと、あとから振り返れます。</span>
+            </div>
+          </form>
+
+          <section class="history-section" aria-labelledby="enough-history-heading">
+            <div class="section-sub-header">
+              <h3 id="enough-history-heading" class="section-subheading" data-i18n="enough.historyTitle">これまでの「十分」の履歴</h3>
+              <p class="card-subtext" data-i18n="enough.historyDesc">幸福の定義は季節や時期によって変わってよいものです。過去の自分の言葉も静かに残しておけます。</p>
+            </div>
+            <div id="enough-history-list" class="entry-list" aria-live="polite"></div>
+          </section>
+        </section>
+
+        <!-- ===================== VIEW: SMALL JOYS ===================== -->
+        <section id="view-joys" class="view-section" aria-labelledby="joys-title" hidden>
+          <header class="view-header">
+            <h2 id="joys-title" class="page-title" data-i18n="joys.title">小さな楽しみ</h2>
+            <p class="page-lead" data-i18n="joys.lead">お金を使わずに、あるいは少ない費用で味わえる小さな楽しみを並べておけます。</p>
+          </header>
+
+          <!-- Gentle Random Suggestion Card -->
+          <section class="surface-card suggestion-card" aria-labelledby="joy-suggest-heading">
+            <div class="suggestion-top">
+              <div>
+                <h3 id="joy-suggest-heading" class="card-heading" data-i18n="joys.suggestTitle">迷ったときの小さな提案</h3>
+                <p class="card-subtext" data-i18n="joys.suggestSub">登録したリストから1つを静かに取り出します。気分に合わなければやらなくて大丈夫です。</p>
+              </div>
+              <button type="button" id="btn-joy-suggest" class="btn btn-secondary" data-i18n="joys.suggestBtn">1つ提案してもらう</button>
+            </div>
+            <div id="joy-suggestion-output" class="suggestion-output" aria-live="polite" hidden>
+              <p id="joy-suggestion-text" class="suggestion-text"></p>
+              <p id="joy-suggestion-note" class="suggestion-note"></p>
+              <p class="suggestion-gentle" data-i18n="joys.suggestGentle">気が向いたら、少しだけ味わってみても。見送っても構いません。</p>
+            </div>
+          </section>
+
+          <form id="form-joy" class="surface-card entry-form" novalidate>
+            <input type="hidden" id="joy-edit-id" value="">
+            <div class="form-row">
+              <div class="form-field form-field-grow">
+                <label for="joy-title" class="field-label" data-i18n="joys.labelTitle">小さな楽しみ</label>
+                <input type="text" id="joy-title" class="text-input" maxlength="200" autocomplete="off"
+                  data-i18n-placeholder="joys.placeholderTitle" placeholder="例：夕方の風にあたりながら少し歩く">
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="joy-memo" class="field-label" data-i18n="joys.labelMemo">メモ（任意）</label>
+              <input type="text" id="joy-memo" class="text-input" maxlength="400" autocomplete="off"
+                data-i18n-placeholder="joys.placeholderMemo" placeholder="お気に入りの場所、聴きたい曲、所要時間など">
+            </div>
+            <div class="form-actions">
+              <button type="submit" id="btn-joy-submit" class="btn btn-primary" data-i18n="common.add">リストに追加</button>
+              <button type="button" id="btn-joy-cancel" class="btn btn-ghost" hidden data-i18n="common.cancelEdit">編集をやめる</button>
+            </div>
+          </form>
+
+          <div id="joy-list" class="joy-grid" aria-live="polite"></div>
+        </section>
+
+        <!-- ===================== VIEW: FREE NOTES ===================== -->
+        <section id="view-notes" class="view-section" aria-labelledby="notes-title" hidden>
+          <header class="view-header">
+            <h2 id="notes-title" class="page-title" data-i18n="notes.title">自由なノート</h2>
+            <p class="page-lead" data-i18n="notes.lead">幸福、欲望、暮らし、ふとした気づきを、日付やタグとともに自由に書き残せます。</p>
+          </header>
+
+          <form id="form-note" class="surface-card entry-form" novalidate>
+            <input type="hidden" id="note-edit-id" value="">
+            <div class="form-row">
+              <div class="form-field form-field-grow">
+                <label for="note-title" class="field-label" data-i18n="notes.labelTitle">タイトル（任意）</label>
+                <input type="text" id="note-title" class="text-input" maxlength="200" autocomplete="off"
+                  data-i18n-placeholder="notes.placeholderTitle" placeholder="空欄のままでも保存できます">
+              </div>
+              <div class="form-field form-field-date">
+                <label for="note-date" class="field-label" data-i18n="notes.labelDate">記録日</label>
+                <input type="date" id="note-date" class="text-input">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="note-body" class="field-label" data-i18n="notes.labelBody">本文</label>
+              <textarea id="note-body" class="textarea-input note-textarea" rows="6" maxlength="20000"
+                data-i18n-placeholder="notes.placeholderBody" placeholder="いま頭や心にあることを、まとまっていなくてもそのまま書いてみてください。"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="note-tags" class="field-label" data-i18n="notes.labelTags">タグ（任意・カンマやスペース区切り）</label>
+              <input type="text" id="note-tags" class="text-input" maxlength="200" autocomplete="off"
+                data-i18n-placeholder="notes.placeholderTags" placeholder="例：暮らし, 静かな時間, 気づき">
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="btn-note-submit" class="btn btn-primary" data-i18n="notes.saveBtn">ノートを保存</button>
+              <button type="button" id="btn-note-cancel" class="btn btn-ghost" hidden data-i18n="common.cancelEdit">編集をやめる</button>
+            </div>
+          </form>
+
+          <!-- Search & Tag Filters -->
+          <div class="notes-toolbar surface-card">
+            <div class="form-row">
+              <div class="form-field form-field-grow">
+                <label for="note-search" class="field-label" data-i18n="notes.searchLabel">キーワード検索</label>
+                <input type="search" id="note-search" class="text-input" autocomplete="off"
+                  data-i18n-placeholder="notes.searchPlaceholder" placeholder="タイトル・本文・タグから探す">
+              </div>
+              <div class="form-field form-field-select">
+                <label for="note-date-filter" class="field-label" data-i18n="notes.dateFilterLabel">日付で絞り込む（任意）</label>
+                <input type="date" id="note-date-filter" class="text-input">
+              </div>
+            </div>
+            <div id="note-tag-chips" class="chip-group" role="group" aria-label="タグで絞り込む" data-i18n-aria="notes.tagFilterAria"></div>
+          </div>
+
+          <div id="note-list" class="entry-list" aria-live="polite"></div>
+        </section>
+
+        <!-- ===================== VIEW: SETTINGS ===================== -->
+        <section id="view-settings" class="view-section" aria-labelledby="settings-title" hidden>
+          <header class="view-header">
+            <h2 id="settings-title" class="page-title" data-i18n="settings.title">設定とこのツールについて</h2>
+            <p class="page-lead" data-i18n="settings.lead">表示の切り替え、データの書き出し・読み込み、プライバシーについて確認できます。</p>
+          </header>
+
+          <!-- Display Preferences -->
+          <section class="surface-card settings-card" aria-labelledby="settings-display-heading">
+            <h3 id="settings-display-heading" class="card-heading" data-i18n="settings.displayHeading">表示設定</h3>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <p class="setting-label" data-i18n="settings.languageLabel">表示言語 / Language</p>
+                <p class="setting-desc" data-i18n="settings.languageDesc">日本語と英語をいつでも切り替えられます。</p>
+              </div>
+              <div class="segmented-control" role="group" aria-label="言語選択">
+                <button type="button" class="seg-btn" id="btn-set-lang-ja" data-lang="ja">日本語</button>
+                <button type="button" class="seg-btn" id="btn-set-lang-en" data-lang="en">English</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <p class="setting-label" data-i18n="settings.themeLabel">外観テーマ</p>
+                <p class="setting-desc" data-i18n="settings.themeDesc">昼の書斎のようなライトモードと、落ち着いたダークモードを選べます。</p>
+              </div>
+              <div class="segmented-control" role="group" aria-label="テーマ選択">
+                <button type="button" class="seg-btn" id="btn-set-theme-light" data-theme-choice="light" data-i18n="settings.themeLight">ライト</button>
+                <button type="button" class="seg-btn" id="btn-set-theme-dark" data-theme-choice="dark" data-i18n="settings.themeDark">ダーク</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Data Management -->
+          <section class="surface-card settings-card" aria-labelledby="settings-data-heading">
+            <h3 id="settings-data-heading" class="card-heading" data-i18n="settings.dataHeading">データ管理</h3>
+            <p class="card-desc" data-i18n="settings.storageNotice">
+              すべての記録はお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーへ送信されることはありません。ブラウザの閲覧データ削除やシークレットモードの利用、端末の変更などにより記録が失われる場合があります。大切な記録は定期的にJSONやMarkdownで書き出して保管してください。
+            </p>
+
+            <div class="data-meta-box">
+              <span id="settings-schema-info" class="muted-meta"></span>
+              <span id="settings-storage-size" class="muted-meta"></span>
+            </div>
+
+            <div class="data-actions-grid">
+              <div class="data-action-item">
+                <div>
+                  <h4 class="mini-heading" data-i18n="settings.exportJsonTitle">JSON形式で全データを書き出す</h4>
+                  <p class="setting-desc" data-i18n="settings.exportJsonDesc">すべての記録をバックアップ用JSONファイルとして保存します。</p>
+                </div>
+                <button type="button" id="btn-export-json" class="btn btn-secondary" data-i18n="settings.exportJsonBtn">JSONを書き出す</button>
+              </div>
+
+              <div class="data-action-item">
+                <div>
+                  <h4 class="mini-heading" data-i18n="settings.importJsonTitle">JSON形式のデータを読み込む</h4>
+                  <p class="setting-desc" data-i18n="settings.importJsonDesc">書き出したバックアップを検証のうえ復元します（現在のデータを上書きする前に確認画面を表示します）。</p>
+                </div>
+                <div>
+                  <input type="file" id="input-import-json" accept="application/json,.json" hidden>
+                  <button type="button" id="btn-import-json" class="btn btn-secondary" data-i18n="settings.importJsonBtn">JSONを読み込む</button>
+                </div>
+              </div>
+
+              <div class="data-action-item">
+                <div>
+                  <h4 class="mini-heading" data-i18n="settings.exportMdTitle">Markdown形式でノートを書き出す</h4>
+                  <p class="setting-desc" data-i18n="settings.exportMdDesc">読み返しやすいプレーンテキスト（.md）として書き出します。</p>
+                  <label class="checkbox-inline">
+                    <input type="checkbox" id="chk-md-include-all" checked>
+                    <span data-i18n="settings.exportMdIncludeAll">今あるもの・欲望の整理・自分にとっての十分・小さな楽しみも含める</span>
+                  </label>
+                </div>
+                <button type="button" id="btn-export-md" class="btn btn-secondary" data-i18n="settings.exportMdBtn">Markdownを書き出す</button>
+              </div>
+
+              <div class="data-action-item data-action-danger">
+                <div>
+                  <h4 class="mini-heading" data-i18n="settings.deleteAllTitle">すべてのデータを削除する</h4>
+                  <p class="setting-desc" data-i18n="settings.deleteAllDesc">ブラウザに保存されているEnoughの記録をすべて消去します。削除前に確認画面が表示されます。</p>
+                </div>
+                <button type="button" id="btn-delete-all" class="btn btn-danger-outline" data-i18n="settings.deleteAllBtn">全データを削除</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- About & Philosophy & Disclaimer -->
+          <section class="surface-card settings-card" aria-labelledby="settings-about-heading">
+            <h3 id="settings-about-heading" class="card-heading" data-i18n="settings.aboutHeading">Enoughについて</h3>
+            <p class="card-desc" data-i18n="settings.aboutDesc">
+              Enough（足るを知るノート）は、エピクロスや老荘思想などの哲学を背景に、幸福を最大化したり誰かと競ったりするのではなく、自分にとって何が十分なのかを静かに考えるための思考整理ノートです。
+            </p>
+            <p class="disclaimer-box" data-i18n="settings.medicalDisclaimer">
+              ※ Enoughは医療、心理診断、治療を目的とするツールではなく、個人の思考整理を支援するためのノートツールです。
+            </p>
+
+            <div class="about-links-block">
+              <h4 class="mini-heading" data-i18n="related.heading">関連ツール・サイト</h4>
+              <ul class="link-list" role="list">
+                <li>
+                  <a href="/tools/epicheck/" class="text-link">EpiCheck</a>
+                  <span class="link-desc" data-i18n="related.epicheckDesc"> — エピクロスの欲望診断</span>
+                </li>
+                <li>
+                  <a href="/tools/stoicsort/" class="text-link">StoicSort</a>
+                  <span class="link-desc" data-i18n="related.stoicsortDesc"> — ストア派の思考整理ツール</span>
+                </li>
+                <li>
+                  <a href="/pages/tools.html" class="text-link" data-i18n="nav.toolsList">ツール一覧</a>
+                  <span class="link-desc" data-i18n="related.toolsDesc"> — Tegral Labの無料Webツール一覧</span>
+                </li>
+                <li>
+                  <a href="/" class="text-link" data-i18n="nav.tegralTop">Tegral Lab トップページ</a>
+                </li>
+                <li>
+                  <a href="/pages/policy-and-guideline.html" class="text-link" data-i18n="nav.policy">利用規約・プライバシーポリシー</a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Quiet Optional Donation Section -->
+            <div class="support-box">
+              <p class="support-text" data-i18n="support.message">
+                このツールは無料で利用できます。気に入っていただけたら、開発活動を応援していただけると嬉しいです。
+              </p>
+              <a href="https://tegralshop.booth.pm/items/9460089" target="_blank" rel="noopener noreferrer"
+                class="btn btn-soft" data-i18n="support.linkLabel">BOOTHで開発を応援する（任意）</a>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <!-- Subtle Calm Footer -->
+      <footer class="app-footer">
+        <div class="footer-support-row">
+          <p class="footer-support-copy" data-i18n="support.message">
+            このツールは無料で利用できます。気に入っていただけたら、開発活動を応援していただけると嬉しいです。
+          </p>
+          <a href="https://tegralshop.booth.pm/items/9460089" target="_blank" rel="noopener noreferrer"
+            class="footer-link footer-support-link" data-i18n="support.footerLink">BOOTHで支援する</a>
+        </div>
+        <nav class="footer-nav" aria-label="フッターリンク" data-i18n-aria="a11y.footerNav">
+          <a href="/" class="footer-link" data-i18n="nav.tegralTop">Tegral Lab</a>
+          <a href="/pages/tools.html" class="footer-link" data-i18n="nav.toolsList">ツール一覧</a>
+          <a href="/tools/epicheck/" class="footer-link">EpiCheck</a>
+          <a href="/tools/stoicsort/" class="footer-link">StoicSort</a>
+          <a href="/pages/policy-and-guideline.html" class="footer-link" data-i18n="nav.policy">利用規約・プライバシーポリシー</a>
+        </nav>
+        <p class="footer-copyright">©てぐらる(元INてぐらる) / Tegral Lab</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Accessible Confirmation Modal -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-message" hidden>
+    <div class="modal-surface">
+      <h2 id="modal-title" class="modal-title"></h2>
+      <p id="modal-message" class="modal-message"></p>
+      <div id="modal-detail" class="modal-detail" hidden></div>
+      <div class="modal-actions">
+        <button type="button" id="btn-modal-cancel" class="btn btn-ghost" data-i18n="common.cancel">キャンセル</button>
+        <button type="button" id="btn-modal-confirm" class="btn btn-primary"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast Feedback -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+
+</html>

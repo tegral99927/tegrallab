@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Enough - 足るを知るノート">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf9f4"/>
+      <stop offset="100%" stop-color="#efede3"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#637a68" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#a8b5a2" stop-opacity="0.58"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="#dcd9cc" stroke-width="6"/>
+  <!-- Soft outer aura ring -->
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#a8b5a2" stroke-opacity="0.25" stroke-width="4"/>
+  <!-- Quiet open circle -->
+  <path d="M 374 166 A 148 148 0 1 1 182 128" fill="none" stroke="#637a68" stroke-width="24" stroke-linecap="round"/>
+  <!-- Gentle sage leaf -->
+  <path d="M 186 336 C 194 234, 268 174, 348 176 C 340 268, 276 334, 186 336 Z" fill="url(#leafGrad)" stroke="#637a68" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M 186 336 C 232 290, 280 242, 330 194" fill="none" stroke="#637a68" stroke-width="11" stroke-linecap="round"/>
+  <!-- Warm sand accent dot -->
+  <circle cx="348" cy="134" r="22" fill="#c4a77d"/>
+</svg>
