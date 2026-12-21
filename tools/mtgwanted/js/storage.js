@@ -6,7 +6,7 @@
 export const CONFIG = {
   APP_NAME: 'MTGWanted',
   VERSION: '1.0.0',
-  BOOTH_URL: 'https://tegrallab.booth.pm/', // 開発者支援BOOTHリンク（空文字の場合は非表示）
+  BOOTH_URL: 'https://tegralshop.booth.pm/items/9460089', // 開発者支援BOOTHリンク（空文字の場合は非表示）
   STORAGE_KEY: 'mtgwanted_data_v1',
   MAX_AVATAR_DIM: 512, // LocalStorage容量保護のためのアバター最大解像度
   AUTO_SAVE_DEBOUNCE_MS: 400

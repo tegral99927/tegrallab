@@ -121,7 +121,7 @@ tools/mtgwanted/
 export const CONFIG = {
   APP_NAME: 'MTGWanted',
   VERSION: '1.0.0',
-  BOOTH_URL: 'https://tegrallab.booth.pm/', // ご自身のBOOTHのURLを設定
+  BOOTH_URL: 'https://tegralshop.booth.pm/items/9460089', // ご自身のBOOTHのURLを設定
   // ...
 };
 ```
