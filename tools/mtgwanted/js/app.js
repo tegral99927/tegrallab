@@ -28,6 +28,7 @@ import { renderPoster } from './renderer.js';
 let state = loadState();
 let renderTimeout = null;
 let saveTimeout = null;
+let donationDismissed = false;
 
 // DOM要素の参照
 const dom = {};
@@ -658,6 +659,7 @@ function bindEvents() {
 
   // 7. 支援案内カードの閉じるボタン
   dom.btnDismissDonation?.addEventListener('click', () => {
+    donationDismissed = true;
     dom.donationCard.style.display = 'none';
   });
 
@@ -803,7 +805,7 @@ async function handleDownload() {
     showToast(`画像をダウンロードしました (${filename})`, 'success');
 
     // 正常保存後に任意の支援案内カードを表示
-    if (CONFIG.BOOTH_URL && dom.donationCard) {
+    if (CONFIG.BOOTH_URL && dom.donationCard && !donationDismissed) {
       dom.donationCard.style.display = 'block';
     }
   }, mimeType, quality);
@@ -832,7 +834,7 @@ async function handleCopyClipboard() {
       await navigator.clipboard.write([item]);
       showToast('クリップボードに画像をコピーしました！Discord等にそのまま貼り付けできます', 'success');
 
-      if (CONFIG.BOOTH_URL && dom.donationCard) {
+      if (CONFIG.BOOTH_URL && dom.donationCard && !donationDismissed) {
         dom.donationCard.style.display = 'block';
       }
     } catch (err) {

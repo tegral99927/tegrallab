@@ -727,6 +727,11 @@ lucide.createIcons();
         link.href = canvas.toDataURL(`image/${format === 'jpg' ? 'jpeg' : 'png'}`, 0.92);
         link.click();
         showToast('エクスポートしました');
+        if (!window.__deckvizSupportShown) {
+          window.__deckvizSupportShown = true;
+          const card = document.getElementById('export-support-card');
+          if (card) card.style.display = 'block';
+        }
       } catch (err) {
         console.error('Export error', err);
         showToast('エクスポートに失敗しました');
@@ -750,6 +755,10 @@ lucide.createIcons();
     els.exportJpegBtn.addEventListener('click', () => exportImage('jpg'));
     els.exportPngBtnMobile.addEventListener('click', () => exportImage('png'));
     els.exportJpegBtnMobile.addEventListener('click', () => exportImage('jpg'));
+    document.getElementById('close-export-support')?.addEventListener('click', () => {
+      const card = document.getElementById('export-support-card');
+      if (card) card.style.display = 'none';
+    });
 
     // ================= 初期化 =================
     handleResize();

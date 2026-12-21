@@ -150,6 +150,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const exportQualityGroup = document.getElementById('exportQualityGroup');
   const exportQualityVal = document.getElementById('exportQualityVal');
   const exportFilename = document.getElementById('exportFilename');
+  const exportSuccessBox = document.getElementById('exportSuccessBox');
+  const exportSuccessMsg = document.getElementById('exportSuccessMsg');
 
   const btnOpenProjects = document.getElementById('btnOpenProjects');
   const modalProjects = document.getElementById('modalProjects');
@@ -1023,6 +1025,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- Export Modal & Execution ---
   btnOpenExport.addEventListener('click', () => {
     closeInlineTextEditor(true);
+    if (exportSuccessBox) exportSuccessBox.style.display = 'none';
     modalExport.classList.add('active');
   });
 
@@ -1043,8 +1046,13 @@ document.addEventListener('DOMContentLoaded', () => {
         quality: parseFloat(exportQuality.value),
         filename: exportFilename.value || 'wallpaper'
       });
-      alert(`壁紙を書き出しました！\n解像度: ${res.width} × ${res.height}\nファイルサイズ: ${ExportManager.formatFileSize(res.size)}`);
-      modalExport.classList.remove('active');
+      if (exportSuccessBox && exportSuccessMsg) {
+        exportSuccessMsg.textContent = `✓ 壁紙を書き出しました（${res.width} × ${res.height} / ${ExportManager.formatFileSize(res.size)}）`;
+        exportSuccessBox.style.display = 'block';
+      } else {
+        alert(`壁紙を書き出しました！\n解像度: ${res.width} × ${res.height}\nファイルサイズ: ${ExportManager.formatFileSize(res.size)}`);
+        modalExport.classList.remove('active');
+      }
     } catch (err) {
       alert(err.message || 'エクスポートに失敗しました。');
     } finally {

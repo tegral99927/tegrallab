@@ -118,13 +118,13 @@ function parseList(text) {
 }
 
 /**
- * Copy to Clipboard + Show Modal
+ * Copy to Clipboard
  */
 function copyToClipboard() {
+    if (!els.preview.value) return;
     els.preview.select();
     document.execCommand('copy');
     showToast('COPIED TO CLIPBOARD // コピー完了');
-    setTimeout(showSupportModal, 500);
 }
 
 /**
@@ -257,9 +257,12 @@ function resetData() {
 }
 
 /**
- * Modal Logic
+ * Modal Logic (セッション内1回上限)
  */
+let supportModalShown = false;
 function showSupportModal() {
+    if (supportModalShown) return;
+    supportModalShown = true;
     els.supportModal.classList.remove('hidden');
 }
 

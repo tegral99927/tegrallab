@@ -12,7 +12,7 @@
             font-family: "Courier New", Courier, monospace;
             padding: 40px;
             margin: 0;
-            overflow: hidden;
+            overflow-y: auto;
         }
         .container {
             max-width: 800px;
@@ -35,6 +35,40 @@
         @keyframes blink-caret {
             from, to { border-color: transparent }
             50% { border-color: inherit; }
+        }
+        .end-actions {
+            margin-top: 36px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(0, 255, 0, 0.25);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+        .end-actions.visible {
+            opacity: 1;
+        }
+        .end-link {
+            color: #0f0;
+            text-decoration: none;
+            border: 1px solid rgba(0, 255, 0, 0.45);
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .end-link:hover {
+            background-color: rgba(0, 255, 0, 0.15);
+            color: #9f9;
+        }
+        .end-link.support {
+            border-color: rgba(255, 200, 80, 0.55);
+            color: #ffd479;
+        }
+        .end-link.support:hover {
+            background-color: rgba(255, 200, 80, 0.15);
         }
     </style>
 </head>
@@ -88,6 +122,16 @@
                 finalDiv.style.marginTop = '20px';
                 finalDiv.textContent = ">>> YOU ARE NOW PART OF THE MAZE <<<";
                 terminal.appendChild(finalDiv);
+
+                setTimeout(() => {
+                    const actions = document.createElement('div');
+                    actions.className = 'end-actions';
+                    actions.innerHTML =
+                        '<a href="/pages/games.html" class="end-link">[ RETURN TO TEGRAL LAB ]</a>' +
+                        '<a href="https://tegralshop.booth.pm/items/9460089" target="_blank" rel="noopener noreferrer" class="end-link support">[ SUPPORT DEVELOPER / BOOTH ]</a>';
+                    terminal.appendChild(actions);
+                    requestAnimationFrame(() => actions.classList.add('visible'));
+                }, 1500);
             }
         }
 

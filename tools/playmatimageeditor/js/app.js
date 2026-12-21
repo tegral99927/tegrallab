@@ -14,7 +14,7 @@ import { ImageLayer, deserializeLayer } from './layers.js';
 // グローバル設定 (BOOTH URLはここから簡単に変更可能)
 const APP_CONFIG = {
   boothUrl: 'https://tegralshop.booth.pm/items/9460089', // 開発者のBOOTH支援ページURL
-  maxDonationShowPerSession: 2
+  maxDonationShowPerSession: 1
 };
 
 document.addEventListener('DOMContentLoaded', async () => {

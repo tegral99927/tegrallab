@@ -536,7 +536,10 @@ async function encodeBufferToMp3(audioBuffer, suffix) {
 }
 
 // --- MODAL LOGIC ---
+let supportModalShown = false;
 function showSupportModal() {
+    if (supportModalShown) return;
+    supportModalShown = true;
     supportModal.classList.remove('hidden');
 }
 
