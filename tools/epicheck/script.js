@@ -49,11 +49,6 @@ function calculateResult() {
     document.getElementById('result-message').innerText = message;
 
     nextScreen('screen-result');
-
-    // Show donation modal after a slight delay
-    setTimeout(() => {
-        document.getElementById('support-modal').classList.remove('hidden');
-    }, 1500);
 }
 
 function resetTest() {

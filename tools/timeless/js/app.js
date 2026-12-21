@@ -14,6 +14,13 @@ let scheduleManager = null;
 let isDragging = false;
 let dragAction = true; // true = 選択, false = 解除
 let renderDebounceTimer = null;
+let donationDismissed = false;
+
+function showDonationCardOnce() {
+  if (donationDismissed) return;
+  const card = document.getElementById('donationCard');
+  if (card) card.style.display = 'block';
+}
 
 // DOM要素参照
 const elements = {
@@ -782,6 +789,7 @@ function setupEventListeners() {
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
         showToast(`画像を保存しました: ${fileName}`);
+        showDonationCardOnce();
       }, mimeType, quality);
     } catch (err) {
       elements.canvasLoading.style.display = 'none';
@@ -811,6 +819,7 @@ function setupEventListeners() {
             new ClipboardItem({ 'image/png': blob })
           ]);
           showToast('クリップボードに画像をコピーしました！Discord等にそのまま貼り付け可能です。');
+          showDonationCardOnce();
         } catch (clipboardErr) {
           console.error(clipboardErr);
           showToast('クリップボードへの書き込みが拒否されました。');
@@ -824,6 +833,12 @@ function setupEventListeners() {
   });
 
   // JSONエクスポート
+  document.getElementById('btnDismissDonation')?.addEventListener('click', () => {
+    donationDismissed = true;
+    const card = document.getElementById('donationCard');
+    if (card) card.style.display = 'none';
+  });
+
   elements.btnExportJSON.addEventListener('click', () => {
     const jsonStr = exportToJSON(appState);
     const blob = new Blob([jsonStr], { type: 'application/json' });

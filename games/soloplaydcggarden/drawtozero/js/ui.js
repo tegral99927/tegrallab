@@ -1115,6 +1115,10 @@
             '<div class="stat-box"><span class="stat-box-label">累計ドロー枚数</span><span class="stat-box-value">' + state.totalDrawn + '枚</span></div>' +
             '<div class="stat-box"><span class="stat-box-label">最大手札枚数</span><span class="stat-box-value">' + state.maxHandSize + '枚</span></div>' +
             '<div class="stat-box"><span class="stat-box-label">乱数シード</span><span class="stat-box-value" style="font-size:0.9rem;font-family:monospace;">' + esc(state.seed) + '</span></div>' +
+          '</div>' +
+          '<div class="result-support-bar" style="margin-top:14px;padding:10px 14px;border-radius:10px;background:rgba(229,190,115,0.08);border:1px solid rgba(229,190,115,0.28);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:0.82rem;color:rgba(241,245,249,0.82);">' +
+            '<span>クリアありがとうございます！気に入ったら開発を少し応援してもらえると嬉しいです（任意）</span>' +
+            '<a href="https://tegralshop.booth.pm/items/9460089" target="_blank" rel="noopener noreferrer" class="btn-sm accent" style="text-decoration:none;white-space:nowrap;">☕ BOOTHで支援する</a>' +
           '</div>';
       } else if (isError) {
         bodyHtml =

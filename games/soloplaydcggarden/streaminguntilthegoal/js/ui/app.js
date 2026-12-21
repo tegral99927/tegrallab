@@ -1641,6 +1641,15 @@
                         <button type="button" class="btn" data-result-action="export-json">プレイデータをJSONエクスポート</button>
                     </div>
                 </div>
+                ${
+                    fs.victory
+                        ? `
+                <div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;padding:0.75rem 1rem;background:rgba(250,204,21,0.06);border-color:rgba(250,204,21,0.28);">
+                    <span class="muted-text" style="font-size:0.86rem;">目標達成おめでとうございます！楽しめたら開発の応援（任意）もいただけると励みになります。</span>
+                    <a href="https://tegralshop.booth.pm/items/9460089" target="_blank" rel="noopener noreferrer" class="btn btn-bonus" style="padding:0.45rem 0.9rem;font-size:0.84rem;white-space:nowrap;">☕ BOOTHで応援する</a>
+                </div>`
+                        : ''
+                }
             `;
 
             container.querySelector('[data-result-action="replay-same"]').addEventListener('click', () => {

@@ -902,9 +902,12 @@ function closeDeckListModal() {
 }
 
 /**
- * ドネーションモーダル
+ * ドネーションモーダル（セッション内1回上限）
  */
+let donationModalShown = false;
 function openDonationModal() {
+  if (donationModalShown) return;
+  donationModalShown = true;
   elements.donationModal?.classList.add("open");
 }
 

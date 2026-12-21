@@ -347,6 +347,10 @@ function checkGameOver() {
             <div>Undo使用: <strong>${game.state.undoUsed ? "あり" : "なし"}</strong></div>
             <div>乱数シード: <strong>${game.prng.initialSeed}</strong></div>
           </div>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-color);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#8b949e;">
+            <span>楽しめたらTegral Labの開発を応援してもらえると嬉しいです（任意）</span>
+            <a href="https://tegralshop.booth.pm/items/9460089" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:4px 10px;font-size:12px;border-color:rgba(210,153,34,0.5);color:var(--accent-gold,#d29922);text-decoration:none;">☕ BOOTHで支援する</a>
+          </div>
         </div>
       `,
       buttons: [

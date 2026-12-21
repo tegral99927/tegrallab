@@ -309,6 +309,16 @@
 
   <div id="toast">保存しました</div>
 
+  <!-- 画像書き出し後の控えめな開発支援カード（非ブロッキング・セッション1回上限） -->
+  <div id="export-support-card" style="display:none;position:fixed;right:20px;bottom:20px;z-index:2000;max-width:300px;padding:12px 14px;border-radius:10px;background:rgba(20,24,36,0.95);border:1px solid rgba(255,255,255,0.16);box-shadow:0 8px 24px rgba(0,0,0,0.45);color:#f1f5f9;font-size:12px;line-height:1.5;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+      <strong>☕ 書き出し完了！</strong>
+      <button type="button" id="close-export-support" aria-label="閉じる" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:14px;padding:0 4px;">✕</button>
+    </div>
+    <p style="margin:0 0 8px;color:#cbd5e1;">DeckVizが役立ったら、BOOTHでの任意支援も開発の励みになります。</p>
+    <a href="https://tegralshop.booth.pm/items/9460089" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:5px 10px;border-radius:6px;background:rgba(250,204,21,0.16);border:1px solid rgba(250,204,21,0.45);color:#fde68a;text-decoration:none;font-weight:600;">☕ BOOTHで支援する（任意）</a>
+  </div>
+
   <script src="./script.js"></script>
 </body>
 </html>

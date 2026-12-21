@@ -23,6 +23,15 @@ const closeSupportBtn = document.getElementById('close-support-btn');
 // State
 let items = [];
 let pendingItemText = '';
+let supportModalShown = false;
+
+function scheduleSupportModal() {
+    if (supportModalShown) return;
+    supportModalShown = true;
+    setTimeout(() => {
+        supportModal.classList.remove('hidden');
+    }, 800);
+}
 
 // --- Initialization ---
 function init() {
@@ -41,6 +50,9 @@ btnNo.addEventListener('click', () => confirmItem(false));
 
 finalizeBtn.addEventListener('click', showResult);
 closeSupportBtn.addEventListener('click', () => supportModal.classList.add('hidden'));
+supportModal.addEventListener('click', (e) => {
+    if (e.target === supportModal) supportModal.classList.add('hidden');
+});
 
 // --- Core Logic ---
 
@@ -161,7 +173,7 @@ async function exportImage(format) {
         link.href = canvas.toDataURL(`image/${format === 'png' ? 'png' : 'jpeg'}`);
         link.click();
 
-        supportModal.classList.remove('hidden');
+        scheduleSupportModal();
     } catch (err) {
         console.error(err);
         alert("Export failed.");
@@ -195,7 +207,7 @@ function exportPDF() {
 
         pdf.save("stoicsort_result.pdf");
 
-        supportModal.classList.remove('hidden');
+        scheduleSupportModal();
     });
 }
 
