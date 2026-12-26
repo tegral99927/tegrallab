@@ -24,12 +24,22 @@ document.addEventListener("DOMContentLoaded", function () {
             const navLinks = document.querySelector('.nav-links');
 
             if (toggleBtn && navLinks) {
+                const closeMenu = () => {
+                    toggleBtn.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    toggleBtn.setAttribute('aria-expanded', 'false');
+                    toggleBtn.setAttribute('aria-label', 'メニューを開く');
+                    document.body.style.overflow = '';
+                };
+
                 toggleBtn.addEventListener('click', function () {
-                    toggleBtn.classList.toggle('active');
+                    const isOpen = toggleBtn.classList.toggle('active');
                     navLinks.classList.toggle('active');
+                    toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                    toggleBtn.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
 
                     // メニューが開いているときはスクロールを無効化
-                    if (navLinks.classList.contains('active')) {
+                    if (isOpen) {
                         document.body.style.overflow = 'hidden';
                     } else {
                         document.body.style.overflow = '';
@@ -39,11 +49,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 // リンクをクリックしたらメニューを閉じる
                 const links = navLinks.querySelectorAll('a');
                 links.forEach(link => {
-                    link.addEventListener('click', () => {
-                        toggleBtn.classList.remove('active');
-                        navLinks.classList.remove('active');
-                        document.body.style.overflow = '';
-                    });
+                    link.addEventListener('click', closeMenu);
+                });
+
+                // Escapeキーでメニューを閉じる
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape' && navLinks.classList.contains('active')) {
+                        closeMenu();
+                        toggleBtn.focus();
+                    }
                 });
             }
         })
