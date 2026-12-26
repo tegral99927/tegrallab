@@ -36,6 +36,7 @@
     <link rel="icon" href="/asset/image/main-logo.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/asset/image/main-logo.png">
     <link rel="stylesheet" href="/asset/css/style.css">
+    <link rel="stylesheet" href="/asset/css/service.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
@@ -97,6 +98,30 @@
                 </div>
             </a>
         </div>
+
+        <!-- Webツール制作サービス案内セクション -->
+        <section class="home-service-section" aria-labelledby="home-service-heading">
+            <span class="home-service-badge">WEB TOOL PRODUCTION SERVICE</span>
+            <h2 id="home-service-heading" class="home-service-title">読むだけのサイトから、使いたくなるサイトへ。<br>Webツール制作サービス</h2>
+            <p class="home-service-desc">
+                計算機・診断ツール・業務効率化・教育ツールなど、あなたのWebサイトや事業に必要な機能をオーダーメイドで制作します。ブラウザで動作するHTML・CSS・JavaScriptのソースコード一式を買い切りで納品するため、ツール自体の月額利用料は不要です。
+            </p>
+            <div id="home-service-menu-tags" class="home-service-tags">
+                <span class="home-service-tag">計算・シミュレーション（40,000円〜）</span>
+                <span class="home-service-tag">診断・チェック（40,000円〜）</span>
+                <span class="home-service-tag">業務効率化（40,000円〜）</span>
+                <span class="home-service-tag">教育・パズル（40,000円〜）</span>
+                <span class="home-service-tag">オーダーメイド（60,000円〜）</span>
+            </div>
+            <div class="home-service-meta">
+                <div>買い切り制作：<span>40,000円〜</span></div>
+                <div>任意月額保守：<span>月額5,000円（加入任意）</span></div>
+            </div>
+            <div class="home-service-actions">
+                <a href="/pages/service.html" class="svc-btn svc-btn-primary">サービス詳細・料金を見る</a>
+                <a href="/pages/service.html#consultation" class="svc-btn svc-btn-secondary">メールで見積り相談する</a>
+            </div>
+        </section>
 
         <h2 class="section-title">特集・おすすめツール</h2>
         <div class="app-grid vertical">
@@ -441,6 +466,21 @@
         <div id="global-footer"></div>
         <script src="/asset/js/header-loader.js"></script>
         <script src="/asset/js/footer-loader.js"></script>
+        <script src="/asset/js/service-data.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const data = window.TEGRAL_SERVICE_DATA;
+                const tagsContainer = document.getElementById('home-service-menu-tags');
+                if (data && tagsContainer) {
+                    tagsContainer.innerHTML = data.menus.map(function (menu) {
+                        const span = document.createElement('span');
+                        span.className = 'home-service-tag';
+                        span.textContent = menu.shortName + '（' + menu.price + '）';
+                        return span.outerHTML;
+                    }).join('');
+                }
+            });
+        </script>
 </body>
 
 </html>
