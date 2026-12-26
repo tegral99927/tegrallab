@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f252d"/>
+      <stop offset="100%" stop-color="#0d0d16"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#bg)" stroke="#34d399" stroke-opacity="0.55" stroke-width="3"/>
+  <rect x="20" y="26" width="38" height="76" rx="8" fill="#ffffff" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.7" stroke-width="2"/>
+  <line x1="28" y1="42" x2="50" y2="42" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="28" y1="54" x2="46" y2="54" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="28" y1="66" x2="50" y2="66" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="28" y1="78" x2="44" y2="78" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M62 64 L74 64 M69 58 L75 64 L69 70" fill="none" stroke="#00f0ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="78" y="26" width="30" height="76" rx="8" fill="#00f0ff" fill-opacity="0.12" stroke="#00f0ff" stroke-opacity="0.8" stroke-width="2"/>
+  <text x="93" y="60" text-anchor="middle" fill="#00f0ff" font-family="monospace" font-size="16" font-weight="800">{}</text>
+  <text x="93" y="82" text-anchor="middle" fill="#34d399" font-family="Inter, sans-serif" font-size="10" font-weight="800">CSV</text>
+</svg>

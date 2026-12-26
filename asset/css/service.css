@@ -429,6 +429,24 @@ body.service-page .common-footer {
 .menu-card-footer {
     margin-top: auto;
     padding-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.svc-btn-sample {
+    background: rgba(255, 255, 255, 0.04);
+    color: #e2e8f0;
+    border-color: rgba(255, 255, 255, 0.2);
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.84rem;
+}
+
+.svc-btn-sample:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--accent-color);
+    color: var(--accent-color);
 }
 
 .menu-footnote {

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <script src="/asset/js/gtag.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProfitCalc — 販売価格・送料・利益シミュレーター | Tegral Lab</title>
+    <meta name="description" content="販売価格・原価・送料・販売手数料から、1個あたりの利益額・利益率・損益分岐販売数・目標利益達成数をリアルタイム計算し、複数プランを比較できる無料Webツール。">
+    <link rel="canonical" href="https://tegrallab.com/tools/profitcalc/">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="/" class="nav-pill secondary">Tegral Lab ホーム</a>
+            <div class="back-links">
+                <a href="/pages/tools.html" class="nav-pill secondary">ツール一覧</a>
+                <a href="/pages/service.html" class="nav-pill">Webツール制作サービス</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-wrap">
+        <section class="hero">
+            <span class="hero-badge">計算・シミュレーションツール制作 サンプル</span>
+            <h1>ProfitCalc — 販売価格・利益シミュレーター</h1>
+            <p>価格・原価・送料・手数料を入力すると、利益額・利益率・損益分岐点を即座に算出。複数案の比較にも使えます（ブラウザ完結・登録不要）。</p>
+        </section>
+
+        <div class="preset-bar" role="group" aria-label="業態プリセット">
+            <span class="preset-label">プリセット：</span>
+            <button type="button" class="preset-btn active" data-preset="ec">EC物販（標準）</button>
+            <button type="button" class="preset-btn" data-preset="digital">BOOTH・デジタル販売</button>
+            <button type="button" class="preset-btn" data-preset="handmade">ハンドメイド・小ロット</button>
+        </div>
+
+        <div class="main-grid">
+            <section class="panel" aria-labelledby="input-heading">
+                <h2 id="input-heading">条件入力</h2>
+                <div class="field-grid">
+                    <div class="field full">
+                        <label for="plan-name">プラン名（比較表用）</label>
+                        <div class="input-unit">
+                            <input type="text" id="plan-name" value="EC物販プラン" style="padding-right: 0.8rem;">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="input-price">販売価格</label>
+                        <div class="input-unit">
+                            <input type="number" id="input-price" min="0" step="10" value="3980">
+                            <span class="unit">円</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="input-cost">仕入・製造原価</label>
+                        <div class="input-unit">
+                            <input type="number" id="input-cost" min="0" step="10" value="1200">
+                            <span class="unit">円</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="input-shipping">送料（出品者負担）</label>
+                        <div class="input-unit">
+                            <input type="number" id="input-shipping" min="0" step="10" value="520">
+                            <span class="unit">円</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="input-fee-rate">販売手数料率</label>
+                        <div class="input-unit">
+                            <input type="number" id="input-fee-rate" min="0" max="100" step="0.1" value="10">
+                            <span class="unit">%</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="input-fixed-fee">決済固定手数料</label>
+                        <div class="input-unit">
+                            <input type="number" id="input-fixed-fee" min="0" step="1" value="40">
+                            <span class="unit">円</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="input-extra-cost">梱包材・その他経費</label>
+                        <div class="input-unit">
+                            <input type="number" id="input-extra-cost" min="0" step="10" value="120">
+                            <span class="unit">円</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="input-monthly-fixed">月間固定費（ツール費等）</label>
+                        <div class="input-unit">
+                            <input type="number" id="input-monthly-fixed" min="0" step="1000" value="15000">
+                            <span class="unit">円</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="input-target-profit">目標月間利益</label>
+                        <div class="input-unit">
+                            <input type="number" id="input-target-profit" min="0" step="5000" value="100000">
+                            <span class="unit">円</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel" aria-labelledby="result-heading">
+                <h2 id="result-heading">計算結果</h2>
+                <div class="kpi-grid">
+                    <div id="kpi-profit-card" class="kpi-card highlight">
+                        <div class="kpi-label">1個あたりの純利益</div>
+                        <div id="out-profit" class="kpi-value">¥0</div>
+                        <div id="out-fee-detail" class="kpi-sub"></div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-label">利益率</div>
+                        <div id="out-margin" class="kpi-value">0.0%</div>
+                        <div class="kpi-sub">販売価格に対する純利益割合</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-label">手数料差引後の入金額</div>
+                        <div id="out-payout" class="kpi-value">¥0</div>
+                        <div class="kpi-sub">原価・送料差引前の振込目安</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-label">損益分岐販売数（月間）</div>
+                        <div id="out-breakeven" class="kpi-value">0 個</div>
+                        <div id="out-target-units" class="kpi-sub"></div>
+                    </div>
+                </div>
+
+                <div class="breakdown-title">販売価格の内訳バランス</div>
+                <div class="bar-track" aria-hidden="true">
+                    <div id="bar-cost" class="bar-seg seg-cost"></div>
+                    <div id="bar-ship" class="bar-seg seg-ship"></div>
+                    <div id="bar-fee" class="bar-seg seg-fee"></div>
+                    <div id="bar-profit" class="bar-seg seg-profit"></div>
+                </div>
+                <div class="legend">
+                    <span class="legend-item"><span class="dot seg-cost"></span><span id="leg-cost">原価・経費</span></span>
+                    <span class="legend-item"><span class="dot seg-ship"></span><span id="leg-ship">送料</span></span>
+                    <span class="legend-item"><span class="dot seg-fee"></span><span id="leg-fee">手数料</span></span>
+                    <span class="legend-item"><span class="dot seg-profit"></span><span id="leg-profit">純利益</span></span>
+                </div>
+
+                <div class="btn-row">
+                    <button type="button" id="btn-save-plan" class="btn btn-primary">この条件を比較表に追加</button>
+                    <button type="button" id="btn-copy-result" class="btn btn-secondary">結果をコピー</button>
+                </div>
+                <div id="calc-feedback" class="feedback" role="status" aria-live="polite"></div>
+            </section>
+        </div>
+
+        <section class="panel compare-panel" aria-labelledby="compare-heading">
+            <h2 id="compare-heading">プラン比較表（最大5案）</h2>
+            <p id="compare-empty" style="margin: 0; font-size: 0.86rem; color: var(--muted);">
+                「この条件を比較表に追加」を押すと、価格帯や送料パターンの違いを並べて比較できます。
+            </p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>プラン名</th>
+                            <th>販売価格</th>
+                            <th>変動費計</th>
+                            <th>純利益</th>
+                            <th>利益率</th>
+                            <th>目標達成数</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="compare-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <aside class="service-cta-box">
+            <div>
+                <strong>自社サイト向けの計算・見積りシミュレーターを制作します</strong>
+                <p>料金計算・送料計算・条件比較ツールを、買い切り40,000円〜・ソースコード一式納品でオーダーメイド制作できます。</p>
+            </div>
+            <a href="/pages/service.html?menu=calc#consultation" class="btn btn-primary">計算ツールの制作を相談する</a>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

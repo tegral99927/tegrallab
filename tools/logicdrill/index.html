@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <script src="/asset/js/gtag.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogicDrill — 論理パズル＆計算ドリルジェネレーター | Tegral Lab</title>
+    <meta name="description" content="計算チャレンジ・数列パターン推理パズル・印刷対応の練習問題シートをブラウザ上で自動生成できる無料の学習・パズルWebツール。">
+    <link rel="canonical" href="https://tegrallab.com/tools/logicdrill/">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="/" class="nav-pill secondary">Tegral Lab ホーム</a>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <a href="/pages/tools.html" class="nav-pill secondary">ツール一覧</a>
+                <a href="/pages/service.html" class="nav-pill">Webツール制作サービス</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-wrap">
+        <section class="hero">
+            <span class="hero-badge">教育・パズルツール制作 サンプル</span>
+            <h1>LogicDrill — 論理パズル＆計算ドリルジェネレーター</h1>
+            <p>オリジナル問題をアルゴリズムで自動生成。選択式クイズ、数列推理パズル、印刷・コピー対応の練習問題シートをブラウザだけで利用できます。</p>
+        </section>
+
+        <div class="tabs" role="tablist" aria-label="学習モード切り替え">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="calc">計算チャレンジ</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="seq">数列パターン推理</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sheet">練習問題シート生成</button>
+        </div>
+
+        <!-- 計算チャレンジ -->
+        <section id="panel-calc" class="tab-panel panel" role="tabpanel">
+            <div class="controls-row">
+                <label for="calc-level">難易度：</label>
+                <select id="calc-level">
+                    <option value="easy">初級（加減算）</option>
+                    <option value="medium" selected>中級（乗除・四則混合）</option>
+                    <option value="hard">上級（逆算・一次方程式）</option>
+                </select>
+            </div>
+            <div id="calc-score" class="scoreboard"></div>
+            <div class="problem-box">
+                <div id="calc-type" class="problem-meta"></div>
+                <div id="calc-prompt" class="problem-expr"></div>
+            </div>
+            <div id="calc-choices" class="choices-grid"></div>
+            <div id="calc-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+            <div class="btn-row">
+                <button type="button" id="calc-hint-btn" class="btn btn-secondary">ヒントを見る</button>
+                <button type="button" id="calc-next-btn" class="btn btn-primary">次の問題へ</button>
+            </div>
+        </section>
+
+        <!-- 数列パターン推理 -->
+        <section id="panel-seq" class="tab-panel panel hidden" role="tabpanel">
+            <div class="controls-row">
+                <label for="seq-level">難易度：</label>
+                <select id="seq-level">
+                    <option value="easy">初級（等差数列）</option>
+                    <option value="medium" selected>中級（階差・等比・交互）</option>
+                    <option value="hard">上級（フィボナッチ型・平方数）</option>
+                </select>
+            </div>
+            <div id="seq-score" class="scoreboard"></div>
+            <div class="problem-box">
+                <div id="seq-type" class="problem-meta"></div>
+                <div id="seq-prompt" class="problem-expr"></div>
+            </div>
+            <div id="seq-choices" class="choices-grid"></div>
+            <div id="seq-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+            <div class="btn-row">
+                <button type="button" id="seq-hint-btn" class="btn btn-secondary">ヒントを見る</button>
+                <button type="button" id="seq-next-btn" class="btn btn-primary">次の問題へ</button>
+            </div>
+        </section>
+
+        <!-- 練習問題シート -->
+        <section id="panel-sheet" class="tab-panel panel hidden" role="tabpanel">
+            <div class="controls-row">
+                <label for="sheet-level">難易度：</label>
+                <select id="sheet-level">
+                    <option value="easy">初級</option>
+                    <option value="medium" selected>中級</option>
+                    <option value="hard">上級</option>
+                </select>
+                <label for="sheet-count">問題数：</label>
+                <select id="sheet-count">
+                    <option value="6">6問</option>
+                    <option value="8" selected>8問</option>
+                    <option value="12">12問</option>
+                </select>
+                <button type="button" id="btn-gen-sheet" class="btn btn-primary">新しい問題セットを生成</button>
+            </div>
+
+            <div class="btn-row" style="margin-bottom: 1rem;">
+                <button type="button" id="btn-toggle-ans" class="btn btn-secondary">解答・解説を表示する</button>
+                <button type="button" id="btn-copy-sheet" class="btn btn-secondary">問題＋解答をコピー</button>
+                <button type="button" id="btn-print-sheet" class="btn btn-secondary">このシートを印刷</button>
+            </div>
+            <div id="sheet-msg" style="font-size: 0.84rem; color: #34d399; min-height: 1.2em; margin-bottom: 0.75rem;" role="status" aria-live="polite"></div>
+
+            <ol id="sheet-list" class="sheet-list"></ol>
+        </section>
+
+        <aside class="service-cta-box">
+            <div>
+                <strong>教材・学習サイト向けのインタラクティブ問題ツールを制作します</strong>
+                <p>選択式クイズ・自動問題生成・学習用ミニゲームを買い切り40,000円〜・ソースコード納品で制作できます。</p>
+            </div>
+            <a href="/pages/service.html?menu=education#consultation" class="btn btn-primary">教育・パズルツールの制作を相談する</a>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

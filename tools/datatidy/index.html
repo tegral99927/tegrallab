@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <script src="/asset/js/gtag.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataTidy — テキスト＆CSV/JSON整形・集計ツール | Tegral Lab</title>
+    <meta name="description" content="ブラウザ内完結で外部送信なし。文字数・行数集計、重複行削除、一括置換、CSV⇔JSON相互変換と簡易データチェックができる無料業務効率化ツール。">
+    <link rel="canonical" href="https://tegrallab.com/tools/datatidy/">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="/" class="nav-pill secondary">Tegral Lab ホーム</a>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <a href="/pages/tools.html" class="nav-pill secondary">ツール一覧</a>
+                <a href="/pages/service.html" class="nav-pill">Webツール制作サービス</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-wrap">
+        <section class="hero">
+            <div class="badge-row">
+                <span class="hero-badge">業務効率化ツール制作 サンプル</span>
+                <span class="local-badge">ブラウザ内処理のみ・外部サーバー送信なし</span>
+            </div>
+            <h1>DataTidy — テキスト＆CSV/JSON整形・集計ツール</h1>
+            <p>日々の文字列加工・文字数集計・CSV⇔JSON変換・簡易データチェックを、インストール不要でブラウザ上で手早く処理できます。</p>
+        </section>
+
+        <div class="tabs" role="tablist" aria-label="機能切り替え">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="text">テキスト加工・文字数集計</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="data">CSV ⇔ JSON 変換・チェック</button>
+        </div>
+
+        <!-- タブ1: テキスト加工 -->
+        <section id="panel-text" class="tab-panel panel" role="tabpanel">
+            <div class="stats-strip" aria-label="テキスト集計結果">
+                <div class="stat-box"><div class="stat-label">総文字数</div><div id="stat-chars" class="stat-num">0</div></div>
+                <div class="stat-box"><div class="stat-label">空白除く文字数</div><div id="stat-nospace" class="stat-num">0</div></div>
+                <div class="stat-box"><div class="stat-label">総行数</div><div id="stat-lines" class="stat-num">0</div></div>
+                <div class="stat-box"><div class="stat-label">非空行数</div><div id="stat-nonempty" class="stat-num">0</div></div>
+                <div class="stat-box"><div class="stat-label">語数（空白区切）</div><div id="stat-words" class="stat-num">0</div></div>
+                <div class="stat-box"><div class="stat-label">UTF-8バイト</div><div id="stat-bytes" class="stat-num">0</div></div>
+            </div>
+
+            <div class="tool-bar">
+                <button type="button" id="btn-trim" class="btn btn-secondary">前後空白削除</button>
+                <button type="button" id="btn-no-empty" class="btn btn-secondary">空行削除</button>
+                <button type="button" id="btn-dedupe" class="btn btn-secondary">重複行削除</button>
+                <button type="button" id="btn-sort" class="btn btn-secondary">昇順ソート</button>
+                <button type="button" id="btn-halfwidth" class="btn btn-secondary">全角英数→半角</button>
+                <button type="button" id="btn-join-comma" class="btn btn-secondary">カンマ区切り化</button>
+            </div>
+
+            <div class="replace-bar">
+                <input type="text" id="replace-find" placeholder="置換前の文字" aria-label="置換前の文字">
+                <input type="text" id="replace-with" placeholder="置換後の文字" aria-label="置換後の文字">
+                <button type="button" id="btn-replace" class="btn btn-primary">一括置換を実行</button>
+            </div>
+
+            <div class="editor-grid">
+                <div class="editor-col">
+                    <label for="text-input">入力テキスト</label>
+                    <textarea id="text-input" placeholder="ここにテキストを貼り付けてください"></textarea>
+                </div>
+                <div class="editor-col">
+                    <label for="text-output">整形結果</label>
+                    <textarea id="text-output" readonly placeholder="上のボタンを押すと結果が表示されます"></textarea>
+                </div>
+            </div>
+
+            <div class="tool-bar">
+                <button type="button" id="btn-copy-text" class="btn btn-primary">整形結果をコピー</button>
+                <button type="button" id="btn-use-output" class="btn btn-secondary">出力を入力欄へ反映（連続加工）</button>
+            </div>
+            <div id="text-status" class="status-msg" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- タブ2: CSV / JSON -->
+        <section id="panel-data" class="tab-panel panel hidden" role="tabpanel">
+            <div class="tool-bar" style="margin-top: 0;">
+                <button type="button" id="btn-csv-to-json" class="btn btn-primary">CSV → JSON 変換</button>
+                <button type="button" id="btn-json-to-csv" class="btn btn-primary">JSON → CSV 変換</button>
+                <button type="button" id="btn-pretty-json" class="btn btn-secondary">JSON構文チェック＆整形</button>
+                <button type="button" id="btn-load-sample" class="btn btn-secondary">サンプルCSVを読込</button>
+            </div>
+
+            <div class="editor-grid">
+                <div class="editor-col">
+                    <label for="data-input">入力データ（CSV または JSON配列）</label>
+                    <textarea id="data-input"></textarea>
+                </div>
+                <div class="editor-col">
+                    <label for="data-output">変換・整形結果</label>
+                    <textarea id="data-output" readonly></textarea>
+                </div>
+            </div>
+
+            <div class="tool-bar">
+                <button type="button" id="btn-copy-data" class="btn btn-primary">結果をコピー</button>
+                <button type="button" id="btn-download-json" class="btn btn-secondary">JSON保存</button>
+                <button type="button" id="btn-download-csv" class="btn btn-secondary">CSV保存（UTF-8 BOM付）</button>
+            </div>
+            <div id="data-status" class="status-msg" role="status" aria-live="polite"></div>
+            <div id="check-summary" class="check-summary"></div>
+            <div id="preview-table-wrap" class="table-wrap" aria-label="先頭10件プレビュー"></div>
+        </section>
+
+        <aside class="service-cta-box">
+            <div>
+                <strong>業務手順に合わせた専用Webツールを制作します</strong>
+                <p>CSV整形・チェック・定型文生成など、ブラウザ完結の業務効率化ツールを買い切り40,000円〜でオーダーメイド制作できます。</p>
+            </div>
+            <a href="/pages/service.html?menu=efficiency#consultation" class="btn btn-primary">業務効率化ツールの制作を相談する</a>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

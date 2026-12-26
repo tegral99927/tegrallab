@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <script src="/asset/js/gtag.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToolFit — サイト改善＆導入Webツール診断 | Tegral Lab</title>
+    <meta name="description" content="5つの質問に答えるだけで、あなたのサイトや事業に相性の良いWebツールタイプ・導入アイデア・想定仕様メモを整理できる無料の選択式診断ツール。">
+    <link rel="canonical" href="https://tegrallab.com/tools/toolfit/">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="/" class="nav-pill secondary">Tegral Lab ホーム</a>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <a href="/pages/tools.html" class="nav-pill secondary">ツール一覧</a>
+                <a href="/pages/service.html" class="nav-pill">Webツール制作サービス</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-wrap">
+        <section class="hero">
+            <span class="hero-badge">診断・チェックツール制作 サンプル</span>
+            <h1>ToolFit — サイト改善＆導入Webツール診断</h1>
+            <p>5つの質問に答えるだけで、あなたのサイトや業務に合うWebツールタイプ・導入アイデア・仕様整理メモを提案します。</p>
+        </section>
+
+        <section id="quiz-view" class="card" aria-live="polite">
+            <div class="progress-header">
+                <span id="step-text">質問 1 / 5</span>
+                <span>選択式・約30秒</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <h2 id="question-title" class="question-title"></h2>
+            <p id="question-hint" class="question-hint"></p>
+
+            <div id="options-list" class="options-list" role="radiogroup"></div>
+
+            <div class="step-nav">
+                <button type="button" id="btn-prev" class="btn btn-secondary">前の質問へ</button>
+                <button type="button" id="btn-next" class="btn btn-primary" disabled>次へ進む</button>
+            </div>
+        </section>
+
+        <section id="result-view" class="card hidden" aria-live="polite">
+            <div class="result-banner">
+                <span class="result-tag">診断結果：おすすめのWebツールタイプ</span>
+                <h2 id="res-name" class="result-type"></h2>
+                <div id="res-price" class="result-price"></div>
+                <p id="res-summary" class="result-summary"></p>
+            </div>
+
+            <div class="result-grid">
+                <div class="result-box">
+                    <h3>具体的な導入アイデア</h3>
+                    <ul id="res-ideas"></ul>
+                </div>
+                <div class="result-box">
+                    <h3>想定仕様・環境チェックメモ</h3>
+                    <ul id="res-notes"></ul>
+                </div>
+            </div>
+
+            <h3 style="margin: 0 0 0.75rem; font-size: 0.95rem;">カテゴリ別マッチ度目安</h3>
+            <div id="res-scores" class="score-bars"></div>
+
+            <div class="result-actions">
+                <a id="res-consult-link" href="/pages/service.html?menu=diagnosis#consultation" class="btn btn-primary">
+                    この結果で制作を相談する
+                </a>
+                <button type="button" id="btn-copy-diag" class="btn btn-secondary">診断結果メモをコピー</button>
+                <button type="button" id="btn-restart" class="btn btn-secondary">最初からやり直す</button>
+            </div>
+            <div id="diag-feedback" class="feedback" role="status" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
