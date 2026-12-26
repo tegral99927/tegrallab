@@ -43,6 +43,9 @@
             const btnClass = isCustom ? 'svc-btn svc-btn-outline-custom' : 'svc-btn svc-btn-outline-accent';
             const examplesHtml = menu.examples.map(ex => `<li>${escapeHtml(ex)}</li>`).join('');
             const noteHtml = menu.note ? `<p class="menu-note">${escapeHtml(menu.note)}</p>` : '';
+            const sampleHtml = menu.sampleTool
+                ? `<a href="${escapeHtml(menu.sampleTool.url)}" class="svc-btn svc-btn-sample">動作サンプルを試す：${escapeHtml(menu.sampleTool.name)} ➔</a>`
+                : '';
             return `
                 <article class="menu-card ${isCustom ? 'is-custom' : ''}" data-menu-id="${escapeHtml(menu.id)}">
                     <div>
@@ -60,6 +63,7 @@
                         ${noteHtml}
                     </div>
                     <div class="menu-card-footer">
+                        ${sampleHtml}
                         <button type="button" class="${btnClass} js-select-menu-btn" data-select-menu="${escapeHtml(menu.id)}">
                             ${escapeHtml(menu.ctaLabel)}
                         </button>

@@ -59,6 +59,7 @@
                     '商品やプランの比較ツール'
                 ],
                 note: '',
+                sampleTool: { name: 'ProfitCalc（利益シミュレーター）', url: '/tools/profitcalc/' },
                 ctaLabel: '計算・シミュレーションを相談する',
                 detailUrl: null
             },
@@ -79,6 +80,7 @@
                     '条件別のおすすめ表示'
                 ],
                 note: '※医療診断、投資判断等の高リスクな判定や、利用者に重大な不利益を及ぼす自動判定は標準制作の対象外です。',
+                sampleTool: { name: 'ToolFit（導入Webツール診断）', url: '/tools/toolfit/' },
                 ctaLabel: '診断・チェックを相談する',
                 detailUrl: null
             },
@@ -99,6 +101,7 @@
                     '定型文や簡易帳票の生成'
                 ],
                 note: '※原則としてブラウザ内で完結する処理を対象とします。外部送信、個人情報保護を伴う運用、既存システム連携は別途検討となります。',
+                sampleTool: { name: 'DataTidy（テキスト＆CSV/JSON整形）', url: '/tools/datatidy/' },
                 ctaLabel: '業務効率化ツールを相談する',
                 detailUrl: null
             },
@@ -119,6 +122,7 @@
                     '練習問題や学習補助ツール'
                 ],
                 note: '※他者の著作物を無断で複製・再現するご依頼は対象外です。',
+                sampleTool: { name: 'LogicDrill（論理パズル＆計算ドリル）', url: '/tools/logicdrill/' },
                 ctaLabel: '教育・パズルツールを相談する',
                 detailUrl: null
             },
@@ -200,32 +204,32 @@
         },
         referenceSamples: [
             {
-                name: 'Wallpaper Maker',
-                category: '生成・カスタマイズツール例',
-                description: '解像度や配色・幾何学パターンを選んでその場で画像を生成・保存できるブラウザ完結型ツール。',
-                url: '/tools/wallpapermaker/',
-                icon: '/tools/wallpapermaker/assets/icons/icon.svg'
+                name: 'ProfitCalc',
+                category: '計算・シミュレーションツール制作 サンプル',
+                description: '販売価格・原価・送料・手数料から純利益・利益率・損益分岐点を即座に算出し、複数プランを比較できるシミュレーター。',
+                url: '/tools/profitcalc/',
+                icon: '/tools/profitcalc/icon.svg'
             },
             {
-                name: 'EpiCheck',
-                category: '診断・チェックツール例',
-                description: '質問への選択結果からタイプや整理結果を表示する、シンプルで軽量な診断ツール。',
-                url: '/tools/epicheck/',
-                icon: '/tools/epicheck/icon.png'
+                name: 'ToolFit',
+                category: '診断・チェックツール制作 サンプル',
+                description: '5つの質問に答えるだけで、サイトや事業に合うWebツールタイプ・導入アイデア・仕様メモを提案する選択式診断ツール。',
+                url: '/tools/toolfit/',
+                icon: '/tools/toolfit/icon.svg'
             },
             {
-                name: 'StoicSort',
-                category: '思考整理・入力補助ツール例',
-                description: '入力内容をステップごとに分類・整理して出力できる、ブラウザ完結型の整理ツール。',
-                url: '/tools/stoicsort/',
-                icon: '/tools/stoicsort/icon.png'
+                name: 'DataTidy',
+                category: '業務効率化ツール制作 サンプル',
+                description: 'ブラウザ内完結・外部送信なし。文字数集計・重複行削除・一括置換・CSV⇔JSON変換とデータチェックを行える業務補助ツール。',
+                url: '/tools/datatidy/',
+                icon: '/tools/datatidy/icon.svg'
             },
             {
-                name: 'Enough',
-                category: 'ノート・記録ツール例',
-                description: 'ローカル保存を活用し、サーバー不要で軽快に動作する思考整理・記録Webツール。',
-                url: '/tools/enough/',
-                icon: '/tools/enough/icon.png'
+                name: 'LogicDrill',
+                category: '教育・パズルツール制作 サンプル',
+                description: '計算チャレンジ・数列パターン推理・印刷対応の練習問題シートをアルゴリズムで自動生成する学習・パズルツール。',
+                url: '/tools/logicdrill/',
+                icon: '/tools/logicdrill/icon.svg'
             }
         ],
         workflow: [
