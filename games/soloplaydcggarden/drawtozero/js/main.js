@@ -22,9 +22,9 @@
   let timerHandle = null;
 
   function startTimerLoop() {
-    stopTimerLoop();
+    if (timerHandle != null) return;
     timerHandle = setInterval(function () {
-      if (engine && engine.status === 'playing') {
+      if (engine && engine.status === 'playing' && engine.startedAt != null) {
         ui.updateTimer(engine.getElapsedMs());
       } else {
         stopTimerLoop();
@@ -79,6 +79,7 @@
       targetSeed = 'TUTORIAL-FIXED';
     }
 
+    stopTimerLoop();
     isBusy = false;
     resultRecorded = false;
     engine = new Game.GameEngine({
@@ -88,7 +89,6 @@
 
     ui.clearInspector();
     ui.renderBoard(engine);
-    startTimerLoop();
 
     if (engine.status !== 'playing') {
       handleGameEnded();
@@ -142,6 +142,10 @@
         handleGameEnded();
       }
       return;
+    }
+
+    if (engine.status === 'playing') {
+      startTimerLoop();
     }
 
     // 新規ドローされたカードUIDを抽出（ドローアニメ用）
@@ -238,7 +242,9 @@
         engine,
         engine.hand.map((c) => c.uid)
       );
-      if (engine.status !== 'playing') {
+      if (engine.status === 'playing') {
+        startTimerLoop();
+      } else {
         handleGameEnded();
       }
     });

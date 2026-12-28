@@ -152,7 +152,7 @@
       this.errorMessage = null;
       this.isResolving = false;
 
-      this.startedAt = Date.now();
+      this.startedAt = null;
       this.endedAt = null;
       this.cardUsageCounts = Object.create(null);
       this.actionLog = [];
@@ -197,6 +197,7 @@
       if (!this.canMulligan()) {
         return { ok: false, error: '初期手札の引き直しはゲーム開始時に1回のみ行えます。' };
       }
+      this._ensureTimerStarted();
       this.isResolving = true;
       try {
         // 手札をすべて山札に戻してシャッフル
@@ -233,7 +234,16 @@
       return { ok: true, events: [{ type: 'game_lost', reason: 'give_up' }] };
     }
 
+    _ensureTimerStarted() {
+      if (this.startedAt == null) {
+        this.startedAt = Date.now();
+      }
+    }
+
     getElapsedMs() {
+      if (this.startedAt == null) {
+        return 0;
+      }
       const end = this.endedAt != null ? this.endedAt : Date.now();
       return Math.max(0, end - this.startedAt);
     }
@@ -526,6 +536,7 @@
         return { ok: false, error: this.errorMessage };
       }
 
+      this._ensureTimerStarted();
       this.isResolving = true;
       const events = [];
       const emit = (ev) => {
