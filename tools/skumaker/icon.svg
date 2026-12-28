@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171b36"/>
+      <stop offset="100%" stop-color="#0d0d16"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="100%" stop-color="#d946ef"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#bg)" stroke="#00f0ff" stroke-opacity="0.5" stroke-width="3"/>
+  <rect x="20" y="22" width="88" height="22" rx="6" fill="url(#acc)" fill-opacity="0.2" stroke="#00f0ff" stroke-opacity="0.7" stroke-width="2"/>
+  <text x="64" y="37" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="13" font-weight="800">SKU-BLK-M</text>
+  <rect x="20" y="54" width="26" height="22" rx="5" fill="#00f0ff" fill-opacity="0.18" stroke="#00f0ff" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="51" y="54" width="26" height="22" rx="5" fill="#d946ef" fill-opacity="0.2" stroke="#d946ef" stroke-opacity="0.6" stroke-width="1.5"/>
+  <rect x="82" y="54" width="26" height="22" rx="5" fill="#34d399" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="20" y="84" width="26" height="22" rx="5" fill="#ffffff" fill-opacity="0.06" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="51" y="84" width="26" height="22" rx="5" fill="#ffffff" fill-opacity="0.06" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="82" y="84" width="26" height="22" rx="5" fill="#00f0ff" fill-opacity="0.14" stroke="#00f0ff" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="33" y="69" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" font-weight="700">S</text>
+  <text x="64" y="69" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" font-weight="700">M</text>
+  <text x="95" y="69" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" font-weight="700">L</text>
+  <text x="33" y="99" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10" font-weight="700">01</text>
+  <text x="64" y="99" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10" font-weight="700">02</text>
+  <text x="95" y="99" text-anchor="middle" fill="#00f0ff" font-family="monospace" font-size="10" font-weight="700">CSV</text>
+</svg>

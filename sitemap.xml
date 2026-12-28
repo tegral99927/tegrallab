@@ -108,6 +108,26 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- EC Support Utility Tools -->
+  <url>
+    <loc>https://tegrallab.com/tools/skumaker/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tegrallab.com/tools/ecphoto/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tegrallab.com/tools/ecdesc/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Other Utility Tools -->
   <url>
     <loc>https://tegrallab.com/tools/muga/</loc>

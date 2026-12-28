@@ -181,6 +181,27 @@
         ],
         relatedTools: [
             {
+                name: 'SKUMaker',
+                category: 'SKU・バリエーション一括生成',
+                description: 'カラー・サイズ等の複数軸からSKUコードとバリエーション一覧を自動展開し、BASE・Shopify・汎用CSVやスプレッドシート用TSVで出力できます。',
+                url: '/tools/skumaker/',
+                icon: '/tools/skumaker/icon.svg'
+            },
+            {
+                name: 'ECPhoto',
+                category: '商品画像一括リサイズ・リネーム',
+                description: '複数の商品写真をブラウザ内で一括リサイズ・正方形余白パディング・圧縮・連番リネームし、ZIPでまとめて保存できます（外部送信なし）。',
+                url: '/tools/ecphoto/',
+                icon: '/tools/ecphoto/icon.svg'
+            },
+            {
+                name: 'ECDesc',
+                category: '商品説明文＆AIプロンプト作成',
+                description: 'BASE向けテキスト・Shopify向けHTMLの商品説明文とAIリライト用プロンプトを同時生成。誇大表現・注意ワードの簡易チェックにも対応します。',
+                url: '/tools/ecdesc/',
+                icon: '/tools/ecdesc/icon.svg'
+            },
+            {
                 name: 'ProfitCalc',
                 category: '利益計算・価格設定',
                 description: '販売価格・原価・送料・販売手数料から純利益・利益率・損益分岐点を即座に計算。EC物販・BOOTH・ハンドメイドのプリセット付きです。',

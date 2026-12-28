@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <script src="/asset/js/gtag.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECDesc — 商品説明文テンプレート＆AIプロンプト作成ツール | Tegral Lab</title>
+    <meta name="description"
+        content="ネットショップ向けの構造化された商品説明文（BASE用テキスト／Shopify用HTML）と、AI文章生成用プロンプトを同時に作成できる無料ツール。誇大表現・注意ワードの簡易セルフチェック機能付き。">
+    <link rel="canonical" href="https://tegrallab.com/tools/ecdesc/">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="/" class="nav-pill secondary">Tegral Lab ホーム</a>
+            <div class="back-links">
+                <a href="/pages/tools.html" class="nav-pill secondary">ツール一覧</a>
+                <a href="/pages/ec-support.html" class="nav-pill ec">EC運営サポート</a>
+                <a href="/pages/service.html" class="nav-pill">Webツール制作</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-wrap">
+        <section class="hero">
+            <div class="badge-row">
+                <span class="hero-badge">EC運営サポート 関連無料ツール</span>
+                <span class="local-badge">ブラウザ内完結・外部送信なし</span>
+            </div>
+            <h1>ECDesc — 商品説明文テンプレート＆AIプロンプト作成</h1>
+            <p>商品の基本情報を入力するだけで、見やすく統一された商品説明文（テキスト／HTML）とAIリライト用プロンプトを同時生成。誇大表現の簡易セルフチェックもできます。</p>
+        </section>
+
+        <div class="preset-bar" role="group" aria-label="商品ジャンルプリセット">
+            <span class="preset-label">ジャンル別サンプル：</span>
+            <button type="button" class="preset-btn active" data-preset="apparel">アパレル・ファッション</button>
+            <button type="button" class="preset-btn" data-preset="handmade">ハンドメイド・雑貨</button>
+            <button type="button" class="preset-btn" data-preset="food">食品・ドリンク</button>
+            <button type="button" class="preset-btn" data-preset="digital">デジタル素材・コンテンツ</button>
+        </div>
+
+        <div class="split-grid">
+            <!-- 左：商品情報入力 -->
+            <section class="panel" aria-labelledby="input-heading">
+                <h2 id="input-heading">1. 商品情報の入力</h2>
+                <div class="form-stack">
+                    <div class="field">
+                        <label for="prod-name">商品名</label>
+                        <input type="text" id="prod-name" placeholder="例：オーガニックコットン ワイドTシャツ">
+                    </div>
+
+                    <div class="field">
+                        <label for="prod-catch">導入・キャッチコピー（1〜2文）</label>
+                        <textarea id="prod-catch" style="min-height: 62px;"></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="prod-points">おすすめポイント・特徴（1行1項目）</label>
+                        <textarea id="prod-points"></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="prod-scenes">おすすめの使い方・想定シーン</label>
+                        <textarea id="prod-scenes" style="min-height: 62px;"></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label>商品仕様・スペック（サイズ・素材・内容量など）</label>
+                        <div id="spec-rows" class="spec-rows"></div>
+                        <button type="button" id="btn-add-spec" class="btn btn-secondary btn-sm" style="align-self: flex-start; margin-top: 0.25rem;">＋ 仕様項目を追加</button>
+                    </div>
+
+                    <div class="field">
+                        <label for="prod-caution">お手入れ方法・注意事項</label>
+                        <textarea id="prod-caution" style="min-height: 66px;"></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="prod-shipping">発送・返品案内</label>
+                        <textarea id="prod-shipping" style="min-height: 62px;"></textarea>
+                    </div>
+
+                    <div class="field-row-2">
+                        <div class="field">
+                            <label for="style-heading">テキスト見出し記号</label>
+                            <select id="style-heading">
+                                <option value="square" selected>■ 見出し（定番）</option>
+                                <option value="bracket">【見出し】（BASE人気）</option>
+                                <option value="line">━━ 見出し ━━（区切り強調）</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="ai-tone">AIプロンプトの文体指定</label>
+                            <select id="ai-tone">
+                                <option value="polite" selected>丁寧・誠実（標準）</option>
+                                <option value="natural">ナチュラル・親しみやすい</option>
+                                <option value="concise">簡潔・読みやすさ重視</option>
+                                <option value="craft">こだわり・背景を伝える</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右：出力＆チェック -->
+            <section class="panel" aria-labelledby="output-heading">
+                <h2 id="output-heading">2. 生成結果・セルフチェック</h2>
+
+                <div class="output-tabs" role="tablist" aria-label="出力モード">
+                    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-mode="text">テキスト（BASE・汎用）</button>
+                    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="html">HTML（Shopify向け）</button>
+                    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="prompt">AI作成プロンプト</button>
+                </div>
+
+                <div class="output-meta">
+                    <span id="mode-desc">BASEや汎用ECの説明欄にそのまま貼り付けできるプレーンテキスト形式です。</span>
+                    <span>文字数：<strong id="char-count">0</strong>文字</span>
+                </div>
+
+                <textarea id="output-area" class="output-textarea" readonly aria-label="生成された商品説明文"></textarea>
+
+                <div id="html-preview" class="html-preview-box hidden" aria-label="HTML表示プレビュー"></div>
+
+                <div class="toolbar">
+                    <button type="button" id="btn-copy" class="btn btn-primary">出力をコピーする</button>
+                    <button type="button" id="btn-download" class="btn btn-secondary">ファイル保存</button>
+                </div>
+                <div id="status-msg" class="status-msg" role="status" aria-live="polite"></div>
+
+                <div id="compliance-box" class="check-box is-ok" aria-live="polite">
+                    <strong>表現セルフチェック</strong>
+                    <span id="compliance-text">誇大表現や注意が必要な語句は見つかりませんでした。公開前に事実関係・最新仕様を最終確認してください。</span>
+                    <div id="compliance-chips" class="check-chips"></div>
+                </div>
+            </section>
+        </div>
+
+        <aside class="service-cta-box">
+            <div>
+                <strong>商品説明文の大量作成・整形やAIワークフロー構築も承ります</strong>
+                <p>AIを活用しつつ必要に応じて人間が確認・修正する方針で、商品説明文の整備・商品登録代行をサポートします。</p>
+            </div>
+            <a href="/pages/ec-support.html#consultation" class="btn btn-primary">EC運営サポートに相談する</a>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

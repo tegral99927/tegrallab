@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <script src="/asset/js/gtag.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKUMaker — ECバリエーション＆SKUコード一括生成ツール | Tegral Lab</title>
+    <meta name="description"
+        content="カラー・サイズ・容量などのバリエーション組み合わせからSKUコード・価格・在庫一覧を自動展開し、BASE・Shopify・汎用CSV（UTF-8 BOM付）やスプレッドシート用TSVで出力できるEC運営向け無料ブラウザツール。">
+    <link rel="canonical" href="https://tegrallab.com/tools/skumaker/">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="/" class="nav-pill secondary">Tegral Lab ホーム</a>
+            <div class="back-links">
+                <a href="/pages/tools.html" class="nav-pill secondary">ツール一覧</a>
+                <a href="/pages/ec-support.html" class="nav-pill ec">EC運営サポート</a>
+                <a href="/pages/service.html" class="nav-pill">Webツール制作</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-wrap">
+        <section class="hero">
+            <div class="badge-row">
+                <span class="hero-badge">EC運営サポート 関連無料ツール</span>
+                <span class="local-badge">ブラウザ内完結・外部送信なし</span>
+            </div>
+            <h1>SKUMaker — ECバリエーション＆SKU一括生成ツール</h1>
+            <p>サイズ・カラー・仕様などの軸を入力するだけで全組み合わせのSKUコードを自動展開。個別調整のうえ、BASE・Shopify・汎用CSVやスプレッドシート用TSVで出力できます。</p>
+        </section>
+
+        <div class="preset-bar" role="group" aria-label="商品プリセット">
+            <span class="preset-label">サンプル読込：</span>
+            <button type="button" class="preset-btn active" data-preset="apparel">アパレル（カラー×サイズ）</button>
+            <button type="button" class="preset-btn" data-preset="coffee">食品・コーヒー（容量×挽き方）</button>
+            <button type="button" class="preset-btn" data-preset="goods">雑貨・ガジェット（色×素材×包装）</button>
+        </div>
+
+        <!-- 基本設定 -->
+        <section class="panel" aria-labelledby="base-heading">
+            <div class="panel-head">
+                <h2 id="base-heading">1. 商品基本情報とSKUルール</h2>
+            </div>
+            <div class="field-grid">
+                <div class="field">
+                    <label for="base-code">親商品コード（プレフィックス）</label>
+                    <input type="text" id="base-code" value="TSHIRT01" placeholder="例：TSHIRT01">
+                </div>
+                <div class="field span-2">
+                    <label for="product-title">商品名</label>
+                    <input type="text" id="product-title" value="ベーシックコットンTシャツ" placeholder="例：ベーシックコットンTシャツ">
+                </div>
+                <div class="field">
+                    <label for="base-price">基本価格（円）</label>
+                    <input type="number" id="base-price" min="0" step="10" value="3500">
+                </div>
+                <div class="field">
+                    <label for="base-stock">初期在庫数</label>
+                    <input type="number" id="base-stock" min="0" step="1" value="10">
+                </div>
+                <div class="field">
+                    <label for="sku-delimiter">SKU区切り文字</label>
+                    <select id="sku-delimiter">
+                        <option value="-" selected>ハイフン（-）</option>
+                        <option value="_">アンダースコア（_）</option>
+                        <option value="">区切りなし</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="sku-case">英字ケース</label>
+                    <select id="sku-case">
+                        <option value="upper" selected>大文字に統一（BLK）</option>
+                        <option value="lower">小文字に統一（blk）</option>
+                        <option value="keep">入力のまま</option>
+                    </select>
+                </div>
+                <div class="field span-2" style="justify-content: center;">
+                    <label class="checkbox-inline" style="margin-top: 1.2rem;">
+                        <input type="checkbox" id="sku-seq">
+                        <span>末尾に連番（01, 02...）を自動付与する</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- バリエーション軸 -->
+        <section class="panel" aria-labelledby="axes-heading">
+            <div class="panel-head">
+                <h2 id="axes-heading">2. バリエーション軸の設定（最大3軸・空欄の軸は無視）</h2>
+            </div>
+            <div class="axes-grid">
+                <div class="axis-card">
+                    <div class="axis-card-head">
+                        <span class="axis-tag">軸 1（必須）</span>
+                    </div>
+                    <div class="field">
+                        <label for="axis1-name">オプション名</label>
+                        <input type="text" id="axis1-name" value="カラー" placeholder="例：カラー">
+                    </div>
+                    <div class="field">
+                        <label for="axis1-values">選択肢（1行1項目）</label>
+                        <textarea id="axis1-values" class="axis-textarea"></textarea>
+                        <div class="axis-hint">書式：<code>表示名,SKUコード,価格差(任意)</code><br>例：<code>ブラック,BLK,0</code></div>
+                    </div>
+                </div>
+
+                <div class="axis-card">
+                    <div class="axis-card-head">
+                        <span class="axis-tag">軸 2（任意）</span>
+                    </div>
+                    <div class="field">
+                        <label for="axis2-name">オプション名</label>
+                        <input type="text" id="axis2-name" value="サイズ" placeholder="例：サイズ">
+                    </div>
+                    <div class="field">
+                        <label for="axis2-values">選択肢（1行1項目）</label>
+                        <textarea id="axis2-values" class="axis-textarea"></textarea>
+                        <div class="axis-hint">価格差は <code>+300</code> や <code>-200</code> のように設定できます。</div>
+                    </div>
+                </div>
+
+                <div class="axis-card">
+                    <div class="axis-card-head">
+                        <span class="axis-tag">軸 3（任意）</span>
+                    </div>
+                    <div class="field">
+                        <label for="axis3-name">オプション名</label>
+                        <input type="text" id="axis3-name" value="" placeholder="例：ギフト包装">
+                    </div>
+                    <div class="field">
+                        <label for="axis3-values">選択肢（1行1項目）</label>
+                        <textarea id="axis3-values" class="axis-textarea" placeholder="例：&#10;通常包装,STD,0&#10;ギフト箱,GIFT,+400"></textarea>
+                        <div class="axis-hint">使わない場合は空欄のままにしてください。</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 生成結果 -->
+        <section class="panel" aria-labelledby="result-heading">
+            <div class="panel-head">
+                <h2 id="result-heading">3. 生成SKU一覧・エクスポート</h2>
+                <div class="format-tabs" role="tablist" aria-label="出力CSVフォーマット">
+                    <button type="button" class="format-tab active" role="tab" aria-selected="true" data-format="generic">汎用CSV</button>
+                    <button type="button" class="format-tab" role="tab" aria-selected="false" data-format="base">BASE参考形式</button>
+                    <button type="button" class="format-tab" role="tab" aria-selected="false" data-format="shopify">Shopify参考形式</button>
+                </div>
+            </div>
+
+            <div class="summary-strip" aria-label="生成サマリー">
+                <div class="stat-card">
+                    <div class="stat-label">生成バリエーション数</div>
+                    <div id="stat-total" class="stat-val">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">出力対象（有効）</div>
+                    <div id="stat-active" class="stat-val">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">SKU重複チェック</div>
+                    <div id="stat-dupes" class="stat-val">OK</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">合計在庫数</div>
+                    <div id="stat-stock" class="stat-val">0</div>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <button type="button" id="btn-download-csv" class="btn btn-primary">CSVダウンロード（UTF-8 BOM付）</button>
+                <button type="button" id="btn-copy-tsv" class="btn btn-secondary">スプレッドシート用にコピー（TSV）</button>
+                <button type="button" id="btn-copy-csv" class="btn btn-secondary">CSVテキストをコピー</button>
+                <button type="button" id="btn-regenerate" class="btn btn-secondary">手動編集をリセットして再生成</button>
+            </div>
+            <div id="status-msg" class="status-msg" role="status" aria-live="polite"></div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>出力</th>
+                            <th>SKUコード</th>
+                            <th>バリエーション表示</th>
+                            <th>価格（円）</th>
+                            <th>在庫数</th>
+                            <th>JAN / メモ（任意）</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sku-tbody"></tbody>
+                </table>
+            </div>
+            <p style="margin: 0.75rem 0 0; font-size: 0.78rem; color: var(--muted);">
+                ※BASE・ShopifyのCSV仕様はストア設定やアプリ構成によって列構成が異なる場合があります。インポート前にショップ管理画面のサンプルCSVと列名を照合のうえご利用ください。
+            </p>
+        </section>
+
+        <aside class="service-cta-box">
+            <div>
+                <strong>大量商品のCSV作成・商品登録やスプレッドシート自動化もご相談いただけます</strong>
+                <p>BASE・Shopifyの商品データ管理、CSV整形、Google Apps Scriptによる業務効率化を個別見積もりでサポートしています。</p>
+            </div>
+            <a href="/pages/ec-support.html#consultation" class="btn btn-primary">EC運営サポートに相談する</a>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
