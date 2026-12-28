@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <script src="/asset/js/gtag.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECPhoto — EC商品画像の一括リサイズ・正方形化・連番リネームツール | Tegral Lab</title>
+    <meta name="description"
+        content="BASE・Shopifyなどのネットショップ商品写真をブラウザ内で一括リサイズ・正方形余白パディング・中央トリミング・JPG/WebP圧縮・連番リネームし、ZIPでまとめて保存できる無料EC業務効率化ツール。">
+    <link rel="canonical" href="https://tegrallab.com/tools/ecphoto/">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="/" class="nav-pill secondary">Tegral Lab ホーム</a>
+            <div class="back-links">
+                <a href="/pages/tools.html" class="nav-pill secondary">ツール一覧</a>
+                <a href="/pages/ec-support.html" class="nav-pill ec">EC運営サポート</a>
+                <a href="/pages/service.html" class="nav-pill">Webツール制作</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-wrap">
+        <section class="hero">
+            <div class="badge-row">
+                <span class="hero-badge">EC運営サポート 関連無料ツール</span>
+                <span class="local-badge">画像アップロードなし・完全ブラウザ処理</span>
+            </div>
+            <h1>ECPhoto — EC商品画像一括リサイズ＆リネーム</h1>
+            <p>バラバラの縦横比・サイズの商品写真を、ショップ規定の正方形や4:3に一括調整。余白パディング・圧縮・規則的な連番リネームを行ってZIPでまとめて保存できます。</p>
+        </section>
+
+        <div class="main-layout">
+            <!-- 左：変換設定パネル -->
+            <section class="panel" aria-labelledby="settings-heading">
+                <h2 id="settings-heading">変換・リネーム設定</h2>
+                <div class="setting-group">
+                    <div class="field">
+                        <label for="size-preset">サイズプリセット</label>
+                        <select id="size-preset">
+                            <option value="1200x1200" selected>正方形 1200 × 1200（EC標準）</option>
+                            <option value="1280x1280">正方形 1280 × 1280（BASE向け）</option>
+                            <option value="2048x2048">正方形 2048 × 2048（Shopify高解像度）</option>
+                            <option value="1200x900">横長4:3 1200 × 900</option>
+                            <option value="1000x1250">縦長4:5 1000 × 1250（アパレル向け）</option>
+                            <option value="custom">カスタムサイズ指定</option>
+                        </select>
+                    </div>
+
+                    <div class="field-row-2">
+                        <div class="field">
+                            <label for="out-width">幅 (px)</label>
+                            <input type="number" id="out-width" min="100" max="4096" step="10" value="1200">
+                        </div>
+                        <div class="field">
+                            <label for="out-height">高さ (px)</label>
+                            <input type="number" id="out-height" min="100" max="4096" step="10" value="1200">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="fit-mode">リサイズ方式</label>
+                        <select id="fit-mode">
+                            <option value="pad" selected>余白を追加して全体収容（切り抜きなし）</option>
+                            <option value="cover">中央トリミングで枠いっぱいに配置</option>
+                            <option value="contain-free">比率維持（指定サイズ内に縮小のみ）</option>
+                        </select>
+                    </div>
+
+                    <div class="field" id="pad-options">
+                        <label for="bg-color">余白・背景色</label>
+                        <div class="color-row">
+                            <input type="color" id="bg-color" value="#ffffff" aria-label="背景色">
+                            <button type="button" class="color-chip" data-color="#ffffff">白</button>
+                            <button type="button" class="color-chip" data-color="#f8fafc">薄グレー</button>
+                            <button type="button" class="color-chip" data-color="#111827">黒</button>
+                        </div>
+                    </div>
+
+                    <div class="field" id="margin-option">
+                        <label for="pad-percent">内側の余白 <span id="pad-percent-val">4%</span></label>
+                        <input type="range" id="pad-percent" min="0" max="20" step="1" value="4">
+                    </div>
+
+                    <hr class="divider">
+
+                    <div class="field-row-2">
+                        <div class="field">
+                            <label for="out-format">出力形式</label>
+                            <select id="out-format">
+                                <option value="image/jpeg" selected>JPEG (.jpg)</option>
+                                <option value="image/webp">WebP (.webp)</option>
+                                <option value="image/png">PNG (.png)</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="out-quality">画質 <span id="quality-val">88%</span></label>
+                            <input type="range" id="out-quality" min="50" max="100" step="2" value="88">
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+
+                    <div class="field">
+                        <label for="rename-prefix">ファイル名プレフィックス（商品コード等）</label>
+                        <input type="text" id="rename-prefix" value="item-001" placeholder="例：tshirt-blk">
+                    </div>
+
+                    <div class="field-row-2">
+                        <div class="field">
+                            <label for="rename-start">開始番号</label>
+                            <input type="number" id="rename-start" min="0" max="999" value="1">
+                        </div>
+                        <div class="field">
+                            <label for="rename-digits">連番の桁数</label>
+                            <select id="rename-digits">
+                                <option value="2" selected>2桁（01, 02...）</option>
+                                <option value="3">3桁（001, 002...）</option>
+                                <option value="1">1桁（1, 2...）</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="rename-sep">区切り文字</label>
+                        <select id="rename-sep">
+                            <option value="_" selected>アンダースコア（item-001_01.jpg）</option>
+                            <option value="-">ハイフン（item-001-01.jpg）</option>
+                            <option value="">なし（item-00101.jpg）</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右：ドロップ＆プレビュー -->
+            <section class="panel" aria-labelledby="queue-heading">
+                <h2 id="queue-heading">商品画像の読み込み・一括出力</h2>
+
+                <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="画像ファイルを選択またはドロップ">
+                    <p class="dropzone-title">ここに商品画像をドラッグ＆ドロップ</p>
+                    <p class="dropzone-sub">JPEG / PNG / WebP 対応・複数枚まとめて選択可能（サーバーへ送信されません）</p>
+                    <div class="drop-actions">
+                        <button type="button" id="btn-pick-files" class="btn btn-primary">画像ファイルを選ぶ</button>
+                        <button type="button" id="btn-add-samples" class="btn btn-secondary">テスト用サンプル画像を追加</button>
+                    </div>
+                    <input type="file" id="file-input" accept="image/*" multiple hidden>
+                </div>
+
+                <div class="batch-bar">
+                    <div id="batch-stats" class="batch-stats">読み込み済み：<strong>0枚</strong></div>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <button type="button" id="btn-download-zip" class="btn btn-primary" disabled>ZIPで一括ダウンロード</button>
+                        <button type="button" id="btn-clear-all" class="btn btn-secondary" disabled>すべてクリア</button>
+                    </div>
+                </div>
+                <div id="status-msg" class="status-msg" role="status" aria-live="polite"></div>
+
+                <div id="image-grid" class="image-grid">
+                    <div class="empty-state">
+                        画像を追加すると、リサイズ・リネーム後のプレビューと出力ファイル容量がここに一覧表示されます。
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <aside class="service-cta-box">
+            <div>
+                <strong>商品画像の整理・大量アップロード・商品登録代行もお任せください</strong>
+                <p>枚数の多い商品写真の整理やリネーム、BASE・Shopifyへの一括登録作業を個別見積もりで承っています。</p>
+            </div>
+            <a href="/pages/ec-support.html#consultation" class="btn btn-primary">EC運営サポートに相談する</a>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
