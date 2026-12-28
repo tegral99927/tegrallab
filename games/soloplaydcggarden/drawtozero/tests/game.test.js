@@ -456,6 +456,56 @@ test('Storageの統計記録が通常モード・シードモード・チュー�
   delete global.localStorage;
 });
 
+// 22. タイマー開始タイミング（初期状態は未開始・マリガンまたはカード使用で開始）
+test('タイマーは初期状態では開始せず、マリガン選択時またはカード使用時に開始する', () => {
+  // 初期状態は未開始
+  const engMull = new Game.GameEngine({ mode: 'seed', seed: 'TIMER-MULL-1' });
+  assert.strictEqual(engMull.startedAt, null);
+  assert.strictEqual(engMull.getElapsedMs(), 0);
+
+  // マリガン実行で開始する
+  assert.strictEqual(engMull.mulligan().ok, true);
+  assert.ok(typeof engMull.startedAt === 'number');
+  const startedByMull = engMull.startedAt;
+
+  // その後にカードを使用しても startedAt は上書きされない
+  const playableAfterMull = engMull.getPlayableCards()[0];
+  if (playableAfterMull) {
+    engMull.playCard(playableAfterMull.card.uid, {
+      x: playableAfterMull.needsX ? playableAfterMull.validXValues[0] : undefined,
+      discardHandUids: playableAfterMull.needsHandTargets
+        ? engMull.hand
+            .filter((c) => c.uid !== playableAfterMull.card.uid)
+            .slice(0, playableAfterMull.handTargetCount || playableAfterMull.validXValues[0])
+            .map((c) => c.uid)
+        : undefined
+    });
+    assert.strictEqual(engMull.startedAt, startedByMull);
+  }
+
+  // マリガンせずカード使用で開始する（不正入力では開始しない）
+  const engPlay = createCustomEngine([
+    'tenkan', 'daishou', 'kyuusoku', 'gisei', 'katsuryoku',
+    'koukan', 'saikousei', 'junkan'
+  ]);
+  assert.strictEqual(engPlay.startedAt, null);
+  assert.strictEqual(engPlay.playCard(engPlay.hand[0].uid, { discardHandUids: [] }).ok, false);
+  assert.strictEqual(engPlay.startedAt, null);
+  assert.strictEqual(engPlay.getElapsedMs(), 0);
+
+  assert.strictEqual(engPlay.playCard(engPlay.hand[1].uid).ok, true);
+  assert.ok(typeof engPlay.startedAt === 'number');
+
+  // reset で再び未開始状態に戻る
+  engPlay.reset();
+  assert.strictEqual(engPlay.startedAt, null);
+  assert.strictEqual(engPlay.getElapsedMs(), 0);
+
+  // タイマー開始前のギブアップでも 0ms を返す
+  assert.strictEqual(engPlay.giveUp().ok, true);
+  assert.strictEqual(engPlay.getElapsedMs(), 0);
+});
+
 console.log('\n結果: ' + passed + ' passed, ' + failed + ' failed');
 if (failed > 0) {
   process.exit(1);
