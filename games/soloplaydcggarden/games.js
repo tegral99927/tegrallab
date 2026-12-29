@@ -20,6 +20,18 @@
 
 const SOLO_DCG_TITLES = [
     {
+        id: 'ecsaga',
+        title: 'EC Saga',
+        subtitle: 'サイバーパンク EC経営ローグライクDCG',
+        description:
+            '近未来都市で独立系ネットショップを立ち上げ、商品開発・仕入れ・広告・自動化プロトコル・資金繰りを駆使して年商10億円または事業売却3億円を目指す1人用デッキ構築経営シミュレーション。日英対応。',
+        url: './ecsaga/',
+        icon: './ecsaga/icon.svg',
+        status: 'released',
+        playtime: '約30〜60分 / 日英対応',
+        tags: ['経営シミュレーション', 'デッキ構築', 'ローグライク', 'イラストレス']
+    },
+    {
         id: 'streaminguntilthegoal',
         title: '目標達成まで配信中!',
         subtitle: 'Streaming Until the Goal! / ライバー活動ソロDCG',

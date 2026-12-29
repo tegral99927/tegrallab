@@ -1,0 +1,230 @@
+[
+  {
+    "id": "smart_wear",
+    "category": "cyber_gear",
+    "tier": 1,
+    "basePrice": 18000,
+    "unitCostRd": 6800,
+    "unitCostWholesale": 10600,
+    "baseDemand": 115,
+    "demandVolatility": 0.14,
+    "lifespan": 10,
+    "devCost": 650000,
+    "devTurns": 1,
+    "wholesaleBatchUnits": 110,
+    "name": { "ja": "スマートウェア", "en": "Smart Wear" },
+    "desc": {
+      "ja": "生体モニタリング機能を備えた次世代アパレル。安定した回転率。",
+      "en": "Biometric-enabled apparel with steady urban turnover."
+    }
+  },
+  {
+    "id": "portable_energy_cell",
+    "category": "mobility_energy",
+    "tier": 1,
+    "basePrice": 12500,
+    "unitCostRd": 4800,
+    "unitCostWholesale": 7400,
+    "baseDemand": 155,
+    "demandVolatility": 0.12,
+    "lifespan": 12,
+    "devCost": 550000,
+    "devTurns": 1,
+    "wholesaleBatchUnits": 150,
+    "name": { "ja": "ポータブルエネルギーセル", "en": "Portable Energy Cell" },
+    "desc": {
+      "ja": "高密度マイクロバッテリー。薄利多売・生活必需品枠の定番。",
+      "en": "High-density micro battery cell. Staple high-volume essential."
+    }
+  },
+  {
+    "id": "cyber_prosthetic_acc",
+    "category": "cyber_gear",
+    "tier": 1,
+    "basePrice": 26000,
+    "unitCostRd": 9600,
+    "unitCostWholesale": 15200,
+    "baseDemand": 85,
+    "demandVolatility": 0.18,
+    "lifespan": 10,
+    "devCost": 780000,
+    "devTurns": 1,
+    "wholesaleBatchUnits": 85,
+    "name": { "ja": "サイバー義肢用アクセサリー", "en": "Cybernetic Prosthetic Accessories" },
+    "desc": {
+      "ja": "カスタム外装と神経保護パーツ。ニッチだが高単価。",
+      "en": "Custom shells and neural guards. Niche market with strong margins."
+    }
+  },
+  {
+    "id": "virtual_avatar",
+    "category": "home_ai",
+    "tier": 1,
+    "basePrice": 15000,
+    "unitCostRd": 4500,
+    "unitCostWholesale": 8400,
+    "baseDemand": 135,
+    "demandVolatility": 0.22,
+    "lifespan": 8,
+    "devCost": 700000,
+    "devTurns": 1,
+    "wholesaleBatchUnits": 130,
+    "name": { "ja": "仮想空間用アバター", "en": "Virtual Space Avatar" },
+    "desc": {
+      "ja": "高精細メタバース用アバターパック。流行の影響を受けやすい。",
+      "en": "High-fidelity metaverse identity suite. Sensitive to trend waves."
+    }
+  },
+  {
+    "id": "ar_contact_lens",
+    "category": "optics_neuro",
+    "tier": 2,
+    "basePrice": 46000,
+    "unitCostRd": 16500,
+    "unitCostWholesale": 26800,
+    "baseDemand": 130,
+    "demandVolatility": 0.18,
+    "lifespan": 11,
+    "devCost": 1800000,
+    "devTurns": 2,
+    "wholesaleBatchUnits": 120,
+    "name": { "ja": "拡張現実コンタクトレンズ", "en": "AR Contact Lenses" },
+    "desc": {
+      "ja": "網膜投影HUDを内蔵したARレンズ。都市層の主力トレンド商品。",
+      "en": "Retinal-HUD AR lenses. Flagship mainstream cyberpunk wearables."
+    }
+  },
+  {
+    "id": "encrypted_comm",
+    "category": "optics_neuro",
+    "tier": 2,
+    "basePrice": 58000,
+    "unitCostRd": 21000,
+    "unitCostWholesale": 34000,
+    "baseDemand": 105,
+    "demandVolatility": 0.15,
+    "lifespan": 12,
+    "devCost": 2100000,
+    "devTurns": 2,
+    "wholesaleBatchUnits": 95,
+    "name": { "ja": "個人向け暗号化通信端末", "en": "Personal Encrypted Communicator" },
+    "desc": {
+      "ja": "巨大企業の監視網を回避する量子暗号端末。堅実な需要。",
+      "en": "Quantum-encrypted personal handset bypassing megacorp surveillance."
+    }
+  },
+  {
+    "id": "compact_delivery_drone",
+    "category": "mobility_energy",
+    "tier": 2,
+    "basePrice": 72000,
+    "unitCostRd": 27000,
+    "unitCostWholesale": 42500,
+    "baseDemand": 95,
+    "demandVolatility": 0.17,
+    "lifespan": 11,
+    "devCost": 2400000,
+    "devTurns": 2,
+    "wholesaleBatchUnits": 90,
+    "name": { "ja": "小型配送ドローン", "en": "Compact Delivery Drone" },
+    "desc": {
+      "ja": "自律飛行型パーソナルドローン。物流需要の高まりで好調。",
+      "en": "Autonomous personal courier drone riding urban logistics growth."
+    }
+  },
+  {
+    "id": "stealth_pack",
+    "category": "cyber_gear",
+    "tier": 2,
+    "basePrice": 38000,
+    "unitCostRd": 14000,
+    "unitCostWholesale": 22000,
+    "baseDemand": 145,
+    "demandVolatility": 0.16,
+    "lifespan": 10,
+    "devCost": 1500000,
+    "devTurns": 1,
+    "wholesaleBatchUnits": 140,
+    "name": { "ja": "都市型ステルスバックパック", "en": "Urban Stealth Backpack" },
+    "desc": {
+      "ja": "電磁遮蔽ポケットと太陽光発電シートを備えた機能バッグ。",
+      "en": "EMP-shielded commuter pack with woven solar charging fabric."
+    }
+  },
+  {
+    "id": "home_hologram",
+    "category": "home_ai",
+    "tier": 2,
+    "basePrice": 86000,
+    "unitCostRd": 31000,
+    "unitCostWholesale": 50500,
+    "baseDemand": 110,
+    "demandVolatility": 0.19,
+    "lifespan": 12,
+    "devCost": 2800000,
+    "devTurns": 2,
+    "wholesaleBatchUnits": 100,
+    "name": { "ja": "家庭用ホログラム端末", "en": "Home Hologram Terminal" },
+    "desc": {
+      "ja": "立体映像で遠隔会議・娯楽を実現するリビング中核デバイス。",
+      "en": "Volumetric display hub for telepresence and immersive entertainment."
+    }
+  },
+  {
+    "id": "ai_companion",
+    "category": "home_ai",
+    "tier": 3,
+    "basePrice": 155000,
+    "unitCostRd": 52000,
+    "unitCostWholesale": 88000,
+    "baseDemand": 125,
+    "demandVolatility": 0.2,
+    "lifespan": 13,
+    "devCost": 5200000,
+    "devTurns": 2,
+    "wholesaleBatchUnits": 110,
+    "name": { "ja": "AIコンパニオン", "en": "AI Companion" },
+    "desc": {
+      "ja": "感情適応型パーソナルAIコア。高いリピート率とブランド価値。",
+      "en": "Emotion-adaptive personal AI core driving high retention and brand equity."
+    }
+  },
+  {
+    "id": "neuro_interface",
+    "category": "optics_neuro",
+    "tier": 3,
+    "basePrice": 215000,
+    "unitCostRd": 74000,
+    "unitCostWholesale": 124000,
+    "baseDemand": 105,
+    "demandVolatility": 0.21,
+    "lifespan": 14,
+    "devCost": 6800000,
+    "devTurns": 2,
+    "wholesaleBatchUnits": 95,
+    "name": { "ja": "ニューロインターフェース", "en": "Neuro-Interface" },
+    "desc": {
+      "ja": "非侵襲型ブレイン・マシン・リンク。最高峰の単価と成長性。",
+      "en": "Non-invasive brain-machine link. Top-tier ticket size and margin."
+    }
+  },
+  {
+    "id": "biometric_sleep_pod",
+    "category": "mobility_energy",
+    "tier": 3,
+    "basePrice": 178000,
+    "unitCostRd": 64000,
+    "unitCostWholesale": 104000,
+    "baseDemand": 115,
+    "demandVolatility": 0.16,
+    "lifespan": 13,
+    "devCost": 5800000,
+    "devTurns": 2,
+    "wholesaleBatchUnits": 100,
+    "name": { "ja": "バイオメトリック睡眠ポッド", "en": "Biometric Sleep Pod" },
+    "desc": {
+      "ja": "都市生活者の疲労を最適回復する高付加価値リカバリー装置。",
+      "en": "Precision neural-recovery sleep chamber for overworked megacity citizens."
+    }
+  }
+]

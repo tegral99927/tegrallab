@@ -1,0 +1,10 @@
+顧客ID,氏名,フリガナ,メールアドレス,電話番号,郵便番号,登録日,Webサイト
+00101,　山田　　太郎　,ﾔﾏﾀﾞ ﾀﾛｳ,  taro.yamada@EXAMPLE.COM ,０９０−１２３４−５６７８,〒００１ー０００１,2025/4/1,https://example.com/yamada
+00102,佐藤  花子,ｻﾄｳ ﾊﾅｺ,hanako.sato@Example.co.jp,0312345678,1000001,令和7年4月2日,https://example.co.jp
+00102,佐藤  花子,ｻﾄｳ ﾊﾅｺ,hanako.sato@Example.co.jp,0312345678,1000001,令和7年4月2日,https://example.co.jp
+00103,鈴木 一郎,スズキ イチロウ,invalid-email-format,08011112222,060-0001,03/04/2025,example-no-scheme.jp
+00104,高橋　美咲,タカハシ ミサキ,misaki@example.org,0120999888,〒5300001,2025.04.05,https://example.org/misaki
+00105,田中 健太,タナカ ケンタ,NULL,0422123456,12345,2025-02-30,N/A
+,,,,,,,
+00106,伊藤 裕子,ｲﾄｳ ﾕｳｺ,yuko.ito@EXAMPLE.NET,0459876543,220-0011,2025年04月08日,https://example.net
+00107,渡辺　翔太,ワタナベ ショウタ,shota.w@example.jp,070-5555-6666,003-0002,2025-04-09,https://example.jp/watanabe
