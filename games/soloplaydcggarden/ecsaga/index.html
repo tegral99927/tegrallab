@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EC Saga | Cyberpunk E-Commerce Roguelike Deckbuilder</title>
+  <meta name="description" content="サイバーパンク近未来都市で独立系ネットショップを経営する1人用ローグライク・デッキ構築型デジタルカードゲーム「EC Saga」。">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- Persistent Top Navigation Header -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <button type="button" id="btn-brand-home" class="brand-btn" aria-label="EC Saga Title">
+          <span class="brand-badge">EC</span>
+          <span class="brand-name">EC SAGA</span>
+        </button>
+        <span id="topbar-model-pill" class="model-pill" hidden></span>
+        <span id="topbar-endless-pill" class="endless-pill" hidden>ENDLESS</span>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Navigation">
+        <a href="../index.html" id="link-garden" class="nav-btn nav-link-garden">← Gardenトップへ</a>
+        <button type="button" id="btn-nav-howto" class="nav-btn"></button>
+        <button type="button" id="btn-nav-cards" class="nav-btn"></button>
+        <button type="button" id="btn-nav-products" class="nav-btn"></button>
+        <button type="button" id="btn-nav-stats" class="nav-btn"></button>
+        <button type="button" id="btn-nav-settings" class="nav-btn"></button>
+        <button type="button" id="btn-lang-toggle" class="nav-btn lang-btn" aria-label="Switch Language">JA / EN</button>
+        <button type="button" id="btn-save-exit" class="nav-btn nav-btn-accent" hidden></button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Interactive Tutorial Banner (Docked, non-blocking) -->
+  <aside id="tutorial-bar" class="tutorial-bar" hidden aria-live="polite"></aside>
+
+  <!-- Main App Viewport -->
+  <main id="app-root" class="app-root" role="main">
+    <section id="view-title" class="view-panel"></section>
+    <section id="view-game" class="view-panel" hidden></section>
+    <section id="view-howto" class="view-panel" hidden></section>
+    <section id="view-cards" class="view-panel" hidden></section>
+    <section id="view-products" class="view-panel" hidden></section>
+    <section id="view-stats" class="view-panel" hidden></section>
+    <section id="view-result" class="view-panel" hidden></section>
+  </main>
+
+  <!-- Modal Overlay Container -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div id="modal-box" class="modal-box"></div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Core Data & Engine Scripts (Zero external build required; works on HTTP and file://) -->
+  <script src="./js/data/embedded_data.js"></script>
+  <script src="./js/core/rng.js"></script>
+  <script src="./js/core/finance.js"></script>
+  <script src="./js/core/sales.js"></script>
+  <script src="./js/core/valuation.js"></script>
+  <script src="./js/core/events.js"></script>
+  <script src="./js/core/effects.js"></script>
+  <script src="./js/core/engine.js"></script>
+  <script src="./js/core/storage.js"></script>
+  <script src="./js/core/i18n.js"></script>
+  <script src="./js/ui/charts.js"></script>
+  <script src="./js/ui/tutorial.js"></script>
+  <script src="./js/ui/app.js"></script>
+</body>
+</html>

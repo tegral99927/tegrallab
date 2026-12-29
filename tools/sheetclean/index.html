@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ja" data-default-lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SheetClean — 名簿・CSV/Excel データ一括クレンジングツール</title>
+  <meta name="description" content="名簿・顧客リスト・商品リストをブラウザ内で安全に一括クレンジングできるオフライン対応Webツール。CSV・TSV・XLSX、UTF-8・Shift_JIS対応。">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 1. Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img src="icon.svg" alt="SheetClean" class="brand-logo">
+        <div>
+          <h1 class="brand-title">SheetClean</h1>
+          <p class="brand-sub" data-i18n="appSubtitle">名簿・顧客リスト・商品リストをブラウザ内で安全に一括整形</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="/pages/tools.html" id="btn-back-tools" class="hdr-btn hdr-link" data-i18n="btnBackTools">← ツール一覧に戻る</a>
+        <span class="privacy-pill" data-i18n="privacyBadge">ブラウザ内処理完結・外部送信なし・オフライン対応</span>
+        <button type="button" id="btn-theme-toggle" class="hdr-btn" data-i18n="btnThemeDark">ダーク</button>
+        <button type="button" id="btn-lang-toggle" class="hdr-btn" data-i18n="btnLangToggle">English</button>
+        <button type="button" id="btn-help" class="hdr-btn" data-i18n="btnHelp">使い方・注意事項</button>
+        <button type="button" id="btn-clear-all" class="hdr-btn hdr-btn-danger" data-i18n="btnClearAll">データを消去</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- Privacy Guarantee Banner -->
+    <div class="privacy-notice-bar" role="note">
+      <strong aria-hidden="true">[LOCAL]</strong>
+      <span data-i18n="privacyBanner">すべてのデータ読み込み・クレンジング・出力処理はお使いのブラウザ内のみで完結します。データが外部サーバーへ送信されたり、端末内に自動保存されることはありません。</span>
+    </div>
+
+    <!-- 2. File Import Area -->
+    <section class="panel-card" aria-labelledby="sec-import-title">
+      <div class="section-head">
+        <h2 id="sec-import-title" class="section-title" data-i18n="secImport">1. データの読み込み</h2>
+      </div>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="region" aria-label="File Dropzone">
+        <div class="dropzone-title" data-i18n="dropTitle">CSV / TSV / XLSX ファイルをここにドラッグ＆ドロップ</div>
+        <div class="dropzone-sub" data-i18n="dropSub">または下のボタンからファイルを選択してください（元のファイルは直接上書きされません）</div>
+        <div class="import-actions">
+          <input type="file" id="file-input" class="hidden" accept=".csv,.tsv,.txt,.xlsx">
+          <button type="button" id="btn-choose-file" class="btn btn-primary" data-i18n="btnChooseFile">ファイルを選択</button>
+          <button type="button" id="btn-open-paste" class="btn" data-i18n="btnOpenPaste">Excel / スプレッドシートから貼り付け</button>
+          <button type="button" id="btn-sample-customer" class="btn btn-sm" data-i18n="btnLoadSampleCustomer">サンプル読込（顧客名簿）</button>
+          <button type="button" id="btn-sample-product" class="btn btn-sm" data-i18n="btnLoadSampleProduct">サンプル読込（商品リスト）</button>
+        </div>
+      </div>
+
+      <div class="import-options">
+        <div class="field-group">
+          <label for="opt-encoding" data-i18n="optEncoding">文字コード</label>
+          <select id="opt-encoding">
+            <option value="auto" data-i18n="encAuto">自動推定</option>
+            <option value="utf-8-bom" data-i18n="encUtf8Bom">UTF-8 (BOM付き)</option>
+            <option value="utf-8" data-i18n="encUtf8">UTF-8</option>
+            <option value="shift_jis" data-i18n="encSjis">Shift_JIS (CP932)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="opt-delimiter" data-i18n="optDelimiter">区切り文字</label>
+          <select id="opt-delimiter">
+            <option value="auto" data-i18n="delimAuto">自動判定</option>
+            <option value="," data-i18n="delimComma">カンマ (,)</option>
+            <option value="tab" data-i18n="delimTab">タブ (TSV)</option>
+            <option value=";" data-i18n="delimSemi">セミコロン (;)</option>
+            <option value="|" data-i18n="delimPipe">パイプ (|)</option>
+          </select>
+        </div>
+
+        <div class="field-group hidden" id="opt-sheet-wrap">
+          <label for="opt-sheet" data-i18n="optSheet">XLSXシート</label>
+          <select id="opt-sheet"></select>
+        </div>
+
+        <label class="check-label">
+          <input type="checkbox" id="opt-has-header" checked>
+          <span data-i18n="optHasHeader">1行目をヘッダー（列名）として扱う</span>
+        </label>
+
+        <button type="button" id="btn-reparse" class="btn btn-sm" disabled data-i18n="btnReparse">設定を反映して再読込</button>
+      </div>
+
+      <div id="import-status" class="import-status-bar hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 3. Data Quality Summary -->
+    <section class="panel-card" aria-labelledby="sec-quality-title">
+      <div class="section-head">
+        <h2 id="sec-quality-title" class="section-title" data-i18n="secQuality">2. データ品質サマリー</h2>
+      </div>
+      <div id="quality-empty" class="empty-state" data-i18n="qNoData">データを読み込むと品質サマリーが表示されます。</div>
+      <div id="quality-content" class="hidden">
+        <div class="quality-grid">
+          <button type="button" class="metric-card clickable" data-qfilter="all">
+            <div class="metric-label" data-i18n="qTotalRows">総行数</div>
+            <div class="metric-value" id="q-total-rows">0</div>
+          </button>
+          <div class="metric-card">
+            <div class="metric-label" data-i18n="qTotalCols">総列数</div>
+            <div class="metric-value" id="q-total-cols">0</div>
+          </div>
+          <button type="button" class="metric-card clickable" id="q-card-dup" data-qfilter="duplicates">
+            <div class="metric-label" data-i18n="qDuplicates">重複行数</div>
+            <div class="metric-value" id="q-duplicates">0</div>
+          </button>
+          <button type="button" class="metric-card clickable" id="q-card-blank" data-qfilter="blanks">
+            <div class="metric-label" data-i18n="qBlankCells">空白セル数</div>
+            <div class="metric-value" id="q-blank-cells">0</div>
+          </button>
+          <div class="metric-card">
+            <div class="metric-label" data-i18n="qBlankRate">空白セル率</div>
+            <div class="metric-value" id="q-blank-rate">0%</div>
+          </div>
+          <button type="button" class="metric-card clickable" id="q-card-invalid" data-qfilter="invalid">
+            <div class="metric-label" data-i18n="qInvalid">形式不正・要確認</div>
+            <div class="metric-value" id="q-invalid">0</div>
+          </button>
+          <button type="button" class="metric-card clickable" id="q-card-mod" data-qfilter="modified">
+            <div class="metric-label" data-i18n="qModified">元データから修正</div>
+            <div class="metric-value" id="q-modified">0</div>
+          </button>
+        </div>
+        <p class="quality-hint" data-i18n="qClickHint">※ 各問題カードまたは列内訳をクリックすると、該当する行のみをテーブルで確認できます。</p>
+
+        <details class="col-breakdown-details">
+          <summary data-i18n="qColBreakdownToggle">列ごとのユニーク値数・空白・問題内訳を表示</summary>
+          <div class="mini-table-wrap">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th data-i18n="qColName">列名</th>
+                  <th data-i18n="qColType">推定種別</th>
+                  <th data-i18n="qColUnique">ユニーク値数</th>
+                  <th data-i18n="qColBlank">空白数</th>
+                  <th data-i18n="qColInvalid">要確認数</th>
+                </tr>
+              </thead>
+              <tbody id="q-col-tbody"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 4. Cleansing Function Panel -->
+    <section class="panel-card" aria-labelledby="sec-cleanse-title">
+      <div class="section-head">
+        <h2 id="sec-cleanse-title" class="section-title" data-i18n="secCleanse">3. クレンジング機能</h2>
+      </div>
+
+      <div class="tab-nav" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="presets" data-i18n="tabPresets">プリセット</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="duplicates" data-i18n="tabDuplicates">重複処理</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="strings" data-i18n="tabStrings">文字列整形</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="blanks" data-i18n="tabBlanks">空白・欠損</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="roster" data-i18n="tabRoster">名簿・顧客専用</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="colrow" data-i18n="tabColRow">列・行の編集</button>
+      </div>
+
+      <!-- Shared Target Scope Bar -->
+      <div id="scope-bar" class="scope-bar">
+        <div class="scope-header">
+          <span class="scope-title" data-i18n="scopeLabel">適用範囲（意図しない変換を防ぐため対象列を指定できます）</span>
+          <div class="control-row">
+            <label class="check-label"><input type="radio" name="scope-mode" id="scope-all" value="all" checked> <span data-i18n="scopeAll">すべての列</span></label>
+            <label class="check-label"><input type="radio" name="scope-mode" id="scope-selected" value="selected"> <span data-i18n="scopeSelected">指定した列のみ</span></label>
+            <button type="button" id="btn-scope-all" class="btn btn-sm" data-i18n="scopeSelectAll">全選択</button>
+            <button type="button" id="btn-scope-clear" class="btn btn-sm" data-i18n="scopeClearAll">解除</button>
+          </div>
+        </div>
+        <div id="scope-col-chips" class="col-chips"></div>
+      </div>
+
+      <!-- Tab: Presets -->
+      <div id="pane-presets" class="tab-pane active" role="tabpanel">
+        <div id="preset-grid" class="preset-grid"></div>
+        <div class="tool-box">
+          <h3 data-i18n="presetCustomTitle">カスタムプリセット（JSON保存・読込）</h3>
+          <div class="control-row">
+            <input type="text" id="custom-preset-name" data-i18n-ph="presetNamePlaceholder" placeholder="プリセット名">
+            <input type="text" id="custom-preset-desc" data-i18n-ph="presetDescPlaceholder" placeholder="説明（任意）">
+            <button type="button" id="btn-save-custom-preset" class="btn btn-primary btn-sm" data-i18n="presetSaveFromHistory">現在の処理履歴から作成</button>
+            <input type="file" id="preset-file-input" class="hidden" accept=".json">
+            <button type="button" id="btn-import-preset" class="btn btn-sm" data-i18n="presetImportJson">JSONから読み込み</button>
+          </div>
+          <div id="custom-preset-list" class="preset-grid"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Duplicates -->
+      <div id="pane-duplicates" class="tab-pane" role="tabpanel">
+        <div class="tool-grid">
+          <div class="tool-box">
+            <h3 data-i18n="dupModeLabel">重複判定の対象列</h3>
+            <label class="check-label"><input type="radio" name="dup-mode" id="dup-mode-all" value="all" checked> <span data-i18n="dupAllCols">完全一致する行（全列）</span></label>
+            <label class="check-label"><input type="radio" name="dup-mode" id="dup-mode-spec" value="selected"> <span data-i18n="dupSpecCols">指定した列（上の適用範囲で複数選択可）</span></label>
+            <div class="field-group">
+              <label for="dup-keep" data-i18n="dupKeepLabel">残すデータ</label>
+              <select id="dup-keep">
+                <option value="first" data-i18n="dupKeepFirst">最初のデータを残す</option>
+                <option value="last" data-i18n="dupKeepLast">最後のデータを残す</option>
+              </select>
+            </div>
+            <label class="check-label"><input type="checkbox" id="dup-ignore-case"> <span data-i18n="dupIgnoreCase">英字の大文字・小文字を区別しない</span></label>
+            <label class="check-label"><input type="checkbox" id="dup-trim-before"> <span data-i18n="dupTrimBefore">前後の空白を除いて比較する</span></label>
+          </div>
+          <div class="tool-box">
+            <h3 data-i18n="tabDuplicates">重複処理</h3>
+            <div class="control-row">
+              <button type="button" id="btn-dup-preview" class="btn" data-i18n="btnPreview">変更を事前確認</button>
+              <button type="button" id="btn-dup-remove" class="btn btn-primary" data-i18n="btnDupRemove">重複行を削除</button>
+            </div>
+            <div class="control-row">
+              <button type="button" id="btn-dup-extract" class="btn" data-i18n="btnDupExtract">重複データのみ抽出</button>
+              <button type="button" id="btn-dup-filter" class="btn btn-sm" data-i18n="btnDupFilterView">重複行をテーブルで絞り込み確認</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Strings -->
+      <div id="pane-strings" class="tab-pane" role="tabpanel">
+        <div class="tool-grid">
+          <div class="tool-box">
+            <h3 data-i18n="strTrimTitle">空白の整理</h3>
+            <label class="check-label"><input type="checkbox" id="str-trim-fw" checked> <span data-i18n="strIncludeFullWidth">全角スペースも含める</span></label>
+            <div class="control-row">
+              <button type="button" id="btn-str-trim" class="btn btn-primary btn-sm" data-i18n="btnTrim">前後の空白削除</button>
+              <button type="button" id="btn-str-collapse" class="btn btn-sm" data-i18n="btnCollapse">連続する空白を1つに統一</button>
+            </div>
+          </div>
+
+          <div class="tool-box">
+            <h3 data-i18n="strWidthTitle">全角・半角変換</h3>
+            <select id="str-width-mode">
+              <option value="full_to_half_alnum" data-i18n="wFullToHalfAlnum">全角英数字 → 半角英数字</option>
+              <option value="full_to_half_digits" data-i18n="wFullToHalfDigits">全角数字のみ → 半角数字</option>
+              <option value="full_to_half_alpha" data-i18n="wFullToHalfAlpha">全角英字のみ → 半角英字</option>
+              <option value="full_to_half_symbols" data-i18n="wFullToHalfSymbols">全角記号・空白 → 半角</option>
+              <option value="full_to_half_all_ascii" data-i18n="wFullToHalfAll">全角ASCII全般 → 半角</option>
+              <option value="half_to_full_alnum" data-i18n="wHalfToFullAlnum">半角英数字 → 全角英数字</option>
+              <option value="half_to_full_kana" data-i18n="wHalfToFullKana">半角カタカナ → 全角カタカナ</option>
+              <option value="full_to_half_kana" data-i18n="wFullToHalfKana">全角カタカナ → 半角カタカナ</option>
+            </select>
+            <div class="control-row">
+              <button type="button" id="btn-str-width-prev" class="btn btn-sm" data-i18n="btnPreview">変更を事前確認</button>
+              <button type="button" id="btn-str-width-run" class="btn btn-primary btn-sm" data-i18n="btnExecute">実行</button>
+            </div>
+          </div>
+
+          <div class="tool-box">
+            <h3 data-i18n="strCaseKanaTitle">大文字・小文字 / かな変換</h3>
+            <div class="control-row">
+              <select id="str-case-mode">
+                <option value="upper" data-i18n="caseUpper">英字を大文字 (ABC)</option>
+                <option value="lower" data-i18n="caseLower">英字を小文字 (abc)</option>
+                <option value="title" data-i18n="caseTitle">先頭のみ大文字 (Abc)</option>
+              </select>
+              <button type="button" id="btn-str-case-run" class="btn btn-primary btn-sm" data-i18n="btnExecute">実行</button>
+            </div>
+            <div class="control-row">
+              <select id="str-kana-mode">
+                <option value="hira_to_kata" data-i18n="kanaHiraToKata">ひらがな → カタカナ</option>
+                <option value="kata_to_hira" data-i18n="kanaKataToHira">カタカナ → ひらがな</option>
+              </select>
+              <button type="button" id="btn-str-kana-run" class="btn btn-primary btn-sm" data-i18n="btnExecute">実行</button>
+            </div>
+          </div>
+
+          <div class="tool-box">
+            <h3 data-i18n="strCleanCharsTitle">改行・タブ・記号・制御文字・Unicode正規化</h3>
+            <div class="control-row">
+              <select id="str-nl-mode">
+                <option value="remove" data-i18n="nlModeRemove">削除する</option>
+                <option value="space" data-i18n="nlModeSpace">半角スペースに置換</option>
+              </select>
+              <button type="button" id="btn-str-nl-run" class="btn btn-sm" data-i18n="btnRemoveNlTab">改行・タブ処理</button>
+            </div>
+            <div class="control-row">
+              <select id="str-sym-mode">
+                <option value="standard" data-i18n="symPresetStandard">一般的な記号を削除</option>
+                <option value="brackets" data-i18n="symPresetBrackets">括弧類のみ削除</option>
+                <option value="decorative" data-i18n="symPresetDecorative">装飾記号（★※等）を削除</option>
+                <option value="custom" data-i18n="symPresetCustom">指定した文字のみ削除</option>
+              </select>
+              <input type="text" id="str-sym-custom" class="hidden" data-i18n-ph="symCustomPlaceholder" placeholder="削除したい記号">
+              <button type="button" id="btn-str-sym-run" class="btn btn-sm" data-i18n="btnRemoveSymbols">記号削除</button>
+            </div>
+            <div class="control-row">
+              <select id="str-unicode-form">
+                <option value="NFC">NFC</option>
+                <option value="NFKC">NFKC</option>
+                <option value="NFD">NFD</option>
+                <option value="NFKD">NFKD</option>
+              </select>
+              <button type="button" id="btn-str-unicode-run" class="btn btn-sm" data-i18n="btnUnicodeNorm">Unicode正規化</button>
+              <button type="button" id="btn-str-ctrl-run" class="btn btn-sm" data-i18n="btnRemoveControl">制御文字・不可視文字を削除</button>
+            </div>
+          </div>
+
+          <div class="tool-box">
+            <h3 data-i18n="strReplaceTitle">一括置換 / 正規表現置換</h3>
+            <div class="control-row">
+              <input type="text" id="str-rep-find" data-i18n-ph="replaceFindPh" placeholder="検索文字列">
+              <input type="text" id="str-rep-with" data-i18n-ph="replaceWithPh" placeholder="置換後の文字列">
+            </div>
+            <div class="control-row">
+              <label class="check-label"><input type="checkbox" id="str-rep-case" checked> <span data-i18n="replaceCaseSens">大文字・小文字を区別</span></label>
+              <button type="button" id="btn-str-rep-prev" class="btn btn-sm" data-i18n="btnPreview">事前確認</button>
+              <button type="button" id="btn-str-rep-run" class="btn btn-primary btn-sm" data-i18n="btnReplace">一括置換</button>
+            </div>
+            <div class="control-row">
+              <input type="text" id="str-rx-pat" data-i18n-ph="regexPatPh" placeholder="正規表現パターン">
+              <input type="text" id="str-rx-flags" value="g" style="max-width:72px" data-i18n-ph="regexFlagsPh" placeholder="g">
+              <input type="text" id="str-rx-with" data-i18n-ph="replaceWithPh" placeholder="置換後">
+            </div>
+            <div class="control-row">
+              <button type="button" id="btn-str-rx-prev" class="btn btn-sm" data-i18n="btnPreview">事前確認</button>
+              <button type="button" id="btn-str-rx-run" class="btn btn-primary btn-sm" data-i18n="btnRegexReplace">正規表現置換</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Blanks & Missing -->
+      <div id="pane-blanks" class="tab-pane" role="tabpanel">
+        <div class="tool-grid">
+          <div class="tool-box">
+            <h3 data-i18n="blankRowColTitle">空白行・空白列の削除</h3>
+            <div class="control-row">
+              <button type="button" id="btn-blank-rm-rows" class="btn btn-primary btn-sm" data-i18n="btnRemoveBlankRows">空白行を削除</button>
+              <button type="button" id="btn-blank-rm-cols" class="btn btn-sm" data-i18n="btnRemoveBlankCols">空白列を削除</button>
+            </div>
+          </div>
+
+          <div class="tool-box">
+            <h3 data-i18n="blankFillTitle">空白セルへの値入力</h3>
+            <div class="control-row">
+              <input type="text" id="blank-fill-val" data-i18n-ph="blankFillPh" placeholder="入力する値">
+              <button type="button" id="btn-blank-fill-prev" class="btn btn-sm" data-i18n="btnPreview">事前確認</button>
+              <button type="button" id="btn-blank-fill-run" class="btn btn-primary btn-sm" data-i18n="btnFillBlanks">対象列の空白に入力</button>
+            </div>
+          </div>
+
+          <div class="tool-box">
+            <h3 data-i18n="blankByColTitle">指定列が空白の行に対する処理</h3>
+            <select id="blank-match-mode">
+              <option value="any" data-i18n="blankMatchAny">対象列のいずれかが空白</option>
+              <option value="all" data-i18n="blankMatchAll">対象列のすべてが空白</option>
+            </select>
+            <div class="control-row">
+              <button type="button" id="btn-blank-extract" class="btn btn-sm" data-i18n="btnExtractBlankRows">空白行のみ抽出</button>
+              <button type="button" id="btn-blank-delete-by-col" class="btn btn-danger btn-sm" data-i18n="btnDeleteBlankRowsByCol">空白を含む行を削除</button>
+            </div>
+          </div>
+
+          <div class="tool-box">
+            <h3 data-i18n="blankNullTitle">NULL・N/A・undefined等の表記統一</h3>
+            <div class="field-group">
+              <label for="blank-null-tokens" data-i18n="blankNullTokensLabel">対象表記（カンマ区切り）</label>
+              <input type="text" id="blank-null-tokens" value="NULL, N/A, NA, #N/A, undefined, NaN, None, -">
+            </div>
+            <div class="control-row">
+              <input type="text" id="blank-null-repl" data-i18n-ph="blankNullReplPh" placeholder="統一後の表記（空欄で空白セル化）">
+              <button type="button" id="btn-blank-null-prev" class="btn btn-sm" data-i18n="btnPreview">事前確認</button>
+              <button type="button" id="btn-blank-null-run" class="btn btn-primary btn-sm" data-i18n="btnNormalizeNulls">表記を統一</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Roster & Contacts -->
+      <div id="pane-roster" class="tab-pane" role="tabpanel">
+        <div class="notice-box notice-warn" data-i18n="rosterEmailNotice">
+          【重要】メールアドレスの形式チェックは構文（書式）の確認のみを行います。メールアドレスの実在性やメール受信可能性を保証する機能ではありません。
+        </div>
+        <div class="notice-box notice-info" data-i18n="rosterSafeNotice">
+          ※ 曖昧な日付（例: 03/04/2025）や判別できない市外局番は推測で自動変換せず、「要確認データ」として抽出・表示します。
+        </div>
+
+        <div class="control-row" style="margin-bottom:0.8rem;">
+          <label for="roster-region" style="font-weight:700;font-size:0.84rem;" data-i18n="rosterRegionLabel">電話番号・郵便番号の判定モード</label>
+          <select id="roster-region" style="max-width:340px;">
+            <option value="jp" data-i18n="regionJp">日本国内向け（JP: 市外局番・7桁郵便番号）</option>
+            <option value="generic" data-i18n="regionGeneric">汎用・国際向け（Generic）</option>
+          </select>
+        </div>
+
+        <div class="tool-grid">
+          <div class="tool-box">
+            <h3 data-i18n="rosterEmailTitle">メールアドレス</h3>
+            <div class="control-row">
+              <button type="button" id="btn-roster-email-clean" class="btn btn-primary btn-sm" data-i18n="btnEmailClean">前後空白削除＋ドメイン小文字化</button>
+              <button type="button" id="btn-roster-email-validate" class="btn btn-sm" data-i18n="btnEmailValidate">形式チェックのみ実行</button>
+            </div>
+          </div>
+
+          <div class="tool-box">
+            <h3 data-i18n="rosterPhoneTitle">電話番号（先頭ゼロ維持）</h3>
+            <select id="roster-phone-action">
+              <option value="add_hyphen" data-i18n="phoneAddHyphen">ハイフンを追加（書式統一）</option>
+              <option value="remove_hyphen" data-i18n="phoneRemoveHyphen">ハイフンを削除（数字のみ）</option>
+              <option value="halfwidth_digits_only" data-i18n="phoneHalfDigits">全角数字・ハイフンを半角化のみ</option>
+            </select>
+            <div class="control-row">
+              <button type="button" id="btn-roster-phone-prev" class="btn btn-sm" data-i18n="btnPreview">事前確認</button>
+              <button type="button" id="btn-roster-phone-run" class="btn btn-primary btn-sm" data-i18n="btnPhoneRun">電話番号を処理</button>
+            </div>
+          </div>
+
+          <div class="tool-box">
+            <h3 data-i18n="rosterPostalTitle">郵便番号（先頭ゼロ維持）</h3>
+            <select id="roster-postal-action">
+              <option value="add_hyphen" data-i18n="postalAddHyphen">ハイフンありに統一 (000-0000)</option>
+              <option value="remove_hyphen" data-i18n="postalRemoveHyphen">ハイフンなしに統一 (0000000)</option>
+              <option value="validate_only" data-i18n="postalValidateOnly">形式チェックのみ</option>
+            </select>
+            <div class="control-row">
+              <button type="button" id="btn-roster-postal-prev" class="btn btn-sm" data-i18n="btnPreview">事前確認</button>
+              <button type="button" id="btn-roster-postal-run" class="btn btn-primary btn-sm" data-i18n="btnPostalRun">郵便番号を処理</button>
+            </div>
+          </div>
+
+          <div class="tool-box">
+            <h3 data-i18n="rosterUrlNameDateTitle">URL・氏名・日付</h3>
+            <div class="control-row">
+              <button type="button" id="btn-roster-url-validate" class="btn btn-sm" data-i18n="btnUrlValidate">URL形式チェック</button>
+            </div>
+            <div class="control-row">
+              <select id="roster-name-mode">
+                <option value="single_half" data-i18n="nameSpaceHalf">氏名の間を半角スペース1つに統一</option>
+                <option value="single_full" data-i18n="nameSpaceFull">氏名の間を全角スペース1つに統一</option>
+                <option value="remove_all" data-i18n="nameSpaceRemove">氏名の空白をすべて削除</option>
+              </select>
+              <button type="button" id="btn-roster-name-run" class="btn btn-primary btn-sm" data-i18n="btnNameClean">氏名の空白整理</button>
+            </div>
+            <div class="control-row">
+              <select id="roster-date-format">
+                <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                <option value="YYYY/MM/DD">YYYY/MM/DD</option>
+                <option value="YYYY年MM月DD日">YYYY年MM月DD日</option>
+              </select>
+              <button type="button" id="btn-roster-date-prev" class="btn btn-sm" data-i18n="btnPreview">事前確認</button>
+              <button type="button" id="btn-roster-date-run" class="btn btn-primary btn-sm" data-i18n="btnDateUnify">日付表記を統一</button>
+            </div>
+            <label class="check-label"><input type="checkbox" id="roster-date-compact8"> <span data-i18n="dateCompact8">8桁数字 (YYYYMMDD) も日付として変換する</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Columns & Rows -->
+      <div id="pane-colrow" class="tab-pane" role="tabpanel">
+        <div class="tool-grid">
+          <div class="tool-box">
+            <h3 data-i18n="colManageTitle">列の追加・名前変更・削除・並べ替え</h3>
+            <div class="control-row">
+              <select id="cr-target-col"></select>
+              <button type="button" id="btn-col-left" class="btn btn-sm" data-i18n="btnColMoveLeft">← 左へ移動</button>
+              <button type="button" id="btn-col-right" class="btn btn-sm" data-i18n="btnColMoveRight">右へ移動 →</button>
+            </div>
+            <div class="control-row">
+              <input type="text" id="cr-rename-val" data-i18n-ph="colNewNamePh" placeholder="新しい列名">
+              <button type="button" id="btn-col-rename" class="btn btn-primary btn-sm" data-i18n="btnColRename">列名を変更</button>
+              <button type="button" id="btn-col-delete" class="btn btn-danger btn-sm" data-i18n="btnColDelete">対象列を削除</button>
+            </div>
+            <hr style="border:0;border-top:1px solid var(--border);margin:0.2rem 0;">
+            <div class="control-row">
+              <input type="text" id="cr-add-name" data-i18n-ph="colAddNamePh" placeholder="追加する列名">
+              <input type="text" id="cr-add-def" data-i18n-ph="colAddDefPh" placeholder="初期値（空欄可）">
+              <select id="cr-add-pos">
+                <option value="end" data-i18n="colPosEnd">末尾に追加</option>
+                <option value="start" data-i18n="colPosStart">先頭に追加</option>
+              </select>
+              <button type="button" id="btn-col-add" class="btn btn-primary btn-sm" data-i18n="btnColAdd">列を追加</button>
+            </div>
+          </div>
+
+          <div class="tool-box">
+            <h3 data-i18n="colMergeTitle">複数列の結合（上の適用範囲で2列以上選択）</h3>
+            <div class="control-row">
+              <input type="text" id="cr-merge-sep" value=" " data-i18n-ph="colMergeSepPh" placeholder="区切り文字">
+              <input type="text" id="cr-merge-name" data-i18n-ph="colMergeNamePh" placeholder="結合後の新しい列名">
+            </div>
+            <div class="control-row">
+              <label class="check-label"><input type="checkbox" id="cr-merge-skip-empty" checked> <span data-i18n="colMergeSkipEmpty">空白セルを除外して結合</span></label>
+              <label class="check-label"><input type="checkbox" id="cr-merge-rm-src"> <span data-i18n="colMergeRemoveSrc">元の列を削除する</span></label>
+            </div>
+            <button type="button" id="btn-col-merge" class="btn btn-primary btn-sm" data-i18n="btnColMerge">選択列を結合</button>
+
+            <hr style="border:0;border-top:1px solid var(--border);margin:0.2rem 0;">
+            <h3 data-i18n="colSplitTitle">列の分割</h3>
+            <div class="control-row">
+              <select id="cr-split-col"></select>
+              <input type="text" id="cr-split-delim" value=" " data-i18n-ph="colSplitDelimPh" placeholder="区切り文字">
+            </div>
+            <div class="control-row">
+              <input type="text" id="cr-split-prefix" data-i18n-ph="colSplitPrefixPh" placeholder="分割後の列名プレフィックス">
+              <input type="number" id="cr-split-max" min="2" max="50" style="max-width:130px" data-i18n-ph="colSplitMaxPh" placeholder="最大分割数">
+              <label class="check-label"><input type="checkbox" id="cr-split-rm-src"> <span data-i18n="colSplitRemoveSrc">元の列を削除する</span></label>
+              <button type="button" id="btn-col-split" class="btn btn-primary btn-sm" data-i18n="btnColSplit">対象列を分割</button>
+            </div>
+          </div>
+
+          <div class="tool-box">
+            <h3 data-i18n="rowOpsTitle">行の並べ替え・条件抽出・条件削除・連番付与</h3>
+            <div class="control-row">
+              <select id="cr-sort-col"></select>
+              <select id="cr-sort-dir">
+                <option value="asc" data-i18n="sortAsc">昇順</option>
+                <option value="desc" data-i18n="sortDesc">降順</option>
+              </select>
+              <select id="cr-sort-type">
+                <option value="auto" data-i18n="sortAuto">自動判定</option>
+                <option value="text" data-i18n="sortText">文字列</option>
+                <option value="number" data-i18n="sortNumber">数値</option>
+              </select>
+              <button type="button" id="btn-row-sort" class="btn btn-primary btn-sm" data-i18n="btnRowSort">行を並べ替え</button>
+            </div>
+            <hr style="border:0;border-top:1px solid var(--border);margin:0.2rem 0;">
+            <div class="control-row">
+              <select id="cr-filter-col"></select>
+              <select id="cr-filter-op">
+                <option value="contains" data-i18n="opContains">含む</option>
+                <option value="not_contains" data-i18n="opNotContains">含まない</option>
+                <option value="equals" data-i18n="opEquals">等しい</option>
+                <option value="not_equals" data-i18n="opNotEquals">等しくない</option>
+                <option value="starts_with" data-i18n="opStartsWith">前方一致</option>
+                <option value="ends_with" data-i18n="opEndsWith">後方一致</option>
+                <option value="empty" data-i18n="opEmpty">空白である</option>
+                <option value="not_empty" data-i18n="opNotEmpty">空白ではない</option>
+                <option value="regex" data-i18n="opRegex">正規表現に一致</option>
+                <option value="gt" data-i18n="opGt">数値 &gt;</option>
+                <option value="gte" data-i18n="opGte">数値 &gt;=</option>
+                <option value="lt" data-i18n="opLt">数値 &lt;</option>
+                <option value="lte" data-i18n="opLte">数値 &lt;=</option>
+              </select>
+              <input type="text" id="cr-filter-val" data-i18n-ph="filterValPh" placeholder="条件値">
+            </div>
+            <div class="control-row">
+              <button type="button" id="btn-row-extract" class="btn btn-primary btn-sm" data-i18n="btnRowExtract">一致行を抽出</button>
+              <button type="button" id="btn-row-delete" class="btn btn-danger btn-sm" data-i18n="btnRowDelete">一致行を削除</button>
+            </div>
+            <hr style="border:0;border-top:1px solid var(--border);margin:0.2rem 0;">
+            <div class="control-row">
+              <input type="text" id="cr-seq-name" value="No" style="max-width:110px" data-i18n-ph="seqNamePh" placeholder="列名">
+              <input type="text" id="cr-seq-prefix" style="max-width:120px" data-i18n-ph="seqPrefixPh" placeholder="接頭辞 (例: ID-)">
+              <input type="number" id="cr-seq-start" value="1" style="max-width:90px" data-i18n-ph="seqStartPh" placeholder="開始">
+              <input type="number" id="cr-seq-pad" value="4" min="0" max="15" style="max-width:100px" data-i18n-ph="seqPadPh" placeholder="桁数">
+              <button type="button" id="btn-row-seq" class="btn btn-primary btn-sm" data-i18n="btnRowAddSeq">連番列を付与</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Data Preview & Edit Table -->
+    <section class="panel-card" aria-labelledby="sec-table-title">
+      <div class="section-head">
+        <h2 id="sec-table-title" class="section-title" data-i18n="secTable">4. データプレビュー・編集テーブル</h2>
+        <div class="table-toolbar-group">
+          <input type="text" id="table-search" data-i18n-ph="tableSearchPh" placeholder="テーブル内を検索...">
+          <select id="table-filter-mode">
+            <option value="all" data-i18n="tableFilterAll">全件表示</option>
+            <option value="duplicates" data-i18n="tableFilterDuplicates">重複行のみ</option>
+            <option value="blanks" data-i18n="tableFilterBlanks">空白を含む行のみ</option>
+            <option value="invalid" data-i18n="tableFilterInvalid">形式不正・要確認のみ</option>
+            <option value="modified" data-i18n="tableFilterModified">変更された行のみ</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="active-filter-banner" class="active-filter-banner hidden">
+        <span id="active-filter-text"></span>
+        <button type="button" id="btn-clear-filter" class="btn btn-sm" data-i18n="tableClearFilter">絞り込み解除</button>
+      </div>
+
+      <div class="table-legend" data-i18n="tableEditHint">
+        セルをクリックすると直接編集できます。記号凡例: [MOD]=変更済 / [!]=要確認 / [DUP]=重複 / [∅]=空白
+      </div>
+
+      <div id="table-empty" class="empty-state" data-i18n="tableEmptyState">
+        上のエリアからCSV / TSV / XLSXファイルを読み込むか、サンプルデータでお試しください。
+      </div>
+
+      <div id="table-wrap" class="data-table-wrap hidden">
+        <table class="data-table">
+          <thead id="data-thead"></thead>
+          <tbody id="data-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="pagination-bar" class="pagination-bar hidden">
+        <span id="table-showing"></span>
+        <div class="table-toolbar-group">
+          <label for="table-page-size" data-i18n="tablePageSize">表示件数</label>
+          <select id="table-page-size">
+            <option value="50">50</option>
+            <option value="100" selected>100</option>
+            <option value="250">250</option>
+            <option value="500">500</option>
+          </select>
+          <input type="number" id="table-jump-row" min="1" style="width:110px" data-i18n-ph="tableJumpPh" placeholder="行番号へ移動">
+          <button type="button" id="btn-page-prev" class="btn btn-sm" data-i18n="tablePrev">前へ</button>
+          <span id="table-page-info">1 / 1</span>
+          <button type="button" id="btn-page-next" class="btn btn-sm" data-i18n="tableNext">次へ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Processing History -->
+    <section class="panel-card" aria-labelledby="sec-history-title">
+      <div class="section-head">
+        <h2 id="sec-history-title" class="section-title" data-i18n="secHistory">5. 処理履歴</h2>
+      </div>
+      <div class="history-controls">
+        <button type="button" id="btn-undo" class="btn btn-sm" disabled data-i18n="btnUndo">元に戻す (Undo)</button>
+        <button type="button" id="btn-redo" class="btn btn-sm" disabled data-i18n="btnRedo">やり直す (Redo)</button>
+        <button type="button" id="btn-restore-orig" class="btn btn-sm" disabled data-i18n="btnRestoreOrig">元データへ復元</button>
+        <button type="button" id="btn-compare-diff" class="btn btn-sm" disabled data-i18n="btnCompareDiff">処理前後を比較</button>
+        <button type="button" id="btn-export-recipe" class="btn btn-sm" disabled data-i18n="btnExportRecipe">処理手順をJSON保存</button>
+        <input type="file" id="recipe-file-input" class="hidden" accept=".json">
+        <button type="button" id="btn-replay-recipe" class="btn btn-sm" disabled data-i18n="btnReplayRecipe">手順JSONを適用</button>
+      </div>
+      <p class="quality-hint" style="margin-bottom:0.55rem;" data-i18n="historyPrivacyNote">
+        ※ 処理履歴はメモリ内のみに保持され、ブラウザを閉じると破棄されます。JSON保存には操作手順のみ含まれ、個人データ行は出力されません。
+      </p>
+      <div id="history-empty" class="empty-state" style="padding:0.75rem;" data-i18n="historyEmpty">まだクレンジング処理は実行されていません。</div>
+      <ul id="history-list" class="history-list hidden"></ul>
+    </section>
+
+    <!-- 7. Export Area -->
+    <section class="panel-card" aria-labelledby="sec-export-title">
+      <div class="section-head">
+        <h2 id="sec-export-title" class="section-title" data-i18n="secExport">6. データの出力</h2>
+      </div>
+
+      <div class="export-grid">
+        <div class="field-group">
+          <label for="exp-format" data-i18n="expFormatLabel">出力形式</label>
+          <select id="exp-format">
+            <option value="csv">CSV (.csv)</option>
+            <option value="tsv">TSV (.tsv)</option>
+            <option value="xlsx">Excel (.xlsx)</option>
+            <option value="json">JSON (.json)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="exp-encoding" data-i18n="expEncodingLabel">文字コード（CSV/TSV）</label>
+          <select id="exp-encoding">
+            <option value="utf-8-bom" data-i18n="encUtf8Bom">UTF-8 (BOM付き)</option>
+            <option value="utf-8" data-i18n="encUtf8">UTF-8</option>
+            <option value="shift_jis" data-i18n="encSjis">Shift_JIS (CP932)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="exp-target" data-i18n="expTargetLabel">出力対象データ</label>
+          <select id="exp-target">
+            <option value="cleaned" data-i18n="expTargetCleaned">クレンジング済みデータ（全行）</option>
+            <option value="cleaned_no_errors" data-i18n="expTargetCleanedNoErr">クレンジング済みデータ（エラー行を除外）</option>
+            <option value="errors" data-i18n="expTargetErrors">エラー・要確認データのみ（確認理由列付き）</option>
+            <option value="duplicates" data-i18n="expTargetDuplicates">重複データのみ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="export-security">
+        <label class="check-label">
+          <input type="checkbox" id="exp-csv-injection" checked>
+          <span data-i18n="expCsvInjection">CSVインジェクション対策を有効にする（=, +, -, @ 等で始まる値を安全にエスケープ）</span>
+        </label>
+        <label class="check-label">
+          <input type="checkbox" id="exp-allow-negative">
+          <span data-i18n="expAllowNegative">純粋な負の数値（例: -123.45）はエスケープ対象外にする</span>
+        </label>
+      </div>
+
+      <div class="export-actions">
+        <button type="button" id="btn-export-download" class="btn btn-green" disabled data-i18n="btnExportDownload">ファイルをダウンロード</button>
+        <button type="button" id="btn-copy-clipboard" class="btn btn-primary" disabled data-i18n="btnCopyClipboard">クリップボードにコピー (TSV)</button>
+        <button type="button" id="btn-export-report" class="btn" disabled data-i18n="btnExportReport">クレンジング結果レポート出力 (.md)</button>
+      </div>
+      <div id="export-status" class="import-status-bar hidden" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Modal: Paste from Excel / Sheets -->
+  <div id="modal-paste" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-paste-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modal-paste-title" data-i18n="pasteModalTitle">Excel / Googleスプレッドシートから直接貼り付け</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-paste" data-i18n="btnClose">閉じる</button>
+      </div>
+      <div class="modal-body">
+        <textarea id="paste-textarea" rows="10" style="width:100%;" data-i18n-ph="pastePlaceholder"></textarea>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="modal-paste" data-i18n="btnCancel">キャンセル</button>
+        <button type="button" id="btn-paste-apply" class="btn btn-primary" data-i18n="btnApplyPaste">貼り付けたデータを読み込む</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Preview & Large Deletion Confirm -->
+  <div id="modal-preview" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-preview-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modal-preview-title" data-i18n="previewTitle">処理の事前確認（プレビュー）</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-preview" data-i18n="btnClose">閉じる</button>
+      </div>
+      <div class="modal-body">
+        <div id="preview-warn" class="notice-box notice-warn hidden"></div>
+        <div id="preview-summary" class="import-status-bar" style="margin-top:0;margin-bottom:0.75rem;"></div>
+        <div id="preview-body"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="modal-preview" data-i18n="btnCancel">キャンセル</button>
+        <button type="button" id="btn-preview-confirm" class="btn btn-green" data-i18n="btnConfirmApply">この内容で実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Preset Column Mapping -->
+  <div id="modal-preset-map" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-preset-map-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modal-preset-map-title" data-i18n="presetModalTitle">プリセット実行前の対象列確認</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-preset-map" data-i18n="btnClose">閉じる</button>
+      </div>
+      <div class="modal-body">
+        <p id="preset-map-desc" style="margin-top:0;" data-i18n="presetModalDesc"></p>
+        <div id="preset-map-body"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="modal-preset-map" data-i18n="btnCancel">キャンセル</button>
+        <button type="button" id="btn-preset-map-confirm" class="btn btn-green" data-i18n="btnConfirmApply">この内容で実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Before/After Comparison -->
+  <div id="modal-compare" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-compare-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modal-compare-title" data-i18n="compareTitle">処理前後の比較（元データ vs 現在）</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-compare" data-i18n="btnClose">閉じる</button>
+      </div>
+      <div class="modal-body">
+        <div id="compare-summary" class="import-status-bar" style="margin-top:0;margin-bottom:0.75rem;"></div>
+        <div id="compare-body"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="modal-compare" data-i18n="btnClose">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Direct Cell Edit -->
+  <div id="modal-cell-edit" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-cell-edit-title">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-head">
+        <h2 id="modal-cell-edit-title" data-i18n="cellEditTitle">セルの直接編集</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-cell-edit" data-i18n="btnClose">閉じる</button>
+      </div>
+      <div class="modal-body">
+        <div id="cell-edit-meta" style="font-size:0.83rem;color:var(--text-muted);margin-bottom:0.6rem;"></div>
+        <div class="field-group" style="margin-bottom:0.75rem;">
+          <label data-i18n="cellEditOriginal">元の値</label>
+          <div id="cell-edit-orig" style="padding:0.45rem 0.6rem;background:var(--bg-subtle);border:1px solid var(--border);border-radius:var(--radius-sm);white-space:pre-wrap;"></div>
+        </div>
+        <div class="field-group">
+          <label for="cell-edit-input" data-i18n="cellEditNew">新しい値</label>
+          <textarea id="cell-edit-input" rows="4" style="width:100%;"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="modal-cell-edit" data-i18n="btnCancel">キャンセル</button>
+        <button type="button" id="btn-cell-edit-save" class="btn btn-primary" data-i18n="btnSaveCell">変更を保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Help & Notices -->
+  <div id="modal-help" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-help-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modal-help-title" data-i18n="helpTitle">SheetClean 使い方・セキュリティと注意事項</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-help" data-i18n="btnClose">閉じる</button>
+      </div>
+      <div class="modal-body" id="help-modal-content"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="modal-help" data-i18n="btnClose">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress Overlay -->
+  <div id="progress-overlay" class="progress-overlay hidden" role="status" aria-live="polite">
+    <div class="progress-card">
+      <div id="progress-text" style="font-weight:700;" data-i18n="progressWorking">処理を実行中...</div>
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      <button type="button" id="btn-progress-cancel" class="btn btn-danger btn-sm" data-i18n="progressCancel">処理をキャンセル</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-msg" class="toast-msg hidden" role="status" aria-live="polite"></div>
+
+  <!-- Local Bundled Scripts (Zero CDN, Works Offline & Under file://) -->
+  <script src="lib/encoding.js"></script>
+  <script src="lib/csv-parser.js"></script>
+  <script src="lib/xlsx-codec.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/worker-bridge.js"></script>
+  <script src="js/presets.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/exporter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

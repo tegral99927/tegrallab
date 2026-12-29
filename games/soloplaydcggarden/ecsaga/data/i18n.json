@@ -1,0 +1,590 @@
+{
+  "ja": {
+    "gameTitle": "EC SAGA",
+    "gameSubtitle": "サイバーパンク EC経営ローグライク・デッキ構築DCG",
+    "backToGarden": "← Gardenトップへ",
+    "nav": {
+      "newGame": "新規ゲーム",
+      "resume": "ゲーム再開",
+      "howto": "遊び方",
+      "cardDex": "カード図鑑",
+      "productDex": "商品図鑑",
+      "stats": "プレイ統計",
+      "settings": "設定",
+      "saveExit": "保存して終了",
+      "deck": "デッキ確認",
+      "history": "経営履歴",
+      "chart": "売上グラフ",
+      "exitBtn": "事業売却 (EXIT)"
+    },
+    "title": {
+      "tagline": "巨大企業が支配するネオン都市で、独立系ECショップを年商10億円またはEXIT3億円へ導け。",
+      "startRandom": "新規ゲーム開始（事業モデルランダム）",
+      "startTutorial": "チュートリアル付きで開始",
+      "resumeBtn": "前回の続きから再開",
+      "seedLabel": "乱数シード（任意・空欄でランダム）",
+      "seedPlaceholder": "例: CYBER-2099",
+      "noSave": "保存データなし",
+      "modelInfoTitle": "事業モデル（開始時にランダム決定）",
+      "modelRdTitle": "商品開発型 (R&D)",
+      "modelRdDesc": "自社商品を開発して販売。開発費と期間が必要だが高利益率・高ブランド。生産コストは販売数に応じて発生。",
+      "modelWhTitle": "仕入れ販売型 (WHOLESALE)",
+      "modelWhDesc": "卸売から仕入れて即販売。立ち上がりが速く薄利多売に強いが、在庫リスクと価格競争の影響を受ける。"
+    },
+    "models": {
+      "rd": "商品開発型",
+      "wholesale": "仕入れ販売型"
+    },
+    "phases": {
+      "event": "フェーズ1：市場イベント",
+      "draw": "フェーズ2：ドロー",
+      "decision": "フェーズ3：経営判断",
+      "sales": "フェーズ4：販売処理",
+      "settlement": "フェーズ5：月次決算",
+      "crisis": "緊急資金繰り対応",
+      "reward": "フェーズ6：カード獲得",
+      "victory": "クリア達成！",
+      "gameover": "ゲームオーバー"
+    },
+    "hud": {
+      "date": "年月",
+      "year": "年",
+      "month": "月",
+      "turn": "ターン",
+      "cash": "現金残高",
+      "rolling12": "直近12か月売上",
+      "ev": "企業価値 (EV)",
+      "exitNet": "想定EXIT純利益",
+      "ap": "行動力 (AP)",
+      "brand": "ブランド力",
+      "customers": "顧客基盤",
+      "ops": "運営能力",
+      "debt": "負債残高",
+      "insight": "市場インサイト",
+      "monthlyRev": "前月売上",
+      "monthlyProfit": "前月利益",
+      "cumRev": "累計売上",
+      "ceoGoal": "経営者ルート (年商10億円)",
+      "exitGoal": "EXITルート (売却純利益3億円)",
+      "endless": "エンドレスモード"
+    },
+    "board": {
+      "marketEvent": "今月の市場イベント",
+      "products": "商品管理エリア",
+      "devQueue": "開発中プロジェクト",
+      "protocols": "運営中のプロトコル",
+      "metrics": "経営指標・今月予測",
+      "forecastRev": "予想月間売上",
+      "forecastProfit": "予想月間利益",
+      "forecastUnits": "予想販売数 / 処理上限",
+      "forecastFixed": "予想固定費・維持費",
+      "forecastLogistics": "予想物流・保管費",
+      "forecastInterest": "予想支払利息",
+      "hand": "手札",
+      "drawPile": "山札",
+      "discardPile": "捨て札",
+      "exhaustPile": "除外",
+      "endTurn": "販売・月次決算へ進む",
+      "spotAction": "緊急スポット調達 / 試作 (1AP)",
+      "emergencyPanel": "救済・財務アクション",
+      "emergencyLoan": "緊急融資を受ける",
+      "emergencyLiquidate": "在庫・資産を緊急処分",
+      "emergencyDownsize": "事業縮小（固定費削減）",
+      "selectCardHint": "カードを選択すると詳細・コスト・使用条件を確認できます。",
+      "playCard": "このカードを使用",
+      "cannotPlay": "使用不可",
+      "noProducts": "現在販売可能な商品がありません。仕入れ・開発または緊急スポット調達を実行してください。",
+      "noProtocols": "稼働中のプロトコルはありません。",
+      "priceAdjust": "価格調整",
+      "stock": "在庫",
+      "onDemand": "受注生産",
+      "lifespan": "残寿命",
+      "monthsUnit": "か月",
+      "margin": "粗利率",
+      "estDemand": "予想需要",
+      "retireProtocol": "停止",
+      "removeProduct": "終売"
+    },
+    "cardTypes": {
+      "operation": "オペレーション",
+      "protocol": "プロトコル",
+      "trouble": "トラブル"
+    },
+    "categories": {
+      "rd": "商品開発",
+      "procurement": "仕入れ",
+      "marketing": "マーケティング",
+      "sales": "販売",
+      "research": "市場調査",
+      "finance": "財務",
+      "operations": "業務管理",
+      "special": "特殊",
+      "protocol": "プロトコル",
+      "trouble": "トラブル",
+      "optics_neuro": "光学・神経",
+      "home_ai": "ホームAI",
+      "cyber_gear": "サイバーギア",
+      "mobility_energy": "モビリティ・電力"
+    },
+    "rarities": {
+      "common": "Common",
+      "uncommon": "Uncommon",
+      "rare": "Rare"
+    },
+    "reasons": {
+      "wrong_phase": "現在は経営判断フェーズではありません",
+      "not_enough_ap": "APが不足しています",
+      "not_enough_cash": "現金が不足しています",
+      "once_per_turn": "このカードは1ターンに1回までです",
+      "wrong_model": "現在の事業モデルでは使用できません",
+      "max_protocols": "プロトコル稼働枠が上限に達しています",
+      "protocol_stack_limit": "このプロトコルは重複上限に達しています",
+      "no_active_product": "対象となる販売中商品がありません",
+      "product_slots_full": "商品管理枠が上限です（既存商品の補充・改良のみ可）",
+      "credit_limit": "融資上限に達しています",
+      "turn_play_cap": "1ターンのカード使用上限に達しました",
+      "no_target_card": "対象となる不要カードがありません",
+      "no_debt_and_empty": "返済対象がありません"
+    },
+    "reward": {
+      "title": "フェーズ6：カード獲得",
+      "subtitle": "経営デッキに追加するカードを1枚選択してください（スキップでデッキ圧縮を維持できます）。",
+      "pick": "デッキに追加",
+      "skip": "獲得をスキップして翌月へ"
+    },
+    "settlement": {
+      "title": "月次決算レポート",
+      "revenue": "月間売上",
+      "cogs": "売上原価 (COGS)",
+      "logistics": "物流・保管費",
+      "opex": "販管・カード・開発費",
+      "fixed": "固定費・プロトコル維持費",
+      "interest": "支払利息",
+      "returns": "返品・トラブル損失",
+      "writeoff": "在庫廃棄損",
+      "profit": "月間純利益",
+      "cashEnd": "月末現金残高",
+      "unitsSold": "販売個数",
+      "proceed": "カード獲得フェーズへ"
+    },
+    "crisis": {
+      "title": "資金ショート危機！緊急救済措置",
+      "desc": "月次決算の結果、現金残高がマイナスになりました。融資・資産処分・事業縮小によってプラスへ回復できれば経営を継続できます。",
+      "deficit": "現在の不足額",
+      "acceptBankruptcy": "再起不能を受け入れる（ゲームオーバー）"
+    },
+    "exitModal": {
+      "title": "事業売却 (EXIT) 評価レポート",
+      "operatingVal": "事業収益価値（利益・売上・成長性）",
+      "brandCustomerVal": "無形資産（ブランド・顧客・IP）",
+      "inventoryVal": "棚卸資産評価（原価70%）",
+      "evTotal": "企業価値 (EV)",
+      "cashAdd": "売却方式（キャッシュフリー）",
+      "debtDeduct": "負債一括返済（早期手数料5%含）",
+      "feeDeduct": "売却アドバイザリー手数料 (4%)",
+      "netProceeds": "想定EXIT純利益",
+      "target": "EXITクリア目標：3億円以上",
+      "execute": "事業売却を実行してEXITクリア！",
+      "notReady": "目標の3億円に未達のため、まだEXITクリア条件を満たしていません。",
+      "close": "閉じる"
+    },
+    "result": {
+      "victoryCeo": "経営者ルート達成！",
+      "victoryExit": "EXITルート達成！",
+      "gameoverTitle": "経営破綻 — GAME OVER",
+      "gameoverBankruptcy": "支払い義務を履行できず、利用可能な融資・資産処分手段も尽きました。",
+      "gameoverCollapse": "販売可能な商品も新規仕入れ・開発の手段も失われました。",
+      "continueEndless": "エンドレスモードで続ける",
+      "backTitle": "タイトルへ戻る",
+      "newRun": "新しい経営を始める",
+      "firstClearSaved": "初回クリア記録をプレイ統計に保存しました。"
+    },
+    "settings": {
+      "title": "設定",
+      "language": "表示言語 / Language",
+      "confirmExit": "セーブデータの管理",
+      "clearSave": "途中セーブを削除",
+      "clearStats": "プレイ統計をリセット",
+      "confirmClear": "本当に削除しますか？"
+    },
+    "stats": {
+      "title": "プレイ統計・履歴",
+      "totalRuns": "総プレイ回数",
+      "clears": "クリア回数",
+      "winRate": "勝率",
+      "ceoClears": "経営者ルート",
+      "exitClears": "EXITルート",
+      "bestTurn": "最短クリアターン",
+      "maxRolling12": "最高年商",
+      "maxExit": "最高EXIT純利益",
+      "recentRuns": "最近のプレイ履歴",
+      "noRuns": "まだプレイ履歴がありません。"
+    },
+    "howto": {
+      "title": "遊び方・経営マニュアル",
+      "sections": [
+        {
+          "h": "1. ゲームの目的と2つの勝利ルート",
+          "p": "近未来サイバーパンク都市で独立系ネットショップを経営し、いずれかの勝利条件を達成してください。①経営者ルート：直近12か月間の売上合計が10億円以上。②EXITルート：負債返済後の事業売却純利益3億円以上（任意実行）。"
+        },
+        {
+          "h": "2. 2つの事業モデル",
+          "p": "開始時に「商品開発型（高利益率・開発期間あり・受注生産）」または「仕入れ販売型（即販売可・在庫リスクと薄利多売向き）」がランダムに決定されます。"
+        },
+        {
+          "h": "3. 1ターン（1か月）の流れ",
+          "p": "①市場イベント → ②カード5枚ドロー＆AP3獲得 → ③経営判断（カード使用・価格調整・EXIT検討） → ④自動販売処理 → ⑤月次決算（固定費・物流費・利息精算） → ⑥報酬カード3択（スキップ可）。"
+        },
+        {
+          "h": "4. 現金・売上・利益と資金繰り",
+          "p": "黒字でも仕入れや開発への先行投資で現金が不足すると資金ショートします。一時的な赤字や手札事故では即ゲームオーバーにならず、緊急融資・在庫処分・固定費削減・緊急スポット調達で再起できます。"
+        },
+        {
+          "h": "5. デッキ構築とトラブル対策",
+          "p": "永続効果の「プロトコル」で自動化・効率化を進めつつ、業務負荷やイベントで混入する「トラブルカード」はサポートやリストラクチャリングで除去しましょう。不要カードを省くデッキ圧縮も強力です。"
+        }
+      ]
+    },
+    "tutorial": {
+      "skip": "チュートリアルをスキップ",
+      "next": "次へ",
+      "finish": "チュートリアル完了",
+      "steps": [
+        {
+          "title": "ようこそ EC Saga へ（事業モデル）",
+          "body": "あなたは近未来都市の独立系EC経営者です。今回の事業モデルは画面上部に表示されています。「商品開発型」は高利益な自社商品を開発し、「仕入れ販売型」は卸売から即座に在庫を仕入れて売ります。"
+        },
+        {
+          "title": "市場イベントを確認しよう",
+          "body": "毎ターン最初に「市場イベント」が発生します。選択型イベントの場合は、メリットとデメリットを見比べて方針を選んでください。"
+        },
+        {
+          "title": "APと現金の違い",
+          "body": "カードを使うには「AP（行動力・毎ターン3回復）」と「現金」が必要です。APは毎ターン回復しますが、現金は売上や融資で増やさないと尽きてしまいます。"
+        },
+        {
+          "title": "手札のカードを使ってみよう",
+          "body": "下部の手札からカードをクリックすると詳細が見えます。まずは商品を増やすカード（基礎商品開発／基礎仕入れ）や、需要を上げるマーケティングカードを使ってみましょう！"
+        },
+        {
+          "title": "商品管理と価格調整",
+          "body": "中央の「商品管理エリア」で商品の価格を調整できます。値上げすると利益率が上がり需要が減り、値下げすると薄利多売になります。運営能力（処理上限）を超えた需要は売り逃すので注意！"
+        },
+        {
+          "title": "販売・決算と資金ショート回避",
+          "body": "「販売・月次決算へ進む」を押すと商品が売れ、固定費や物流費が精算されます。現金がマイナスになっても、緊急融資・在庫処分・固定費削減で再起可能です。"
+        },
+        {
+          "title": "デッキ構築・企業価値・勝利条件",
+          "body": "決算後は3枚から1枚カードを獲得（スキップ可）できます。直近12か月売上10億円（経営者ルート）、または企業価値を育てて売却純利益3億円（EXITルート）を目指しましょう！"
+        }
+      ]
+    },
+    "common": {
+      "close": "閉じる",
+      "all": "すべて",
+      "filter": "絞り込み",
+      "seed": "シード",
+      "ok": "OK",
+      "cancel": "キャンセル",
+      "saved": "進行状況を保存しました",
+      "copied": "コピーしました",
+      "chooseTarget": "対象カードを選択",
+      "removeFromDeck": "永久削除する"
+    }
+  },
+  "en": {
+    "gameTitle": "EC SAGA",
+    "gameSubtitle": "Cyberpunk E-Commerce Roguelike Deckbuilder",
+    "backToGarden": "← Back to Garden",
+    "nav": {
+      "newGame": "New Game",
+      "resume": "Resume",
+      "howto": "How to Play",
+      "cardDex": "Card Codex",
+      "productDex": "Product Codex",
+      "stats": "Statistics",
+      "settings": "Settings",
+      "saveExit": "Save & Exit",
+      "deck": "Deck",
+      "history": "History",
+      "chart": "Revenue Chart",
+      "exitBtn": "EXIT Valuation"
+    },
+    "title": {
+      "tagline": "Build an independent cyberpunk online store to ¥1.0B rolling revenue or a ¥300M net EXIT.",
+      "startRandom": "Start New Run (Random Business Model)",
+      "startTutorial": "Start with Interactive Tutorial",
+      "resumeBtn": "Resume Saved Run",
+      "seedLabel": "RNG Seed (Optional)",
+      "seedPlaceholder": "e.g. CYBER-2099",
+      "noSave": "No saved game",
+      "modelInfoTitle": "Business Models (Assigned Randomly at Start)",
+      "modelRdTitle": "R&D / Proprietary Brand",
+      "modelRdDesc": "Develop original products. Requires R&D cost & lead time, rewarded with high margins, brand moat, and on-demand production.",
+      "modelWhTitle": "Wholesale / Retail",
+      "modelWhDesc": "Source inventory from wholesalers and sell immediately. Fast ramp and volume power, exposed to stock risk & price wars."
+    },
+    "models": {
+      "rd": "R&D Proprietary",
+      "wholesale": "Wholesale Retail"
+    },
+    "phases": {
+      "event": "Phase 1: Market Event",
+      "draw": "Phase 2: Draw",
+      "decision": "Phase 3: Executive Decision",
+      "sales": "Phase 4: Sales",
+      "settlement": "Phase 5: Monthly Settlement",
+      "crisis": "Liquidity Crisis Recovery",
+      "reward": "Phase 6: Card Acquisition",
+      "victory": "VICTORY!",
+      "gameover": "GAME OVER"
+    },
+    "hud": {
+      "date": "Date",
+      "year": "Y",
+      "month": "M",
+      "turn": "Turn",
+      "cash": "Cash",
+      "rolling12": "Rolling 12M Rev",
+      "ev": "Enterprise Value",
+      "exitNet": "Est. Net EXIT",
+      "ap": "Action Points",
+      "brand": "Brand Power",
+      "customers": "Customers",
+      "ops": "Ops Capacity",
+      "debt": "Debt",
+      "insight": "Market Insight",
+      "monthlyRev": "Last Revenue",
+      "monthlyProfit": "Last Profit",
+      "cumRev": "Total Revenue",
+      "ceoGoal": "CEO Route (¥1.0B / 12M)",
+      "exitGoal": "EXIT Route (¥300M Net)",
+      "endless": "ENDLESS MODE"
+    },
+    "board": {
+      "marketEvent": "Current Market Event",
+      "products": "Product Portfolio",
+      "devQueue": "R&D Pipeline",
+      "protocols": "Active Protocols",
+      "metrics": "Metrics & Monthly Forecast",
+      "forecastRev": "Est. Monthly Revenue",
+      "forecastProfit": "Est. Monthly Profit",
+      "forecastUnits": "Est. Units / Ops Cap",
+      "forecastFixed": "Est. Fixed & Maint",
+      "forecastLogistics": "Est. Logistics & Storage",
+      "forecastInterest": "Est. Debt Interest",
+      "hand": "Hand",
+      "drawPile": "Draw Pile",
+      "discardPile": "Discard",
+      "exhaustPile": "Exhausted",
+      "endTurn": "Run Sales & Settlement",
+      "spotAction": "Emergency Spot Supply / Mini-Proto (1AP)",
+      "emergencyPanel": "Emergency & Finance Actions",
+      "emergencyLoan": "Take Emergency Credit",
+      "emergencyLiquidate": "Liquidate Stock / Assets",
+      "emergencyDownsize": "Downsize Operations",
+      "selectCardHint": "Select a card to inspect its effect, costs, and play conditions.",
+      "playCard": "Play Card",
+      "cannotPlay": "Unavailable",
+      "noProducts": "No sellable products! Procure/develop a product or use Emergency Spot Supply.",
+      "noProtocols": "No active protocols installed.",
+      "priceAdjust": "Pricing",
+      "stock": "Stock",
+      "onDemand": "On-Demand",
+      "lifespan": "Lifespan",
+      "monthsUnit": "mo",
+      "margin": "Margin",
+      "estDemand": "Est. Demand",
+      "retireProtocol": "Retire",
+      "removeProduct": "Discontinue"
+    },
+    "cardTypes": {
+      "operation": "Operation",
+      "protocol": "Protocol",
+      "trouble": "Trouble"
+    },
+    "categories": {
+      "rd": "R&D",
+      "procurement": "Procurement",
+      "marketing": "Marketing",
+      "sales": "Sales",
+      "research": "Research",
+      "finance": "Finance",
+      "operations": "Operations",
+      "special": "Special",
+      "protocol": "Protocol",
+      "trouble": "Trouble",
+      "optics_neuro": "Optics & Neuro",
+      "home_ai": "Home AI",
+      "cyber_gear": "Cyber Gear",
+      "mobility_energy": "Mobility & Energy"
+    },
+    "rarities": {
+      "common": "Common",
+      "uncommon": "Uncommon",
+      "rare": "Rare"
+    },
+    "reasons": {
+      "wrong_phase": "Only playable during Decision phase",
+      "not_enough_ap": "Not enough AP",
+      "not_enough_cash": "Insufficient Cash",
+      "once_per_turn": "Limit once per turn",
+      "wrong_model": "Incompatible with current business model",
+      "max_protocols": "Active Protocol slots full",
+      "protocol_stack_limit": "Protocol stack limit reached",
+      "no_active_product": "Requires at least one active product",
+      "product_slots_full": "Product portfolio slots full",
+      "credit_limit": "Credit limit reached",
+      "turn_play_cap": "Turn card play limit reached",
+      "no_target_card": "No eligible card to remove",
+      "no_debt_and_empty": "Nothing to repay"
+    },
+    "reward": {
+      "title": "Phase 6: Card Acquisition",
+      "subtitle": "Choose 1 card to add to your executive deck, or skip to keep your deck lean.",
+      "pick": "Add to Deck",
+      "skip": "Skip & Next Month"
+    },
+    "settlement": {
+      "title": "Monthly Settlement Report",
+      "revenue": "Monthly Revenue",
+      "cogs": "Cost of Goods Sold",
+      "logistics": "Logistics & Storage",
+      "opex": "OpEx / Cards / R&D",
+      "fixed": "Fixed & Protocol Maint",
+      "interest": "Debt Interest",
+      "returns": "Returns & Trouble Loss",
+      "writeoff": "Inventory Write-off",
+      "profit": "Net Monthly Profit",
+      "cashEnd": "Ending Cash",
+      "unitsSold": "Units Sold",
+      "proceed": "Proceed to Card Draft"
+    },
+    "crisis": {
+      "title": "Liquidity Crisis! Emergency Recovery",
+      "desc": "Ending cash dropped below zero. Raise emergency credit, liquidate assets, or downsize to return to positive cash and survive.",
+      "deficit": "Current Deficit",
+      "acceptBankruptcy": "Declare Bankruptcy (Game Over)"
+    },
+    "exitModal": {
+      "title": "Business Sale (EXIT) Valuation",
+      "operatingVal": "Operating Business Value (Profit / Rev / Growth)",
+      "brandCustomerVal": "Intangibles (Brand, Customers, IP)",
+      "inventoryVal": "Inventory Book Value (70% Cost)",
+      "evTotal": "Enterprise Value (EV)",
+      "cashAdd": "Plus Cash on Hand",
+      "debtDeduct": "Less Debt Payoff (incl. 5% early fee)",
+      "feeDeduct": "Less Advisory Fee (4%)",
+      "netProceeds": "Estimated Net EXIT Proceeds",
+      "target": "EXIT Victory Target: ¥300M+",
+      "execute": "Execute Sale & Win EXIT Route!",
+      "notReady": "Net EXIT proceeds must reach ¥300M to trigger EXIT victory.",
+      "close": "Close"
+    },
+    "result": {
+      "victoryCeo": "CEO ROUTE VICTORY!",
+      "victoryExit": "EXIT ROUTE VICTORY!",
+      "gameoverTitle": "INSOLVENCY — GAME OVER",
+      "gameoverBankruptcy": "Unable to meet payment obligations with all rescue and credit options exhausted.",
+      "gameoverCollapse": "No sellable products left and no viable means to restock or develop.",
+      "continueEndless": "Continue in Endless Mode",
+      "backTitle": "Back to Title",
+      "newRun": "Start New Run",
+      "firstClearSaved": "Official first-clear record saved to statistics."
+    },
+    "settings": {
+      "title": "Settings",
+      "language": "Language / 表示言語",
+      "confirmExit": "Save Data Management",
+      "clearSave": "Delete Saved Run",
+      "clearStats": "Reset Play Statistics",
+      "confirmClear": "Are you sure you want to delete this data?"
+    },
+    "stats": {
+      "title": "Play Statistics & History",
+      "totalRuns": "Total Runs",
+      "clears": "Clears",
+      "winRate": "Win Rate",
+      "ceoClears": "CEO Route",
+      "exitClears": "EXIT Route",
+      "bestTurn": "Fastest Clear",
+      "maxRolling12": "Peak 12M Rev",
+      "maxExit": "Peak Net EXIT",
+      "recentRuns": "Recent Runs",
+      "noRuns": "No completed runs recorded yet."
+    },
+    "howto": {
+      "title": "How to Play — Executive Manual",
+      "sections": [
+        {
+          "h": "1. Objective & Two Victory Routes",
+          "p": "Grow an independent cyberpunk e-commerce shop to achieve either: (1) CEO Route — Rolling 12-month revenue of ¥1.0B+, or (2) EXIT Route — Voluntarily sell your company for ¥300M+ net proceeds after paying off debt."
+        },
+        {
+          "h": "2. Two Business Models",
+          "p": "At run start you are randomly assigned either R&D Proprietary (develop original high-margin products with lead time & on-demand production) or Wholesale Retail (buy inventory for immediate sale, balancing stock risk and margin)."
+        },
+        {
+          "h": "3. Monthly Turn Flow",
+          "p": "1. Market Event -> 2. Draw 5 Cards & Gain 3 AP -> 3. Executive Decisions (play cards, adjust prices, check EXIT) -> 4. Automated Sales -> 5. Monthly Settlement -> 6. Draft 1 of 3 Cards (or Skip)."
+        },
+        {
+          "h": "4. Cash vs. Profit & Survival",
+          "p": "A profitable company can still suffer a cash crunch if over-investing in stock or R&D. Temporary losses won't instantly end your run — use Emergency Credit, Asset Liquidation, Downsizing, or Spot Supply to recover."
+        },
+        {
+          "h": "5. Deckbuilding & Trouble Control",
+          "p": "Install permanent Protocols to automate scaling, remove Trouble cards via Support or Restructuring, and skip unnecessary draft cards to keep your deck sharp."
+        }
+      ]
+    },
+    "tutorial": {
+      "skip": "Skip Tutorial",
+      "next": "Next",
+      "finish": "Finish Tutorial",
+      "steps": [
+        {
+          "title": "Welcome to EC Saga (Business Model)",
+          "body": "You are an independent cyberpunk e-commerce founder. Check the top bar for your assigned model: R&D develops high-margin original tech, while Wholesale sources inventory for fast turnover."
+        },
+        {
+          "title": "Read the Market Event",
+          "body": "Every month opens with a Market Event. When a Choice Event appears, weigh the trade-offs carefully before picking a side."
+        },
+        {
+          "title": "AP vs. Cash",
+          "body": "Cards cost AP (Action Points, refilling to 3 every month) and Cash. AP refreshes automatically, but Cash must be managed across supply, marketing, and monthly fixed costs."
+        },
+        {
+          "title": "Play Cards from Your Hand",
+          "body": "Click any card in your hand below to inspect its effect and cost. Try playing a Supply/R&D card or a Marketing card right now!"
+        },
+        {
+          "title": "Product Portfolio & Pricing",
+          "body": "Use the center Product Portfolio to adjust prices (-20% to +35%). Higher prices raise margin but reduce demand; lower prices boost volume. Watch your Ops Capacity cap!"
+        },
+        {
+          "title": "Sales, Settlement & Crisis Rescue",
+          "body": "Click 'Run Sales & Settlement' when ready. Even if Cash turns negative after fixed costs, you can use Emergency Credit, Liquidation, or Downsizing to survive."
+        },
+        {
+          "title": "Deckbuilding, Valuation & Victory",
+          "body": "After settlement, pick 1 of 3 cards (or skip to compress your deck). Aim for ¥1.0B rolling 12M revenue (CEO Route) or ¥300M net EXIT proceeds!"
+        }
+      ]
+    },
+    "common": {
+      "close": "Close",
+      "all": "All",
+      "filter": "Filter",
+      "seed": "Seed",
+      "ok": "OK",
+      "cancel": "Cancel",
+      "saved": "Game saved",
+      "copied": "Copied",
+      "chooseTarget": "Choose a card to remove",
+      "removeFromDeck": "Remove Permanently"
+    }
+  }
+}

@@ -1,0 +1,926 @@
+{
+  "starterDecks": {
+    "rd": [
+      "basic_rd", "basic_rd", "basic_rd", "basic_rd",
+      "basic_marketing", "basic_marketing",
+      "market_research", "market_research",
+      "cost_reduction",
+      "customer_support"
+    ],
+    "wholesale": [
+      "basic_procurement", "basic_procurement", "basic_procurement", "basic_procurement",
+      "basic_marketing", "basic_marketing",
+      "market_research", "market_research",
+      "cost_reduction",
+      "customer_support"
+    ]
+  },
+  "cards": [
+    {
+      "id": "basic_rd",
+      "type": "operation",
+      "category": "rd",
+      "rarity": "common",
+      "modelScope": "rd",
+      "apCost": 1,
+      "cashCost": 0,
+      "dynamicCashTag": "rd_project",
+      "effectType": "rd_develop",
+      "params": { "tierMax": 2, "costMult": 1.0, "turnsDelta": 0, "qualityBonus": 0 },
+      "name": { "ja": "基礎商品開発", "en": "Basic Product R&D" },
+      "desc": {
+        "ja": "新商品の開発を開始（進行中プロジェクトがある場合は開発を1か月短縮し品質+8%）。開発費は商品ティアに応じる。",
+        "en": "Start a new product R&D project (or advance an active project by 1 month with +8% quality). Cash cost scales with tier."
+      }
+    },
+    {
+      "id": "prototype_dev",
+      "type": "operation",
+      "category": "rd",
+      "rarity": "common",
+      "modelScope": "rd",
+      "apCost": 1,
+      "cashCost": 0,
+      "dynamicCashTag": "rd_proto",
+      "effectType": "rd_prototype",
+      "params": { "costMult": 0.65, "lifespanPenalty": 2, "brandGain": 2 },
+      "name": { "ja": "プロトタイプ開発", "en": "Prototype Development" },
+      "desc": {
+        "ja": "開発費35%割引で1か月完成の試作商品を開発（寿命-2か月）。ブランド力+2。",
+        "en": "Launch a fast 1-month prototype at 35% lower R&D cost (-2 mo lifespan). +2 Brand."
+      }
+    },
+    {
+      "id": "rapid_prototyping",
+      "type": "operation",
+      "category": "rd",
+      "rarity": "uncommon",
+      "modelScope": "rd",
+      "apCost": 1,
+      "cashCost": 350000,
+      "effectType": "rd_accelerate",
+      "params": { "advanceTurns": 1, "draw": 1, "qualityBonus": 0.1 },
+      "name": { "ja": "高速プロトタイピング", "en": "Rapid Prototyping" },
+      "desc": {
+        "ja": "進行中の全開発プロジェクトを1か月進め、品質+10%。カードを1枚引く。（進行中が無い場合は開発費軽減バフ獲得）",
+        "en": "Advance all R&D projects by 1 month with +10% quality and draw 1 card (or gain -20% next R&D cost if none active)."
+      }
+    },
+    {
+      "id": "nextgen_rd",
+      "type": "operation",
+      "category": "rd",
+      "rarity": "rare",
+      "modelScope": "rd",
+      "apCost": 2,
+      "cashCost": 0,
+      "dynamicCashTag": "rd_nextgen",
+      "effectType": "rd_nextgen",
+      "params": { "costMult": 1.1, "qualityBonus": 0.28, "brandGain": 6 },
+      "name": { "ja": "次世代商品開発", "en": "Next-Gen Product R&D" },
+      "desc": {
+        "ja": "高単価ティア2〜3のフラッグシップ商品を開発（品質+28%、寿命+2か月）。ブランド力+6。",
+        "en": "Develop a flagship Tier 2-3 product (+28% quality, +2 mo lifespan). +6 Brand."
+      }
+    },
+    {
+      "id": "product_iteration",
+      "type": "operation",
+      "category": "rd",
+      "rarity": "uncommon",
+      "modelScope": "rd",
+      "apCost": 1,
+      "cashCost": 450000,
+      "effectType": "rd_iterate",
+      "params": { "demandBoost": 0.24, "lifespanAdd": 3, "brandGain": 2 },
+      "name": { "ja": "プロダクト改良", "en": "Product Iteration" },
+      "desc": {
+        "ja": "販売中の主力自社商品を改良：基本需要+24%、寿命+3か月、ブランド力+2。",
+        "en": "Upgrade your lead proprietary product: +24% demand, +3 mo lifespan, +2 Brand."
+      }
+    },
+    {
+      "id": "open_innovation",
+      "type": "operation",
+      "category": "rd",
+      "rarity": "rare",
+      "modelScope": "rd",
+      "apCost": 1,
+      "cashCost": 500000,
+      "effectType": "rd_open_innovation",
+      "params": { "troubleId": "tech_debt", "qualityBonus": 0.18 },
+      "name": { "ja": "オープンイノベーション", "en": "Open Innovation" },
+      "desc": {
+        "ja": "進行中の開発を即時完了（無い場合は新商品を即時リリース）。品質+18%。捨て札に「技術的負債」1枚を追加。",
+        "en": "Instantly complete an R&D project (or launch a new product immediately) with +18% quality. Adds 1 Tech Debt to discard."
+      }
+    },
+    {
+      "id": "basic_procurement",
+      "type": "operation",
+      "category": "procurement",
+      "rarity": "common",
+      "modelScope": "wholesale",
+      "apCost": 1,
+      "cashCost": 0,
+      "dynamicCashTag": "wholesale_std",
+      "effectType": "wholesale_buy",
+      "params": { "batchMult": 1.0, "costMult": 1.0, "tierMax": 2 },
+      "name": { "ja": "基礎仕入れ", "en": "Basic Procurement" },
+      "desc": {
+        "ja": "販売中商品の在庫を補充、または新商品を1枠仕入れて即販売可能にする。",
+        "en": "Restock an active product or procure a new catalog product ready to sell immediately."
+      }
+    },
+    {
+      "id": "bulk_order",
+      "type": "operation",
+      "category": "procurement",
+      "rarity": "common",
+      "modelScope": "wholesale",
+      "apCost": 1,
+      "cashCost": 0,
+      "dynamicCashTag": "wholesale_bulk",
+      "effectType": "wholesale_buy",
+      "params": { "batchMult": 1.65, "costMult": 0.82, "tierMax": 3 },
+      "name": { "ja": "バルクオーダー", "en": "Bulk Order" },
+      "desc": {
+        "ja": "通常より1.65倍の数量を仕入れ単価18%割引で一括発注。薄利多売・規模拡大に最適。",
+        "en": "Order 1.65x batch volume at an 18% unit cost discount. Ideal for scale and volume plays."
+      }
+    },
+    {
+      "id": "underground_wholesale",
+      "type": "operation",
+      "category": "procurement",
+      "rarity": "uncommon",
+      "modelScope": "wholesale",
+      "apCost": 1,
+      "cashCost": 0,
+      "dynamicCashTag": "wholesale_ug",
+      "effectType": "wholesale_underground",
+      "params": { "batchMult": 1.35, "costMult": 0.68, "troubleId": "return_handling" },
+      "name": { "ja": "地下卸売ネットワーク", "en": "Underground Wholesale Net" },
+      "desc": {
+        "ja": "裏ルートから単価32%割引で1.35倍の在庫を調達。捨て札に「返品対応」1枚を追加。",
+        "en": "Source 1.35x inventory at 32% off via grey-market channels. Adds 1 Return Handling to discard."
+      }
+    },
+    {
+      "id": "prime_supplier",
+      "type": "operation",
+      "category": "procurement",
+      "rarity": "uncommon",
+      "modelScope": "wholesale",
+      "apCost": 1,
+      "cashCost": 0,
+      "dynamicCashTag": "wholesale_prime",
+      "effectType": "wholesale_prime",
+      "params": { "batchMult": 1.15, "costMult": 0.92, "demandBoost": 0.16, "brandGain": 3 },
+      "name": { "ja": "優良サプライヤー", "en": "Prime Supplier" },
+      "desc": {
+        "ja": "高品質ロットを8%割引で仕入れ、対象商品の需要+16%、ブランド力+3、永続仕入れ効率+3%。",
+        "en": "Procure quality stock at 8% off, +16% product demand, +3 Brand, and permanent -3% procurement cost."
+      }
+    },
+    {
+      "id": "just_in_time",
+      "type": "operation",
+      "category": "procurement",
+      "rarity": "rare",
+      "modelScope": "wholesale",
+      "apCost": 1,
+      "cashCost": 0,
+      "dynamicCashTag": "wholesale_jit",
+      "effectType": "wholesale_jit",
+      "params": { "costMult": 0.88, "draw": 1 },
+      "name": { "ja": "ジャストインタイム調達", "en": "Just-In-Time Sourcing" },
+      "desc": {
+        "ja": "販売中の全商品に対し、今月の予測需要に合わせて不足分を12%割引で無駄なく補充。カードを1枚引く。",
+        "en": "Restock every active product precisely to forecasted demand at 12% off. Draw 1 card."
+      }
+    },
+    {
+      "id": "exclusive_lot",
+      "type": "operation",
+      "category": "procurement",
+      "rarity": "rare",
+      "modelScope": "wholesale",
+      "apCost": 2,
+      "cashCost": 0,
+      "dynamicCashTag": "wholesale_excl",
+      "effectType": "wholesale_exclusive",
+      "params": { "batchMult": 1.25, "costMult": 0.86, "brandGain": 5, "qualityBonus": 0.22 },
+      "name": { "ja": "限定ロット買い付け", "en": "Exclusive Lot Buyout" },
+      "desc": {
+        "ja": "高単価ティア2〜3商品を14%割引で独占仕入れ（需要+22%、寿命+2か月）。ブランド力+5。",
+        "en": "Acquire an exclusive Tier 2-3 lot at 14% off (+22% demand, +2 mo lifespan). +5 Brand."
+      }
+    },
+    {
+      "id": "basic_marketing",
+      "type": "operation",
+      "category": "marketing",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 180000,
+      "effectType": "marketing_boost",
+      "params": { "demandPct": 0.22, "brandGain": 2, "customerGain": 35 },
+      "name": { "ja": "基礎マーケティング", "en": "Basic Marketing" },
+      "desc": {
+        "ja": "今月の全商品需要+22%、ブランド力+2、顧客基盤+35。",
+        "en": "+22% demand across all products this month, +2 Brand, +35 Customers."
+      }
+    },
+    {
+      "id": "neon_ads",
+      "type": "operation",
+      "category": "marketing",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 420000,
+      "effectType": "marketing_boost",
+      "params": { "demandPct": 0.44, "brandGain": 3, "customerGain": 75 },
+      "name": { "ja": "ネオン広告", "en": "Neon Billboards" },
+      "desc": {
+        "ja": "都市中心部にホロ広告を展開。今月の需要+44%、ブランド力+3、顧客基盤+75。",
+        "en": "Deploy megacity holo-ads. +44% demand this month, +3 Brand, +75 Customers."
+      }
+    },
+    {
+      "id": "viral_campaign",
+      "type": "operation",
+      "category": "marketing",
+      "rarity": "uncommon",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 520000,
+      "effectType": "marketing_viral",
+      "params": { "demandPct": 0.62, "brandGain": 5, "customerGain": 130, "brandScale": 0.004 },
+      "name": { "ja": "バイラルキャンペーン", "en": "Viral Campaign" },
+      "desc": {
+        "ja": "今月の需要+62%（ブランド力に応じて更に上昇）、ブランド力+5、顧客+130。処理能力不足時はクレーム発生の恐れ。",
+        "en": "+62% demand (scales with Brand), +5 Brand, +130 Customers. May spawn complaints if Ops Capacity overflows."
+      }
+    },
+    {
+      "id": "targeted_ads",
+      "type": "operation",
+      "category": "marketing",
+      "rarity": "uncommon",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 300000,
+      "effectType": "marketing_targeted",
+      "params": { "demandPct": 0.26, "customerGain": 145, "insightBonusCustomers": 90, "brandGain": 2 },
+      "name": { "ja": "ターゲット広告", "en": "Targeted Ads" },
+      "desc": {
+        "ja": "今月の需要+26%、顧客基盤+145、ブランド力+2。市場インサイト保有時はさらに顧客+90・需要+15%。",
+        "en": "+26% demand, +145 Customers, +2 Brand. With Market Insight: extra +90 Customers & +15% demand."
+      }
+    },
+    {
+      "id": "brand_showcase",
+      "type": "operation",
+      "category": "marketing",
+      "rarity": "rare",
+      "modelScope": "both",
+      "apCost": 2,
+      "cashCost": 850000,
+      "effectType": "marketing_showcase",
+      "params": { "brandGain": 9, "demandPct": 0.3, "customerGain": 110, "marginBonus": 0.08 },
+      "name": { "ja": "ブランドショーケース", "en": "Brand Showcase" },
+      "desc": {
+        "ja": "ブランド力+9、今月の需要+30%、利益率+8%、顧客+110。高級路線とEXIT企業価値の大幅向上に有効。",
+        "en": "+9 Brand, +30% demand, +8% margin this month, +110 Customers. Strong for Luxury & EXIT builds."
+      }
+    },
+    {
+      "id": "clearance_sale",
+      "type": "operation",
+      "category": "sales",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 0,
+      "effectType": "sales_clearance",
+      "params": { "demandPct": 0.45, "pricePenalty": -0.14, "purgeOverstock": true },
+      "name": { "ja": "クリアランスセール", "en": "Clearance Sale" },
+      "desc": {
+        "ja": "今月の需要+45%（販売単価-14%）。手札の「過剰在庫」をすべて除外し、滞留資産を即時現金化。",
+        "en": "+45% demand this month (-14% selling price). Purges any Overstock trouble in hand and liquidates aging stock."
+      }
+    },
+    {
+      "id": "dynamic_pricing",
+      "type": "operation",
+      "category": "sales",
+      "rarity": "uncommon",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 180000,
+      "effectType": "sales_dynamic_pricing",
+      "params": { "marginBonus": 0.16, "demandPct": 0.1 },
+      "name": { "ja": "ダイナミックプライシング", "en": "Dynamic Pricing" },
+      "desc": {
+        "ja": "需要弾力性をリアルタイム制御。今月の販売価格・利益率を+16%押し上げ、需要も+10%。",
+        "en": "Real-time algorithmic pricing. Boosts effective revenue/margin by +16% and demand by +10% this month."
+      }
+    },
+    {
+      "id": "subscription_bundle",
+      "type": "operation",
+      "category": "sales",
+      "rarity": "uncommon",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 220000,
+      "effectType": "sales_subscription",
+      "params": { "repeatBoost": 0.35, "customerGain": 95, "brandGain": 2 },
+      "name": { "ja": "サブスクバンドル", "en": "Subscription Bundle" },
+      "desc": {
+        "ja": "今月のリピート購買率+35%、顧客基盤+95、ブランド力+2。顧客基盤重視戦略の主力。",
+        "en": "+35% repeat customer demand this month, +95 Customers, +2 Brand. Core of Retention builds."
+      }
+    },
+    {
+      "id": "b2b_direct_deal",
+      "type": "operation",
+      "category": "sales",
+      "rarity": "rare",
+      "modelScope": "both",
+      "apCost": 2,
+      "cashCost": 300000,
+      "effectType": "sales_b2b",
+      "params": { "opsShare": 0.35, "marginRate": 0.42 },
+      "name": { "ja": "法人ダイレクト契約", "en": "B2B Direct Contract" },
+      "desc": {
+        "ja": "販売中商品と運営能力に応じた大口法人契約を締結し、今月の売上と現金を大幅加算（販売中商品が1件以上必要）。",
+        "en": "Close a corporate bulk deal scaled to your active catalog & Ops Capacity, adding immediate revenue and cash."
+      }
+    },
+    {
+      "id": "market_research",
+      "type": "operation",
+      "category": "research",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 80000,
+      "effectType": "research_insight",
+      "params": { "insightGain": 1, "draw": 1 },
+      "name": { "ja": "市場調査", "en": "Market Research" },
+      "desc": {
+        "ja": "市場インサイト+1（開発失敗防止・仕入れ15%割引・広告強化）を獲得し、カードを1枚引く。",
+        "en": "Gain +1 Market Insight (prevents R&D mismatch, -15% procurement cost, boosts ads) and draw 1 card."
+      }
+    },
+    {
+      "id": "market_scan",
+      "type": "operation",
+      "category": "research",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 120000,
+      "effectType": "research_scan",
+      "params": { "demandPct": 0.24, "draw": 1, "insightGain": 1 },
+      "name": { "ja": "マーケットスキャン", "en": "Market Scan" },
+      "desc": {
+        "ja": "主力商品カテゴリーの今月需要+24%、市場インサイト+1、カードを1枚引く。",
+        "en": "+24% demand for your lead category this month, +1 Market Insight, draw 1 card."
+      }
+    },
+    {
+      "id": "competitor_analysis",
+      "type": "operation",
+      "category": "research",
+      "rarity": "uncommon",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 150000,
+      "effectType": "research_competitor",
+      "params": { "brandGain": 3, "draw": 1, "negateNegDemand": true },
+      "name": { "ja": "競合分析", "en": "Competitor Analysis" },
+      "desc": {
+        "ja": "今月の市場マイナス需要補正を打ち消し、ブランド力+3、カードを1枚引く。",
+        "en": "Neutralize negative market demand penalties this month, +3 Brand, draw 1 card."
+      }
+    },
+    {
+      "id": "customer_survey",
+      "type": "operation",
+      "category": "research",
+      "rarity": "uncommon",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 100000,
+      "effectType": "research_survey",
+      "params": { "insightGain": 1, "customerGain": 65, "returnCut": 0.5, "purgeTrouble": true },
+      "name": { "ja": "顧客調査", "en": "Customer Survey" },
+      "desc": {
+        "ja": "市場インサイト+1、顧客+65、今月の返品率を半減。手札/捨て札のトラブル1枚を解消。",
+        "en": "+1 Market Insight, +65 Customers, halve return rate this month, and purge 1 Trouble card."
+      }
+    },
+    {
+      "id": "emergency_funding",
+      "type": "operation",
+      "category": "finance",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 0,
+      "effectType": "finance_loan",
+      "params": { "baseAmount": 2200000, "revScale": 0.25, "troubleId": "loan_repayment_notice" },
+      "name": { "ja": "緊急資金調達", "en": "Emergency Financing" },
+      "desc": {
+        "ja": "事業規模に応じた運転資金を借入（現金・負債が増加）。捨て札に「借入金返済」1枚を追加。",
+        "en": "Raise working capital via credit (increases Cash & Debt). Adds 1 Loan Repayment Notice to discard."
+      }
+    },
+    {
+      "id": "investor_pitch",
+      "type": "operation",
+      "category": "finance",
+      "rarity": "rare",
+      "modelScope": "both",
+      "apCost": 2,
+      "cashCost": 200000,
+      "exhaust": true,
+      "effectType": "finance_investor",
+      "params": { "baseGrant": 3000000, "brandMult": 95000, "evRate": 0.04, "brandGain": 3 },
+      "name": { "ja": "投資家との交渉", "en": "Investor Negotiation" },
+      "desc": {
+        "ja": "ブランド力と企業価値に応じた無借金出資を獲得しブランド力+3。（使用後このデッキ周回から除外）",
+        "en": "Secure debt-free strategic capital scaled by Brand & EV, +3 Brand. Exhausts after use."
+      }
+    },
+    {
+      "id": "debt_repayment",
+      "type": "operation",
+      "category": "finance",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 0,
+      "effectType": "finance_repay",
+      "params": { "repayRatio": 0.45, "discountRate": 0.1, "brandGain": 2, "drawIfZero": 1 },
+      "name": { "ja": "負債返済", "en": "Debt Repayment" },
+      "desc": {
+        "ja": "手元資金で負債を10%金利割引で繰り上げ返済し「借入金返済」を1枚除外。無借金時はカード1枚ドロー＆利息収入。",
+        "en": "Prepay debt with a 10% rebate and purge 1 Loan Notice. If debt-free, draw 1 card and earn treasury yield."
+      }
+    },
+    {
+      "id": "cashflow_hedge",
+      "type": "operation",
+      "category": "finance",
+      "rarity": "uncommon",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 0,
+      "effectType": "finance_hedge",
+      "params": { "fixedCostCut": 0.35, "logisticsCut": 0.25, "draw": 1 },
+      "name": { "ja": "キャッシュフローヘッジ", "en": "Cashflow Hedge" },
+      "desc": {
+        "ja": "今月の固定費-35%、物流費-25%。カードを1枚引く。",
+        "en": "Cut this month's Fixed Costs by 35% and Logistics Costs by 25%. Draw 1 card."
+      }
+    },
+    {
+      "id": "cost_reduction",
+      "type": "operation",
+      "category": "operations",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 0,
+      "effectType": "ops_cost_cut",
+      "params": { "fixedCostCut": 0.26, "logisticsCut": 0.22, "opsTempBonus": 35 },
+      "name": { "ja": "コスト削減", "en": "Cost Reduction" },
+      "desc": {
+        "ja": "今月の固定費-26%、物流費-22%、今月の運営能力+35。",
+        "en": "-26% Fixed Costs, -22% Logistics Costs, and +35 Ops Capacity this month."
+      }
+    },
+    {
+      "id": "ops_expansion",
+      "type": "operation",
+      "category": "operations",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 450000,
+      "effectType": "ops_expand",
+      "params": { "opsGain": 240, "opsPctGain": 0.28 },
+      "name": { "ja": "オペレーション拡充", "en": "Ops Expansion" },
+      "desc": {
+        "ja": "運営能力を永続的に増加（+240または現在値の+28%の大きい方）。売上拡大に伴う処理上限を解放。",
+        "en": "Permanently increase Ops Capacity (+240 or +28%, whichever is higher) to scale fulfillment."
+      }
+    },
+    {
+      "id": "customer_support",
+      "type": "operation",
+      "category": "operations",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 90000,
+      "effectType": "ops_support",
+      "params": { "brandGain": 3, "customerGain": 45, "returnCut": 0.4, "purgeHandTrouble": 1 },
+      "name": { "ja": "顧客サポート", "en": "Customer Support" },
+      "desc": {
+        "ja": "ブランド力+3、顧客+45、今月の返品率-40%。手札のトラブルカード1枚を即座に解消・除外。",
+        "en": "+3 Brand, +45 Customers, -40% return rate this month. Resolves & purges 1 Trouble card in hand."
+      }
+    },
+    {
+      "id": "restructuring",
+      "type": "operation",
+      "category": "operations",
+      "rarity": "uncommon",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 120000,
+      "effectType": "ops_restructure",
+      "params": { "draw": 1, "fixedCostCut": 0.15 },
+      "name": { "ja": "業務リストラクチャリング", "en": "Ops Restructuring" },
+      "desc": {
+        "ja": "デッキ圧縮：手札または捨て札の不要カード（トラブル含む）を1枚永久削除。今月の固定費-15%、1枚ドロー。",
+        "en": "Deck Compression: permanently remove 1 unwanted card (incl. Trouble) from hand/discard. -15% fixed cost, draw 1."
+      }
+    },
+    {
+      "id": "ai_assist",
+      "type": "operation",
+      "category": "special",
+      "rarity": "uncommon",
+      "modelScope": "both",
+      "apCost": 0,
+      "cashCost": 160000,
+      "oncePerTurn": true,
+      "effectType": "special_ai_assist",
+      "params": { "apGain": 1, "draw": 2 },
+      "name": { "ja": "AI業務支援", "en": "AI Ops Assist" },
+      "desc": {
+        "ja": "AP+1、カードを2枚引く。（1ターン1回まで・AP獲得上限あり）",
+        "en": "Gain +1 AP and draw 2 cards. (Limit once per turn; subject to AP gain cap.)"
+      }
+    },
+    {
+      "id": "overclock",
+      "type": "operation",
+      "category": "special",
+      "rarity": "rare",
+      "modelScope": "both",
+      "apCost": 0,
+      "cashCost": 250000,
+      "exhaust": true,
+      "oncePerTurn": true,
+      "effectType": "special_overclock",
+      "params": { "apGain": 2, "opsTempPct": 0.3, "troubleId": "burnout" },
+      "name": { "ja": "オーバークロック", "en": "Overclock" },
+      "desc": {
+        "ja": "AP+2、今月の運営能力+30%。捨て札に「業務疲弊」1枚を追加。（使用後除外・1ターン1回）",
+        "en": "Gain +2 AP and +30% Ops Capacity this month. Adds 1 Burnout to discard. Exhausts."
+      }
+    },
+    {
+      "id": "cyber_pivot",
+      "type": "operation",
+      "category": "special",
+      "rarity": "rare",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 300000,
+      "exhaust": true,
+      "oncePerTurn": true,
+      "effectType": "special_pivot",
+      "params": { "redraw": 5, "apGain": 1, "insightGain": 1 },
+      "name": { "ja": "サイバーピボット", "en": "Cyber Pivot" },
+      "desc": {
+        "ja": "手札を全て捨てて5枚引き直し、AP+1、市場インサイト+1。（使用後除外）",
+        "en": "Discard your hand, draw 5 fresh cards, +1 AP, +1 Market Insight. Exhausts."
+      }
+    },
+    {
+      "id": "autonomous_logistics_ai",
+      "type": "protocol",
+      "category": "protocol",
+      "rarity": "rare",
+      "modelScope": "both",
+      "apCost": 2,
+      "cashCost": 1800000,
+      "maintenanceCost": 420000,
+      "maxStacks": 1,
+      "protocolEffects": { "opsFlat": 420, "opsPct": 0.35, "logisticsCut": 0.3 },
+      "name": { "ja": "自律型物流AI", "en": "Autonomous Logistics AI" },
+      "desc": {
+        "ja": "【永続】運営能力+420かつ+35%、物流費-30%。（維持費 42万円/月・重複不可）",
+        "en": "[Permanent] +420 & +35% Ops Capacity, -30% logistics cost. (Maint: ¥420k/mo, Unique)"
+      }
+    },
+    {
+      "id": "crm_system",
+      "type": "protocol",
+      "category": "protocol",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 950000,
+      "maintenanceCost": 220000,
+      "maxStacks": 2,
+      "protocolEffects": { "repeatBoost": 0.22, "customerDecayCut": 0.3, "monthlyCustomers": 45 },
+      "name": { "ja": "CRMシステム", "en": "CRM System" },
+      "desc": {
+        "ja": "【永続】リピート需要+22%、顧客離脱率-30%、毎ターン顧客+45。（維持費 22万円/月・最大2）",
+        "en": "[Permanent] +22% repeat demand, -30% customer churn, +45 Customers/mo. (Maint: ¥220k/mo, Max 2)"
+      }
+    },
+    {
+      "id": "auto_price_opt",
+      "type": "protocol",
+      "category": "protocol",
+      "rarity": "uncommon",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 1250000,
+      "maintenanceCost": 280000,
+      "maxStacks": 1,
+      "protocolEffects": { "marginBonus": 0.12, "priceWarShield": 0.5 },
+      "name": { "ja": "自動価格最適化", "en": "Auto Price Optimizer" },
+      "desc": {
+        "ja": "【永続】全商品の実効利益率+12%、価格競争イベントの悪影響を半減。（維持費 28万円/月・重複不可）",
+        "en": "[Permanent] +12% effective gross margin, halves price-war penalties. (Maint: ¥280k/mo, Unique)"
+      }
+    },
+    {
+      "id": "drone_delivery_net",
+      "type": "protocol",
+      "category": "protocol",
+      "rarity": "uncommon",
+      "modelScope": "both",
+      "apCost": 2,
+      "cashCost": 1450000,
+      "maintenanceCost": 320000,
+      "maxStacks": 2,
+      "protocolEffects": { "opsFlat": 300, "demandPct": 0.16, "logisticsCut": 0.18 },
+      "name": { "ja": "無人配送ネットワーク", "en": "Drone Delivery Network" },
+      "desc": {
+        "ja": "【永続】運営能力+300、全商品需要+16%、物流費-18%。（維持費 32万円/月・最大2）",
+        "en": "[Permanent] +300 Ops Capacity, +16% demand, -18% logistics cost. (Maint: ¥320k/mo, Max 2)"
+      }
+    },
+    {
+      "id": "lean_operations",
+      "type": "protocol",
+      "category": "protocol",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 800000,
+      "maintenanceCost": 160000,
+      "maxStacks": 2,
+      "protocolEffects": { "fixedCostCut": 0.22, "troubleMitigation": 0.5 },
+      "name": { "ja": "リーンオペレーション", "en": "Lean Operations" },
+      "desc": {
+        "ja": "【永続】月次固定費-22%、業務負荷によるトラブルカード発生率を半減。（維持費 16万円/月・最大2）",
+        "en": "[Permanent] -22% monthly fixed overhead, halves operational trouble generation. (Maint: ¥160k/mo, Max 2)"
+      }
+    },
+    {
+      "id": "distributed_supply",
+      "type": "protocol",
+      "category": "protocol",
+      "rarity": "uncommon",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 1200000,
+      "maintenanceCost": 260000,
+      "maxStacks": 1,
+      "protocolEffects": { "cogsCut": 0.12, "procurementCut": 0.14, "supplyShockShield": 0.5 },
+      "name": { "ja": "分散型サプライチェーン", "en": "Distributed Supply Chain" },
+      "desc": {
+        "ja": "【永続】原価・仕入れ単価を12〜14%削減、供給網ショックを半減。（維持費 26万円/月・重複不可）",
+        "en": "[Permanent] -12% COGS / -14% procurement cost, halves supply shock events. (Maint: ¥260k/mo, Unique)"
+      }
+    },
+    {
+      "id": "ai_customer_support",
+      "type": "protocol",
+      "category": "protocol",
+      "rarity": "uncommon",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 1100000,
+      "maintenanceCost": 240000,
+      "maxStacks": 1,
+      "protocolEffects": { "returnCut": 0.5, "monthlyBrand": 1.5, "autoShieldTrouble": 1 },
+      "name": { "ja": "AIカスタマーサポート", "en": "AI Customer Support" },
+      "desc": {
+        "ja": "【永続】返品率-50%、毎ターンブランド力+1.5、毎ターン手札トラブルの罰則を1件自動無効化。（維持費 24万円/月）",
+        "en": "[Permanent] -50% return rate, +1.5 Brand/mo, auto-neutralizes 1 Trouble penalty/turn. (Maint: ¥240k/mo)"
+      }
+    },
+    {
+      "id": "brand_ecosystem",
+      "type": "protocol",
+      "category": "protocol",
+      "rarity": "rare",
+      "modelScope": "both",
+      "apCost": 2,
+      "cashCost": 1950000,
+      "maintenanceCost": 390000,
+      "maxStacks": 1,
+      "protocolEffects": { "monthlyBrand": 2.5, "evMultipleBonus": 0.2, "demandPct": 0.16 },
+      "name": { "ja": "ブランドエコシステム", "en": "Brand Ecosystem" },
+      "desc": {
+        "ja": "【永続】毎ターンブランド力+2.5、需要+16%、企業価値評価+20%。（維持費 39万円/月・重複不可）",
+        "en": "[Permanent] +2.5 Brand/mo, +16% demand, +20% Enterprise Value bonus. (Maint: ¥390k/mo, Unique)"
+      }
+    },
+    {
+      "id": "smart_inventory",
+      "type": "protocol",
+      "category": "protocol",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 850000,
+      "maintenanceCost": 180000,
+      "maxStacks": 1,
+      "protocolEffects": { "storageCut": 0.45, "lifespanBonus": 2, "opsFlat": 75 },
+      "name": { "ja": "スマート在庫管理", "en": "Smart Inventory" },
+      "desc": {
+        "ja": "【永続】保管費-45%、新規商品の寿命+2か月、運営能力+75。（維持費 18万円/月・重複不可）",
+        "en": "[Permanent] -45% storage cost, +2 mo lifespan on new products, +75 Ops Capacity. (Maint: ¥180k/mo, Unique)"
+      }
+    },
+    {
+      "id": "auto_ad_engine",
+      "type": "protocol",
+      "category": "protocol",
+      "rarity": "uncommon",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 1350000,
+      "maintenanceCost": 330000,
+      "maxStacks": 2,
+      "protocolEffects": { "demandPct": 0.2, "monthlyCustomers": 80 },
+      "name": { "ja": "自動広告運用", "en": "Automated Ad Engine" },
+      "desc": {
+        "ja": "【永続】AP消費なしで毎ターン全商品需要+20%、顧客+80。（維持費 33万円/月・最大2）",
+        "en": "[Permanent] Automatic +20% demand and +80 Customers every turn with 0 AP. (Maint: ¥330k/mo, Max 2)"
+      }
+    },
+    {
+      "id": "cyber_security_mesh",
+      "type": "protocol",
+      "category": "protocol",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 750000,
+      "maintenanceCost": 160000,
+      "maxStacks": 1,
+      "protocolEffects": { "evMultipleBonus": 0.1, "opsPct": 0.12, "outageShield": true },
+      "name": { "ja": "サイバー防衛メッシュ", "en": "Cyber Security Mesh" },
+      "desc": {
+        "ja": "【永続】システム障害を無効化、運営能力+12%、企業価値評価+10%。（維持費 16万円/月・重複不可）",
+        "en": "[Permanent] Blocks system outage penalties, +12% Ops Capacity, +10% EV bonus. (Maint: ¥160k/mo, Unique)"
+      }
+    },
+    {
+      "id": "return_handling",
+      "type": "trouble",
+      "category": "trouble",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 120000,
+      "purgeOnPlay": true,
+      "troublePenalty": { "cashLoss": 280000, "brandLoss": 1.5 },
+      "name": { "ja": "返品対応", "en": "Return Handling" },
+      "desc": {
+        "ja": "【トラブル】手札に残すと返金損失28万円＆ブランド-1.5。1AP+12万円で対処しデッキから除外。",
+        "en": "[Trouble] If held at turn end: -¥280k loss & -1.5 Brand. Play (1 AP + ¥120k) to resolve & purge."
+      }
+    },
+    {
+      "id": "customer_complaint",
+      "type": "trouble",
+      "category": "trouble",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 100000,
+      "purgeOnPlay": true,
+      "troublePenalty": { "brandLoss": 3, "customerLossPct": 0.05 },
+      "name": { "ja": "顧客クレーム", "en": "Customer Complaint" },
+      "desc": {
+        "ja": "【トラブル】手札に残すとブランド-3＆顧客-5%。1AP+10万円で謝罪対応し除外。",
+        "en": "[Trouble] If held at turn end: -3 Brand & -5% Customers. Play (1 AP + ¥100k) to resolve & purge."
+      }
+    },
+    {
+      "id": "overstock",
+      "type": "trouble",
+      "category": "trouble",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 80000,
+      "purgeOnPlay": true,
+      "troublePenalty": { "cashLoss": 240000, "demandPenalty": 0.1 },
+      "name": { "ja": "過剰在庫", "en": "Overstock" },
+      "desc": {
+        "ja": "【トラブル】手札に残すと保管損24万円＆需要-10%。1AP+8万円（またはクリアランスセール）で除外。",
+        "en": "[Trouble] If held at turn end: -¥240k storage loss & -10% demand. Play (1 AP + ¥80k) or Clearance Sale to purge."
+      }
+    },
+    {
+      "id": "system_outage",
+      "type": "trouble",
+      "category": "trouble",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 180000,
+      "purgeOnPlay": true,
+      "troublePenalty": { "opsPenaltyPct": 0.25, "cashLoss": 200000 },
+      "name": { "ja": "システム障害", "en": "System Outage" },
+      "desc": {
+        "ja": "【トラブル】手札に残すと今月の運営能力-25%＆復旧損20万円。1AP+18万円で復旧し除外。",
+        "en": "[Trouble] If held at turn end: -25% Ops Capacity & -¥200k loss. Play (1 AP + ¥180k) to fix & purge."
+      }
+    },
+    {
+      "id": "loan_repayment_notice",
+      "type": "trouble",
+      "category": "trouble",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 250000,
+      "purgeOnPlay": true,
+      "troublePenalty": { "cashLoss": 220000, "brandLoss": 1 },
+      "name": { "ja": "借入金返済", "en": "Loan Repayment Notice" },
+      "desc": {
+        "ja": "【トラブル】手札に残すと遅延手数料22万円＆ブランド-1。1AP+25万円（元本返済に充当）で除外。",
+        "en": "[Trouble] If held at turn end: -¥220k late fee & -1 Brand. Play (1 AP + ¥250k toward principal) to purge."
+      }
+    },
+    {
+      "id": "tech_debt",
+      "type": "trouble",
+      "category": "trouble",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 160000,
+      "purgeOnPlay": true,
+      "troublePenalty": { "fixedCostPct": 0.16, "cashLoss": 150000 },
+      "name": { "ja": "技術的負債", "en": "Technical Debt" },
+      "desc": {
+        "ja": "【トラブル】手札に残すと固定費+16%＆保守損15万円。1AP+16万円でリファクタリングし除外。",
+        "en": "[Trouble] If held at turn end: +16% fixed cost & -¥150k loss. Play (1 AP + ¥160k) to refactor & purge."
+      }
+    },
+    {
+      "id": "admin_overhead",
+      "type": "trouble",
+      "category": "trouble",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 0,
+      "purgeOnPlay": true,
+      "troublePenalty": { "cashLoss": 160000 },
+      "name": { "ja": "管理業務", "en": "Admin Overhead" },
+      "desc": {
+        "ja": "【トラブル】手札を圧迫し、残すと事務損失16万円。1APで処理してデッキから除外。",
+        "en": "[Trouble] Clogs hand; if held at turn end: -¥160k overhead loss. Play (1 AP) to clear & purge."
+      }
+    },
+    {
+      "id": "burnout",
+      "type": "trouble",
+      "category": "trouble",
+      "rarity": "common",
+      "modelScope": "both",
+      "apCost": 1,
+      "cashCost": 0,
+      "purgeOnPlay": true,
+      "troublePenalty": { "nextApPenalty": 1 },
+      "name": { "ja": "業務疲弊", "en": "Operational Burnout" },
+      "desc": {
+        "ja": "【トラブル】手札に残すと翌ターンのAP-1。1AP消費して休息・回復し除外。",
+        "en": "[Trouble] If held at turn end: -1 AP next turn. Play (1 AP) to recover & purge."
+      }
+    }
+  ]
+}
