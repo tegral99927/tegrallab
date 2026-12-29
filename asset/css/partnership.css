@@ -1,0 +1,764 @@
+/* ==========================================================================
+   Tegral Lab 共同開発・販売パートナー募集ページ 専用スタイルシート
+   既存デザインシステム（#0d0d12 ダーク基調 + #00f0ff / #d946ef + 落ち着いたエメラルド #34d399）
+   と統一しつつ、誠実さ・専門性・可読性・多言語切り替え操作性を重視。
+   ========================================================================== */
+
+:root {
+    --prt-emerald: #34d399;
+    --prt-emerald-soft: #a7f3d0;
+    --prt-emerald-border: rgba(52, 211, 153, 0.42);
+    --prt-emerald-bg: rgba(52, 211, 153, 0.1);
+}
+
+/* トップユーティリティバー（パンくず + 言語切り替え） */
+.partner-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.partner-topbar .service-breadcrumb {
+    margin-bottom: 0;
+}
+
+.lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: rgba(18, 20, 32, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+}
+
+.lang-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--svc-text-muted);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    line-height: 1.2;
+}
+
+.lang-btn:hover {
+    color: #ffffff;
+}
+
+.lang-btn[aria-pressed="true"] {
+    background: rgba(0, 240, 255, 0.16);
+    color: var(--accent-color);
+    border-color: rgba(0, 240, 255, 0.48);
+}
+
+/* ヒーローセクション調整 */
+.partner-hero {
+    background: linear-gradient(
+        145deg,
+        rgba(52, 211, 153, 0.08),
+        rgba(0, 240, 255, 0.07) 48%,
+        rgba(18, 20, 32, 0.78)
+    );
+    border-color: rgba(0, 240, 255, 0.36);
+}
+
+.partner-hero-sub {
+    max-width: 700px;
+    margin: 0 auto 1.65rem;
+    font-size: 0.98rem;
+    line-height: 1.85;
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+.partner-hero-pills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.75rem;
+}
+
+.partner-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    background: rgba(13, 13, 18, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.partner-pill.is-accent {
+    border-color: var(--prt-emerald-border);
+    color: var(--prt-emerald-soft);
+}
+
+.svc-btn-gumroad {
+    background: linear-gradient(135deg, #34d399, #10b981);
+    color: #06221a;
+    border-color: #34d399;
+    box-shadow: 0 4px 18px rgba(52, 211, 153, 0.28);
+}
+
+.svc-btn-gumroad:hover {
+    background: #5eead4;
+    border-color: #5eead4;
+    color: #06221a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(52, 211, 153, 0.38);
+}
+
+/* 募集するパートナー（ターゲットグリッド + ポリシー注記） */
+.partner-profiles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.partner-profile-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    background: var(--svc-surface-strong);
+    border: 1px solid var(--svc-border);
+    border-radius: 12px;
+    padding: 0.95rem 1.15rem;
+    font-size: 0.93rem;
+    line-height: 1.55;
+    color: var(--svc-text-primary);
+    font-weight: 600;
+}
+
+.partner-profile-check {
+    color: var(--prt-emerald);
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+}
+
+.partner-callout {
+    margin-top: 1.35rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.09), rgba(0, 240, 255, 0.06));
+    border: 1px solid var(--prt-emerald-border);
+}
+
+.partner-callout h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--prt-emerald-soft);
+}
+
+.partner-callout p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--svc-text-secondary);
+}
+
+/* パートナーシップの3種類 */
+.partner-types-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.partner-type-card {
+    background: var(--svc-surface-strong);
+    border: 1px solid var(--svc-border);
+    border-radius: 16px;
+    padding: 1.55rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.1rem;
+    backdrop-filter: blur(10px);
+    transition: border-color 0.2s ease;
+}
+
+.partner-type-card:hover {
+    border-color: var(--svc-border-accent);
+}
+
+.partner-type-card.is-affiliate {
+    border-color: var(--prt-emerald-border);
+    background: linear-gradient(155deg, rgba(52, 211, 153, 0.07), rgba(18, 20, 32, 0.88));
+}
+
+.partner-type-card.is-longterm {
+    border-color: var(--svc-border-secondary);
+    background: linear-gradient(155deg, rgba(217, 70, 239, 0.06), rgba(18, 20, 32, 0.88));
+}
+
+.partner-type-num {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(0, 240, 255, 0.12);
+    border: 1px solid rgba(0, 240, 255, 0.36);
+    color: var(--accent-color);
+    margin-bottom: 0.75rem;
+}
+
+.partner-type-card.is-affiliate .partner-type-num {
+    background: var(--prt-emerald-bg);
+    border-color: var(--prt-emerald-border);
+    color: var(--prt-emerald-soft);
+}
+
+.partner-type-card.is-longterm .partner-type-num {
+    background: rgba(217, 70, 239, 0.14);
+    border-color: rgba(217, 70, 239, 0.42);
+    color: #f5b8ff;
+}
+
+.partner-type-title {
+    margin: 0 0 0.25rem;
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.35;
+}
+
+.partner-type-subtitle {
+    margin: 0 0 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--svc-text-muted);
+    letter-spacing: 0.02em;
+}
+
+.partner-type-desc {
+    margin: 0 0 0.9rem;
+    font-size: 0.91rem;
+    line-height: 1.72;
+    color: var(--svc-text-secondary);
+}
+
+.partner-type-points {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--svc-text-secondary);
+}
+
+/* 共同開発とアフィリエイトの違い 比較表 */
+.compare-box {
+    margin-top: 2rem;
+    background: var(--svc-surface-strong);
+    border: 1px solid var(--svc-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+}
+
+.compare-box-title {
+    margin: 0 0 0.45rem;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.compare-box-lead {
+    margin: 0 0 1.15rem;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--svc-text-muted);
+}
+
+.compare-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    min-width: 560px;
+}
+
+.compare-table th,
+.compare-table td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    vertical-align: top;
+    line-height: 1.6;
+}
+
+.compare-table thead th {
+    font-weight: 800;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.compare-table thead th.is-codev {
+    color: var(--accent-color);
+}
+
+.compare-table thead th.is-affiliate {
+    color: var(--prt-emerald-soft);
+}
+
+.compare-table tbody th {
+    font-weight: 700;
+    color: #ffffff;
+    width: 22%;
+    white-space: nowrap;
+}
+
+.compare-table tbody td {
+    color: var(--svc-text-secondary);
+}
+
+.compare-table tbody tr:last-child th,
+.compare-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* 役割分担 */
+.roles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.4rem;
+}
+
+.role-card {
+    background: var(--svc-surface-strong);
+    border: 1px solid var(--svc-border);
+    border-radius: 16px;
+    padding: 1.6rem;
+}
+
+.role-card.is-tegral {
+    border-color: var(--svc-border-accent);
+}
+
+.role-card.is-partner {
+    border-color: var(--prt-emerald-border);
+}
+
+.role-card-badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.65rem;
+}
+
+.role-card.is-tegral .role-card-badge {
+    background: rgba(0, 240, 255, 0.12);
+    border: 1px solid rgba(0, 240, 255, 0.36);
+    color: var(--accent-color);
+}
+
+.role-card.is-partner .role-card-badge {
+    background: var(--prt-emerald-bg);
+    border: 1px solid var(--prt-emerald-border);
+    color: var(--prt-emerald-soft);
+}
+
+.role-card h3 {
+    margin: 0 0 0.85rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.role-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.91rem;
+    line-height: 1.78;
+    color: var(--svc-text-secondary);
+}
+
+/* 開発可能な商品例 */
+.examples-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.example-chip {
+    background: var(--svc-surface);
+    border: 1px solid var(--svc-border);
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--svc-text-primary);
+    line-height: 1.5;
+}
+
+.example-chip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    margin-top: 0.45rem;
+    flex-shrink: 0;
+}
+
+.partner-note-box {
+    margin-top: 1.35rem;
+    padding: 1.15rem 1.35rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.87rem;
+    line-height: 1.75;
+    color: var(--svc-text-secondary);
+}
+
+.partner-note-box p {
+    margin: 0 0 0.5rem;
+}
+
+.partner-note-box p:last-child {
+    margin-bottom: 0;
+}
+
+.partner-note-box a {
+    color: var(--accent-color);
+}
+
+/* 収益モデル */
+.revenue-card {
+    background: var(--svc-surface-strong);
+    border: 1px solid var(--svc-border-accent);
+    border-radius: 16px;
+    padding: 1.75rem;
+}
+
+.revenue-points-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem 1.5rem;
+    list-style: none;
+    margin: 0 0 1.4rem;
+    padding: 0;
+}
+
+.revenue-point-item {
+    position: relative;
+    padding-left: 1.45rem;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--svc-text-primary);
+}
+
+.revenue-point-item::before {
+    content: '•';
+    position: absolute;
+    left: 0.25rem;
+    top: 0;
+    color: var(--accent-color);
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.revenue-disclaimer {
+    background: rgba(250, 204, 21, 0.08);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    border-radius: 12px;
+    padding: 1.15rem 1.3rem;
+}
+
+.revenue-disclaimer h3 {
+    margin: 0 0 0.45rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #fef08a;
+}
+
+.revenue-disclaimer p {
+    margin: 0 0 0.55rem;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--svc-text-secondary);
+}
+
+.revenue-disclaimer p:last-child {
+    margin-bottom: 0;
+}
+
+.revenue-disclaimer a {
+    color: var(--accent-color);
+}
+
+/* Gumroad アフィリエイトセクション */
+.gumroad-card {
+    background: linear-gradient(
+        145deg,
+        rgba(52, 211, 153, 0.12),
+        rgba(16, 185, 129, 0.05) 55%,
+        rgba(18, 20, 32, 0.9)
+    );
+    border: 1px solid var(--prt-emerald-border);
+    border-radius: 20px;
+    padding: 2.1rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.gumroad-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.35rem;
+}
+
+.gumroad-badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.28rem 0.8rem;
+    border-radius: 999px;
+    background: var(--prt-emerald-bg);
+    border: 1px solid var(--prt-emerald-border);
+    color: var(--prt-emerald-soft);
+    margin-bottom: 0.7rem;
+}
+
+.gumroad-title {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.gumroad-body {
+    max-width: 760px;
+    margin: 0 0 0.85rem;
+    font-size: 0.96rem;
+    line-height: 1.8;
+    color: var(--svc-text-primary);
+}
+
+.gumroad-brand-box {
+    background: rgba(10, 14, 22, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    margin: 1.1rem 0 1.45rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem 1.25rem;
+}
+
+.gumroad-brand-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--svc-text-muted);
+    margin-bottom: 0.2rem;
+}
+
+.gumroad-brand-val {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.gumroad-cta-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+}
+
+.gumroad-url-hint {
+    font-size: 0.82rem;
+    color: var(--svc-text-muted);
+    word-break: break-all;
+}
+
+.gumroad-notes {
+    margin: 0;
+    padding: 1rem 1.15rem 1rem 2.1rem;
+    border-radius: 12px;
+    background: rgba(10, 14, 22, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.84rem;
+    line-height: 1.7;
+    color: var(--svc-text-secondary);
+}
+
+.gumroad-notes li + li {
+    margin-top: 0.35rem;
+}
+
+/* 8ステップの流れ */
+.partner-flow-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.partner-flow-step {
+    background: var(--svc-surface-strong);
+    border: 1px solid var(--svc-border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.partner-flow-step .flow-num {
+    align-self: flex-start;
+    margin-bottom: 0.65rem;
+}
+
+.partner-flow-step .flow-title {
+    font-size: 0.96rem;
+    line-height: 1.4;
+}
+
+.partner-flow-step .flow-desc {
+    font-size: 0.84rem;
+}
+
+/* コミュニケーション方針 */
+.comm-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.comm-card {
+    background: var(--svc-surface);
+    border: 1px solid var(--svc-border);
+    border-radius: 14px;
+    padding: 1.25rem;
+}
+
+.comm-card h3 {
+    margin: 0 0 0.45rem;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.comm-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: var(--svc-text-secondary);
+}
+
+/* フォーム文字数カウント */
+.field-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.char-counter {
+    font-size: 0.78rem;
+    color: var(--svc-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.char-counter.is-over {
+    color: #ffb4b4;
+    font-weight: 700;
+}
+
+.mailto-length-warning {
+    display: none;
+    margin-bottom: 0.85rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.4);
+    color: #fef08a;
+    font-size: 0.84rem;
+    line-height: 1.6;
+}
+
+.mailto-length-warning.is-visible {
+    display: block;
+}
+
+/* レスポンシブ調整 */
+@media (max-width: 960px) {
+    .partner-types-grid,
+    .examples-grid,
+    .comm-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .partner-flow-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .partner-profiles-grid,
+    .partner-types-grid,
+    .roles-grid,
+    .examples-grid,
+    .revenue-points-grid,
+    .gumroad-brand-box,
+    .partner-flow-grid,
+    .comm-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gumroad-card {
+        padding: 1.45rem 1.2rem;
+    }
+
+    .revenue-card,
+    .compare-box {
+        padding: 1.25rem 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .partner-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .gumroad-cta-row .svc-btn {
+        width: 100%;
+    }
+}

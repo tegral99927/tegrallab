@@ -1217,6 +1217,22 @@ select.form-control option {
     color: #f5b8ff;
 }
 
+.home-service-section.is-partnership {
+    margin-top: 1.5rem;
+    background: linear-gradient(145deg, rgba(52, 211, 153, 0.09), rgba(0, 240, 255, 0.06) 60%, rgba(18, 20, 32, 0.85));
+    border-color: rgba(52, 211, 153, 0.42);
+}
+
+.home-service-section.is-partnership .home-service-badge {
+    color: #a7f3d0;
+    background: rgba(52, 211, 153, 0.14);
+    border-color: rgba(52, 211, 153, 0.42);
+}
+
+.home-service-section.is-partnership .home-service-meta span {
+    color: #6ee7b7;
+}
+
 /* ==========================================================================
    EC・ネットショップ運営サポート専用 追加スタイル
    ========================================================================== */
@@ -1347,6 +1363,21 @@ select.form-control option {
     gap: 1.25rem;
 }
 
+.cross-service-grid.is-three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.cross-service-card.is-partner-highlight {
+    border-color: rgba(52, 211, 153, 0.42);
+    background: linear-gradient(145deg, rgba(52, 211, 153, 0.09), rgba(18, 20, 32, 0.88));
+}
+
+.cross-service-card.is-partner-highlight .menu-tier-tag {
+    background: rgba(52, 211, 153, 0.14);
+    border-color: rgba(52, 211, 153, 0.42);
+    color: #a7f3d0;
+}
+
 .cross-service-card {
     background: var(--svc-surface-strong);
     border: 1px solid var(--svc-border);
@@ -1405,7 +1436,8 @@ select.form-control option {
     }
 
     .pricing-grid,
-    .ec-pricing-grid {
+    .ec-pricing-grid,
+    .cross-service-grid.is-three {
         grid-template-columns: 1fr;
     }
 }
